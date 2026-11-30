@@ -19,7 +19,7 @@ export function FreePostForm() {
           <Check className="size-5 flex-none" /> Got it. Your post is in the queue.
         </p>
         <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
-          We&apos;ll email {state.email ? <span className="text-ink">{state.email}</span> : "you"} within 48 hours. If this
+          We&apos;ll email {state.email ? <span className="text-ink">{state.email}</span> : "you"}{" "}within 48 hours. If this
           week&apos;s 10 are already taken, we&apos;ll tell you when yours is scheduled.
         </p>
       </div>
