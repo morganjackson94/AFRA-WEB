@@ -292,7 +292,7 @@ export default function LandingPage() {
           </Reveal>
           <Reveal delay={150}>
             <figure>
-              <div className="relative mx-auto aspect-[5/4] w-full max-w-[560px]">
+              <div className="relative mx-auto aspect-[3/2] w-full max-w-[560px]">
                 <div className="absolute left-0 top-[12%] w-[44%] -rotate-[7deg] overflow-hidden rounded-xl shadow-[0_18px_40px_rgba(38,38,63,0.18)]">
                   <Image src="/free-post-example-tacos.jpg" alt="Sample hiring post for a made-up taqueria" width={640} height={800} sizes="250px" className="h-auto w-full" />
                 </div>
