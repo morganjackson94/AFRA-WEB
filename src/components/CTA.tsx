@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { captureAttribution, getOrCreateSessionId, sendFunnelBeacon } from "../lib/sessionAttribution";
 
-// Four of these exist on the homepage (nav, hero, pricing, final) — id
+// Four of these exist on the homepage (nav, hero, pricing, final), plus one
+// on /watch — id
 // distinguishes which one a cta_click event is about (WizardFunnelEvent.
 // elementId), so "the leak is before step 1" can be split further into
 // "which CTA people do/don't tap." Beacon-only, not the usual server action:
@@ -22,7 +23,7 @@ export function CTA({
   label = "Get started",
   tone = "accent",
 }: {
-  id: "nav" | "hero" | "pricing" | "final";
+  id: "nav" | "hero" | "pricing" | "final" | "watch";
   size?: "base" | "lg";
   full?: boolean;
   label?: string;

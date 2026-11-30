@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Play, X } from "../components/Icons";
+import { VSL_CAPTIONS, VSL_POSTER, VSL_SRC } from "../lib/vsl";
 
 
 // The overlay is portaled to <body> so it escapes transformed / will-change
@@ -81,12 +82,15 @@ export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" 
         </button>
         {open && (
           <video
-            src="/AFRA-VSL-b.mp4"
+            src={VSL_SRC}
+            poster={VSL_POSTER}
             controls
             autoPlay
             playsInline
             className="size-full"
-          />
+          >
+            <track kind="captions" src={VSL_CAPTIONS} srcLang="en" label="English" />
+          </video>
         )}
       </div>
     </div>
@@ -110,7 +114,7 @@ export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" 
           {previewInView && (
             <video
               ref={previewRef}
-              src="/AFRA-VSL-b.mp4"
+              src={VSL_SRC}
               muted
               autoPlay
               loop={false}
