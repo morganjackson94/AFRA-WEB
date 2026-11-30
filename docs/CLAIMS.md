@@ -352,8 +352,10 @@ Approved by the founder for the public VSL (`public/afra-vsl-2027.mp4`, homepage
 - **"Answered in 4 seconds"**: an example figure inside the demo, always under its "example only" label.
 
 **Free hiring post** (offer bar and the band under the stat strip): "we'll make your Instagram hiring post, with your logo, in
-48 hours" and "We make 10 a week." Same offer and limits as the sales script. Requests arrive by email
-(`FREE_POST_MAILTO` in `src/app/page.tsx`) until there's a signup path for it.
+48 hours" and "We make 10 a week." Same offer and limits as the sales script. Requests come through the
+three-field form on the homepage (`#free-post`: restaurant, Instagram handle, email), saved as a `Lead` with
+reason `free_post` and emailed to FULFILLMENT_EMAIL (or CONTACT_EMAIL) with Reply-To set to the requester. The
+confirmation promises an email within 48 hours, and a schedule if that week's 10 are taken.
 
 **Free playbook** (homepage, after the case study): four lessons. Its numbers are the Houston ones above (14 in the
 first 24 hours, 28 in the first week). Advice, not claims about AFRA's performance.
@@ -362,7 +364,7 @@ first 24 hours, 28 in the first week). Advice, not claims about AFRA's performan
 
 The founder moved pricing to the sales call: the homepage and /watch no longer show the $149 setup fee, the annual
 price, the trial or the guarantee, and their call to action is the free hiring post (`FreePostLink`, cta_click
-elementId `free_post_<placement>`). The FAQ answers "How much does AFRA cost?" with "We go over pricing on a short
+elementId `free_post_<placement>`, which scrolls to the request form). The FAQ answers "How much does AFRA cost?" with "We go over pricing on a short
 call… One price covers every location you run." With no price on the page, the Billing disclosure and cost-anchor
 rules have nothing to attach to there; they still apply wherever a price appears (onboarding, checkout, the sales
 call, email). The "Pays for itself at five hires.*" line and its footnote left with the pricing card.
@@ -370,4 +372,9 @@ call, email). The "Pays for itself at five hires.*" line and its footnote left w
 Free post showcase: the middle image is sandoitchi's real Houston post (approved client, public by name). The two side
 images are generated samples for made-up restaurants ("Lupita's Tacos", "Hollow Oak Coffee") and the caption says so.
 Never swap in a real non-client brand: non-client makeovers stay in private outreach.
+
+## Accent (November 30, 2026)
+
+Amber is the video's accent, so the site dropped it: primary buttons are the navy ink with cream text, and emphasis
+is the sand marker (`.hl`, `--color-highlight`) behind words. Text is never sand-colored.
 

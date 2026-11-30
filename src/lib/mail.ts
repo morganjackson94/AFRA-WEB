@@ -533,3 +533,27 @@ The important one: the webhook step. If it's skipped, everything still looks fin
   `;
   return sendViaResend({ to, subject, html, text });
 }
+
+/**
+ * A free-hiring-post request from the homepage form (src/app/freePostActions.ts).
+ * Goes to the founder's inbox; Reply goes straight to the requester.
+ */
+export async function sendFreePostRequestEmail(args: {
+  restaurant: string;
+  instagram: string;
+  email: string;
+  to?: string;
+}): Promise<SendResult> {
+  const to = args.to ?? process.env.FULFILLMENT_EMAIL ?? CONTACT_EMAIL;
+  const subject = `Free hiring post: ${args.restaurant}`;
+  const ig = `https://instagram.com/${args.instagram}`;
+  const text = `New free hiring post request.\n\nRestaurant: ${args.restaurant}\nInstagram: @${args.instagram} (${ig})\nEmail: ${args.email}\n\nReply to this email to answer them directly.`;
+  const html = `
+    <p>New free hiring post request.</p>
+    <p><strong>Restaurant:</strong> ${esc(args.restaurant)}<br/>
+    <strong>Instagram:</strong> <a href="${esc(ig)}">@${esc(args.instagram)}</a><br/>
+    <strong>Email:</strong> ${esc(args.email)}</p>
+    <p style="color:#888;font-size:13px">Reply to this email to answer them directly.</p>
+  `;
+  return sendViaResend({ to, subject, html, text, replyTo: args.email });
+}

@@ -1,13 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
-import { FREE_POST_MAILTO } from "../lib/freePost";
 import { captureAttribution, getOrCreateSessionId, sendFunnelBeacon } from "../lib/sessionAttribution";
 
-// Every "get my free post" button on the site. Same cta_click beacon as
-// CTA.tsx, told apart by elementId ("free_post_<where>"), so the funnel can
-// count free-post requests by placement now that pricing has moved to the
-// sales call.
+// Every "get my free post" button on the site. They all lead to the request
+// form (#free-post on the homepage); on the homepage itself the click scrolls
+// there smoothly and puts the cursor in the first field. Same cta_click beacon
+// as CTA.tsx, told apart by elementId ("free_post_<where>").
 const STYLES = {
   accent: "border border-accent bg-accent text-accent-ink",
   ink: "border border-ink bg-ink text-bg",
@@ -31,12 +31,18 @@ export function FreePostLink({
   bare?: boolean;
 }) {
   return (
-    <a
-      href={FREE_POST_MAILTO}
-      onClick={() => {
+    <Link
+      href="/#free-post"
+      onClick={(e) => {
         const sessionId = getOrCreateSessionId();
         const attribution = captureAttribution();
         sendFunnelBeacon({ sessionId, eventType: "cta_click", step: 0, elementId: `free_post_${where}`, attribution });
+        const target = document.getElementById("free-post");
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", "#free-post");
+        window.setTimeout(() => document.getElementById("free-post-restaurant")?.focus({ preventScroll: true }), 700);
       }}
       className={
         bare
@@ -47,6 +53,6 @@ export function FreePostLink({
       }
     >
       {children}
-    </a>
+    </Link>
   );
 }

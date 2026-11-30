@@ -5,6 +5,7 @@ import { BackgroundSlideshow } from "../components/BackgroundSlideshow";
 import { CountUp } from "../components/CountUp";
 import { FreePostLink } from "../components/FreePostLink";
 import { PostStack } from "../components/PostStack";
+import { FreePostForm } from "../components/FreePostForm";
 import { FaqItem } from "../components/FaqItem";
 import { Bolt, Check, Filter, Instagram } from "../components/Icons";
 import { LandingViewTracker } from "../components/LandingViewTracker";
@@ -265,10 +266,10 @@ export default function LandingPage() {
           as the picture (acquisition.com shows the product stack; ours is
           the post). The middle card is sandoitchi's real post; the two either
           side are clearly labeled samples for made-up restaurants. */}
-      <section className="border-t border-line bg-cream">
+      <section id="free-post" className="scroll-mt-20 border-t border-line bg-cream">
         <div className={`${SECTION} grid grid-cols-1 items-center gap-14 py-16 md:grid-cols-[1fr_1.05fr] md:py-24`}>
           <Reveal>
-            <p className="t-label mb-3"><span className="hl">Start here · Free</span></p>
+            <p className="t-label mb-3">Start here · Free</p>
             <h2 className="t-title max-w-[18ch]">We&apos;ll make your next hiring post.</h2>
             <p className="mt-4 max-w-[44ch] text-[16.5px] leading-relaxed text-ink-soft">
               Built like the post that got sandoitchi 38 applicants. Ready to post on Instagram in 48 hours.
@@ -278,7 +279,7 @@ export default function LandingPage() {
                 "Your logo and colors",
                 "The roles you're hiring for",
                 "A comment keyword, so applicants reply right in Instagram",
-                "Ready in 48 hours. No card needed.",
+                "Ready to post in 48 hours",
               ].map((li) => (
                 <li key={li} className="flex items-start gap-2.5 text-[15.5px] text-ink">
                   <Check className="mt-0.5 size-[18px] flex-none text-ink" />
@@ -286,9 +287,8 @@ export default function LandingPage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <FreePostLink where="showcase" size="lg" />
-              <p className="text-[13.5px] text-ink-soft">We make 10 a week.</p>
+            <div className="mt-8">
+              <FreePostForm />
             </div>
           </Reveal>
           <Reveal delay={150}>
