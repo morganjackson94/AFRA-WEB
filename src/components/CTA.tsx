@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { captureAttribution, getOrCreateSessionId, sendFunnelBeacon } from "../lib/sessionAttribution";
 
-// Four of these exist on the homepage (nav, hero, pricing, final), plus one
-// on /watch — id
+// No longer on the homepage or /watch (November 30, 2026: the free hiring
+// post, FreePostLink.tsx, is the way in; pricing moved to the sales call).
+// Kept for the ids already in WizardFunnelEvent data — id
 // distinguishes which one a cta_click event is about (WizardFunnelEvent.
 // elementId), so "the leak is before step 1" can be split further into
 // "which CTA people do/don't tap." Beacon-only, not the usual server action:

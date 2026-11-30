@@ -358,3 +358,16 @@ Approved by the founder for the public VSL (`public/afra-vsl-2027.mp4`, homepage
 **Free playbook** (homepage, after the case study): four lessons. Its numbers are the Houston ones above (14 in the
 first 24 hours, 28 in the first week). Advice, not claims about AFRA's performance.
 
+## Pricing off the homepage (November 30, 2026)
+
+The founder moved pricing to the sales call: the homepage and /watch no longer show the $149 setup fee, the annual
+price, the trial or the guarantee, and their call to action is the free hiring post (`FreePostLink`, cta_click
+elementId `free_post_<placement>`). The FAQ answers "How much does AFRA cost?" with "We go over pricing on a short
+call… One price covers every location you run." With no price on the page, the Billing disclosure and cost-anchor
+rules have nothing to attach to there; they still apply wherever a price appears (onboarding, checkout, the sales
+call, email). The "Pays for itself at five hires.*" line and its footnote left with the pricing card.
+
+Free post showcase: the middle image is sandoitchi's real Houston post (approved client, public by name). The two side
+images are generated samples for made-up restaurants ("Lupita's Tacos", "Hollow Oak Coffee") and the caption says so.
+Never swap in a real non-client brand: non-client makeovers stay in private outreach.
+

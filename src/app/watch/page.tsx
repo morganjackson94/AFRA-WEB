@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BookCallButton } from "../../components/BookCallButton";
-import { CTA } from "../../components/CTA";
+import { FreePostLink } from "../../components/FreePostLink";
 import { CONTACT_EMAIL } from "../../lib/constants";
 import { VSL_CAPTIONS, VSL_POSTER, VSL_SRC, VSL_TITLE } from "../../lib/vsl";
 
@@ -73,7 +73,7 @@ export default function WatchPage() {
           </div>
           <div className="flex flex-col gap-3">
             {SALES_CALL_URL && <BookCallButton url={SALES_CALL_URL} elementId="watch_book_call" label="Book a call" />}
-            <CTA id="watch" size="lg" full label="Get started" />
+            <FreePostLink where="watch" size="lg" className="w-full" />
             <p className="mt-2 text-center text-[13.5px] text-ink-soft">
               Questions?{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4 hover:text-ink">

@@ -3,8 +3,7 @@ import Image from "next/image";
 import { DemoModal } from "./DemoModal";
 import { BackgroundSlideshow } from "../components/BackgroundSlideshow";
 import { CountUp } from "../components/CountUp";
-import { BookCallButton } from "../components/BookCallButton";
-import { CTA } from "../components/CTA";
+import { FreePostLink } from "../components/FreePostLink";
 import { FaqItem } from "../components/FaqItem";
 import { Bolt, Check, Filter, Instagram } from "../components/Icons";
 import { LandingViewTracker } from "../components/LandingViewTracker";
@@ -14,36 +13,12 @@ import { RaceNarrative } from "../components/RaceNarrative";
 import { StepsSketch } from "../components/StepsSketch";
 import { Reveal } from "../components/Reveal";
 import { Stagger } from "../components/Stagger";
-import {
-  ANNUAL_PRICE_CENTS,
-  FREE_CANDIDATE_CAP,
-  SETUP_FEE_CENTS,
-  GUARANTEE_DAYS,
-  TRIAL_CAP_NOTICE_HOURS,
-} from "../lib/billing";
 import { CONTACT_EMAIL } from "../lib/constants";
 import { getLegalDocContent } from "../lib/legalDocs";
 
 const SECTION = "mx-auto max-w-[1120px] px-6";
 // Major-section rhythm: a warm hairline divider + generous vertical air.
 const SECTION_DIVIDED = `${SECTION} border-t border-line py-24 md:py-32`;
-
-// Standing annual price (see docs/CLAIMS.md, entry dated 2026-09 reversing
-// the prior ban on annual framing). $399/mo was a real subscription too — a
-// genuine free trial (nothing more until FREE_CANDIDATE_CAP screened
-// candidates; GUARANTEE_DAYS refund if not reached) needs a subscription, not a one-time charge,
-// regardless of interval — so switching the interval to annual doesn't
-// disturb the trial mechanism at all. Approved framing keeps the monthly
-// figure as an anchor: "$4,788/year — about $399/month" — so both are
-// derived here, never hand-typed at call sites.
-const PRICING = {
-  priceAnnual: `$${(ANNUAL_PRICE_CENTS / 100).toLocaleString("en-US")}`, // $4,788
-  priceMonthlyEquivalent: `$${Math.round(ANNUAL_PRICE_CENTS / 12 / 100)}`, // $399
-  setupFee: `$${SETUP_FEE_CENTS / 100}`, // $149
-  freeCandidateCap: FREE_CANDIDATE_CAP,
-  guaranteeDays: GUARANTEE_DAYS, // 30
-  capNoticeDays: Math.round(TRIAL_CAP_NOTICE_HOURS / 24), // 3
-};
 
 // The founder's own sales-call calendar — distinct from Operator.
 // bookingLinkUrl (each operator's own candidate-interview booking link, set
@@ -140,20 +115,6 @@ const PLAYBOOK = [
   },
 ];
 
-// The free offer from the sales script (docs/CLAIMS.md, "Free hiring post"):
-// a ready-to-post Instagram hiring post with their logo, within 48 hours,
-// 10 a week. No signup path for it yet, so it starts as an email.
-const FREE_POST_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Free hiring post")}&body=${encodeURIComponent("Restaurant:\nInstagram handle:\nRoles you're hiring for:\n")}`;
-
-// Cost anchor — sits directly beside the annual price (docs/CLAIMS.md).
-const COST_ANCHOR = {
-  head: "Pays for itself at five hires.*",
-  body: "Every open shift gets covered at overtime. AFRA fills it in days, not weeks.",
-};
-
-const FOOTNOTE =
-  "*Est. from time-to-fill and overtime at $20/hr, per NRA and Black Box 2025 benchmarks. Results vary.";
-
 const SITE_TITLE = "AFRA | Stop losing good applicants";
 
 export const metadata: Metadata = {
@@ -178,15 +139,13 @@ const STEPS_NOTE =
 const FAQ: { q: string; a: string | string[] }[] = [
   { q: "Do I need to run ads?", a: "No. It works with the Instagram posts you already make: comment-to-apply, link in bio, or a QR in your window." },
   { q: "How fast can I actually fill a shift?", a: "As fast as good applicants reply. AFRA answers them instantly, and candidates can book their interview the same day, so you're not waiting days to fill the floor." },
-  { q: "What if it doesn't work for me?", a: "Nothing more is charged until we've screened 20 candidates for you. If we can't get you 20 in your first 30 days, we refund the $149 and cancel, and you owe nothing. You can also cancel any time before your 20th; nothing further is owed beyond the $149 setup fee." },
   { q: "How does follow-up work?", a: "AFRA replies to every applicant instantly and runs your screening questions on its own. It doesn't send reminders or chase candidates for you. To follow up with someone, message them in the same Instagram chat, where the whole conversation already is." },
   { q: "How long does setup take?", a: "Setup takes about a minute: connect Instagram, pick your role and calendar. You're live within 7 days." },
   { q: "How do applicants start the conversation?", a: "They comment or message a keyword on your hiring post. We set it up for you, so there's nothing to configure. If you want a specific word, just ask and we'll change it." },
   { q: "I run several locations. How does that work?", a: "Your plan covers all of them. Each location gets its own hiring link and its own pipeline, so applicants land in the right place." },
   { q: "Do I need to connect this to my POS or scheduling system?", a: "No. AFRA works alongside whatever you already use. Candidates and interviews live in your dashboard and your calendar. There is nothing to integrate." },
-  { q: "What counts as a candidate?", a: "Someone who completes your screening and passes it. Applicants who don't meet your bar don't count toward your 20." },
-  { q: "What happens after my trial?", a: "Three days after your 20th screened candidate, billing starts at $4,788/year (about $399/month) on the card you added at signup. You can cancel any time. Canceling during the trial means nothing further is owed beyond the $149 setup fee charged at signup. Canceling after means you're not renewed the following year, and you keep access through the year you paid for." },
-  { q: "How does billing work?", a: "A one-time $149 setup fee is charged at signup. Once your trial ends, it's $4,788/year (about $399/month), covering every location, billed to the card on file each year until you cancel. One flat rate, no per-location fees. Cancel any time from your dashboard. After the trial, canceling stops the next renewal but doesn't refund the year already paid for, and you keep access through the end of that year." },
+  { q: "Is the free hiring post really free?", a: "Yes. We make the post with your logo and the roles you're hiring for, and send it to you within 48 hours. No card, and you don't have to sign up for anything. We make 10 a week." },
+  { q: "How much does AFRA cost?", a: "We go over pricing on a short call, once we know AFRA is a fit for your restaurant. One price covers every location you run." },
   {
     q: "What exactly do I get?",
     a: [
@@ -195,7 +154,6 @@ const FAQ: { q: string; a: string | string[] }[] = [
       "Candidates book their interview straight into your calendar",
       "One simple dashboard for every location",
       "Personal setup. We build and connect your flow for you.",
-      "Nothing more charged until 20 screened candidates",
     ],
   },
 ];
@@ -208,13 +166,14 @@ export default function LandingPage() {
     <div className="bg-bg text-ink overflow-x-clip">
       <LandingViewTracker />
       {/* Offer bar — the free hiring post, the one offer that asks nothing. */}
-      <a
-        href={FREE_POST_MAILTO}
+      <FreePostLink
+        where="offer_bar"
+        bare
         className="block bg-accent px-6 py-2.5 text-center text-[13.5px] font-medium text-accent-ink transition-opacity hover:opacity-90"
       >
         <span className="font-semibold">Free:</span> we&apos;ll make your Instagram hiring post, with your logo, in 48 hours.{" "}
         <span className="underline underline-offset-4">Get yours →</span>
-      </a>
+      </FreePostLink>
       {/* Nav */}
       <nav className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
         <div className={`${SECTION} flex items-center justify-between py-4`}>
@@ -230,7 +189,7 @@ export default function LandingPage() {
             // navy cut of the mark exists as its own asset.
             className="h-7 w-auto invert"
           />
-          <CTA id="nav" tone="outline" />
+          <FreePostLink where="nav" tone="outline" />
         </div>
       </nav>
 
@@ -238,7 +197,7 @@ export default function LandingPage() {
           is planned around the line count, per the hero-scale discipline),
           then an asymmetric row: subtext + CTAs left, real product video
           right. Max 4 text elements (headline, subtext, CTAs): guarantee and
-          setup reassurance live in pricing and the FAQ, not under the
+          setup reassurance live in the FAQ and the sales call, not under the
           buttons. */}
       <header className={`${SECTION} pb-16 pt-12 md:pb-20 md:pt-20`}>
         <Reveal hero delay={120}>
@@ -259,7 +218,7 @@ export default function LandingPage() {
             <Reveal delay={420}>
               <div className="flex flex-wrap items-center gap-3">
                 <Magnetic>
-                  <CTA id="hero" size="lg" />
+                  <FreePostLink where="hero" size="lg" />
                 </Magnetic>
                 <DemoModal variant="ghost" />
               </div>
@@ -301,28 +260,53 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Free offer — straight under the numbers, so the first thing after the
-          proof is something they can have for nothing. */}
+      {/* Free offer — straight under the numbers, with the posts themselves
+          as the picture (acquisition.com shows the product stack; ours is
+          the post). The middle card is sandoitchi's real post; the two either
+          side are clearly labeled samples for made-up restaurants. */}
       <section className="border-t border-line bg-cream">
-        <div className={`${SECTION} grid grid-cols-1 items-center gap-8 py-12 md:grid-cols-[1.4fr_1fr] md:py-14`}>
+        <div className={`${SECTION} grid grid-cols-1 items-center gap-14 py-16 md:grid-cols-[1fr_1.05fr] md:py-24`}>
           <Reveal>
-            <p className="t-label mb-3 text-accent">Free · 10 a week</p>
-            <h2 className="t-title max-w-[20ch]">We&apos;ll make your next hiring post.</h2>
-            <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-ink-soft">
-              Your logo, your roles, ready to post on Instagram in 48 hours. Built like the post that got
-              sandoitchi 38 applicants.
+            <p className="t-label mb-3 text-accent">Start here · Free</p>
+            <h2 className="t-title max-w-[18ch]">We&apos;ll make your next hiring post.</h2>
+            <p className="mt-4 max-w-[44ch] text-[16.5px] leading-relaxed text-ink-soft">
+              Built like the post that got sandoitchi 38 applicants. Ready to post on Instagram in 48 hours.
             </p>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="flex flex-col items-start gap-3 md:items-end">
-              <a
-                href={FREE_POST_MAILTO}
-                className="inline-flex items-center justify-center rounded-full bg-ink px-7 py-4 text-[16px] font-medium text-bg transition-opacity duration-150 hover:opacity-90"
-              >
-                Get my free post →
-              </a>
-              <p className="text-[13px] text-ink-soft">No card needed.</p>
+            <ul className="mt-7 flex flex-col gap-3">
+              {[
+                "Your logo and colors",
+                "The roles you're hiring for",
+                "A comment keyword, so applicants reply right in Instagram",
+                "Ready in 48 hours. No card needed.",
+              ].map((li) => (
+                <li key={li} className="flex items-start gap-2.5 text-[15.5px] text-ink">
+                  <Check className="mt-0.5 size-[18px] flex-none text-accent" />
+                  {li}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <FreePostLink where="showcase" size="lg" />
+              <p className="text-[13.5px] text-ink-soft">We make 10 a week.</p>
             </div>
+          </Reveal>
+          <Reveal delay={150}>
+            <figure>
+              <div className="relative mx-auto aspect-[5/4] w-full max-w-[560px]">
+                <div className="absolute left-0 top-[12%] w-[44%] -rotate-[7deg] overflow-hidden rounded-xl shadow-[0_18px_40px_rgba(38,38,63,0.18)]">
+                  <Image src="/free-post-example-tacos.jpg" alt="Sample hiring post for a made-up taqueria" width={640} height={800} sizes="250px" className="h-auto w-full" />
+                </div>
+                <div className="absolute right-0 top-[12%] w-[44%] rotate-[7deg] overflow-hidden rounded-xl shadow-[0_18px_40px_rgba(38,38,63,0.18)]">
+                  <Image src="/free-post-example-coffee.jpg" alt="Sample hiring post for a made-up coffee shop" width={640} height={800} sizes="250px" className="h-auto w-full" />
+                </div>
+                <div className="absolute left-1/2 top-0 z-10 w-[50%] -translate-x-1/2 overflow-hidden rounded-xl shadow-[0_28px_60px_rgba(38,38,63,0.28)] ring-1 ring-black/5">
+                  <Image src="/free-post-example-sandoitchi.jpg" alt="sandoitchi's real Houston hiring post" width={512} height={640} sizes="280px" className="h-auto w-full" />
+                </div>
+              </div>
+              <figcaption className="mt-6 text-center text-[13px] text-faint">
+                Middle: sandoitchi&apos;s real post, 38 applicants. Sides: samples.
+              </figcaption>
+            </figure>
           </Reveal>
         </div>
       </section>
@@ -487,60 +471,6 @@ export default function LandingPage() {
         </Reveal>
       </section>
 
-      {/* Pricing — one centered column that states the deal before the
-          button: what's charged today, when anything else starts, then the
-          one action. The annual price lives in the terms line under the
-          button, never as the last display number above it. Wording per
-          docs/CLAIMS.md (annual first, monthly figure only as its anchor;
-          no "free trial" — the $149 is charged on day one). */}
-      <section className={SECTION_DIVIDED}>
-        <Reveal>
-          {/* Horizontal: the three billing moments as numbers, left to right,
-              then the guarantee and the one action. Wording per docs/CLAIMS.md
-              (the $149 charged at signup is stated under its number; the
-              annual price leads, the monthly figure is only its anchor). */}
-          <div className="overflow-hidden rounded-[24px] border border-line-strong bg-card">
-            <div className="flex flex-wrap items-baseline justify-between gap-3 px-6 pt-7 sm:px-10 sm:pt-9">
-              <h2 className="t-title">Pricing</h2>
-              <p className="text-[14.5px] text-ink-soft">One price for every location you run.</p>
-            </div>
-            <div className="mt-7 grid grid-cols-1 border-t border-line md:grid-cols-3">
-              {[
-                { k: "Today", n: PRICING.setupFee, d: "Setup, charged at signup." },
-                { k: `Until ${PRICING.freeCandidateCap} screened`, n: "$0", d: `Nothing more until your ${PRICING.freeCandidateCap}th screened candidate.` },
-                {
-                  k: "After that",
-                  n: `${PRICING.priceAnnual}/yr`,
-                  d: `About ${PRICING.priceMonthlyEquivalent}/month. Starts ${PRICING.capNoticeDays} days after your ${PRICING.freeCandidateCap}th.`,
-                },
-              ].map((c, i) => (
-                <div key={c.k} className={`px-6 py-7 sm:px-10 ${i > 0 ? "border-t border-line md:border-l md:border-t-0" : ""}`}>
-                  <p className="t-label mb-3">{c.k}</p>
-                  <p className="font-display text-[clamp(2.4rem,4vw,3.2rem)] font-medium leading-none tracking-[-0.02em] text-ink">{c.n}</p>
-                  <p className="mt-3 text-[14px] leading-snug text-ink-soft">{c.d}</p>
-                </div>
-              ))}
-            </div>
-            <div className="grid grid-cols-1 items-center gap-6 border-t border-line bg-accent-soft px-6 py-7 sm:px-10 md:grid-cols-[1fr_auto]">
-              <div>
-                <p className="flex items-start gap-2.5 text-[15.5px] font-medium text-ink">
-                  <Check className="mt-0.5 size-[18px] flex-none" />
-                  {`No ${PRICING.freeCandidateCap} screened candidates in ${PRICING.guaranteeDays} days? We refund the ${PRICING.setupFee}.`}
-                </p>
-                <p className="mt-1.5 pl-[28px] text-[14px] text-ink-soft">{COST_ANCHOR.head} sandoitchi made 7.</p>
-              </div>
-              <div className="flex flex-col items-stretch gap-2 md:min-w-[260px]">
-                <CTA id="pricing" size="lg" full label={`Start setup · ${PRICING.setupFee}`} />
-                <p className="text-center text-[12.5px] text-ink-soft">Card required. Cancel any time.</p>
-                {SALES_CALL_URL && <BookCallButton url={SALES_CALL_URL} />}
-              </div>
-            </div>
-          </div>
-          {/* One footnote for the page's "*" lines (proof + cost anchor). */}
-          <p className="mt-5 text-[12.5px] leading-snug text-faint">{FOOTNOTE}</p>
-        </Reveal>
-      </section>
-
       {/* FAQ */}
       <section className={SECTION_DIVIDED}>
         <Stagger className="flex flex-col gap-3" step={90}>
@@ -559,7 +489,7 @@ export default function LandingPage() {
             <h2 className="t-display mx-auto max-w-[14ch]">Stop losing applicants.</h2>
             <div className="mt-10">
               <Magnetic>
-                <CTA id="final" size="lg" />
+                <FreePostLink where="final" size="lg" />
               </Magnetic>
             </div>
           </Stagger>
