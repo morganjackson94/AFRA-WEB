@@ -8,21 +8,20 @@ import { join } from "node:path";
 // needs its footnote, and a footnote can't live on a share image. Fonts are
 // committed static TTFs (src/assets/fonts) so nothing is fetched at build.
 
-export const alt = "7 hires in two weeks. One post and a story.";
+export const alt = "7 hires from one post. The first in 5 days.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Wrap units: each number stays on the same line as its noun ("7 hires").
 const HEADLINE: { lead?: string; text: string }[] = [
   { lead: "7", text: "hires" },
+  { text: "from" },
+  { text: "one" },
+  { text: "post." },
+  { text: "The" },
+  { text: "first" },
   { text: "in" },
-  { text: "two" },
-  { text: "weeks." },
-  { text: "One" },
-  { text: "post" },
-  { text: "and" },
-  { text: "a" },
-  { text: "story." },
+  { lead: "5", text: "days." },
 ];
 const SUBLINE = "sandoitchi, Houston · 38 applicants · $0 in ads";
 

@@ -103,19 +103,41 @@ const FEATURES = {
 const PROOF = {
   stat: 7,
   sub: "sandoitchi, Houston. 38 applicants. $0 in ads.",
-  short: "sandoitchi: 7 hires in two weeks from one post and a story. $0 in ads.",
+  short: "sandoitchi: 7 hires from one post and a story, the first in 5 days. $0 in ads.",
   caption: "The post. sandoitchi, Houston, October 23.",
 };
 
-// The Houston numbers as a stat strip under the hero (acquisition.com-style
-// proof bar). Every figure is from sandoitchi's hiring Sheet (docs/CLAIMS.md,
-// "Proof stat — sourcing note"): 38 applicants Oct 23 to Nov 9, 14 of them in
-// the first 24 hours after the post went up, 7 hires. Raw counts only.
+// The stat strip under the hero (acquisition.com-style proof bar). Sourced
+// from sandoitchi's live hiring Sheet and its cell edit history
+// (docs/CLAIMS.md, "Stat strip"): 165 people across every campaign tab, 14 of
+// Houston's 38 in the post's first 24 hours, the first "Hired? = Y" logged 5
+// days after the post went up, 7 hires in total. No dates: they go stale.
 const PROOF_STRIP = [
-  { n: "38", l: "applicants from one post" },
-  { n: "14", l: "in the first 24 hours" },
-  { n: "7", l: "hires in two weeks" },
-  { n: "$0", l: "spent on ads" },
+  { n: "165", l: "applicants sourced for sandoitchi" },
+  { n: "14", l: "applied in the first 24 hours" },
+  { n: "5 days", l: "from post to first hire" },
+  { n: "7", l: "hires from one post, $0 in ads" },
+];
+
+// Free value: what the sandoitchi campaigns showed, as four short lessons an
+// operator can use with or without AFRA. Numbers are Houston's (same Sheet).
+const PLAYBOOK = [
+  {
+    h: "Be ready on day one.",
+    p: "14 of 38 Houston applicants came in the first 24 hours, 28 in the first week. The post's first day is when your best applicants are looking.",
+  },
+  {
+    h: "Ask for a comment, not a link.",
+    p: "“Comment JOBS” keeps the applicant inside Instagram. A link in bio sends them to a form on another site, and that's where people drop off.",
+  },
+  {
+    h: "Screen in three questions.",
+    p: "Experience, the role they want, and one real service question. Their answers tell you more than a resume, and they take two minutes on a phone.",
+  },
+  {
+    h: "End with a booked time.",
+    p: "The conversation should finish with an interview on your calendar, not “we'll be in touch.” Every day of back-and-forth is a day they can take another job.",
+  },
 ];
 
 // The free offer from the sales script (docs/CLAIMS.md, "Free hiring post"):
@@ -276,39 +298,40 @@ export default function LandingPage() {
               </div>
             ))}
           </Stagger>
-          <p className="mt-6 text-[13px] text-faint">sandoitchi, Houston · October 23 to November 9, 2026</p>
+        </div>
+      </section>
+
+      {/* Free offer — straight under the numbers, so the first thing after the
+          proof is something they can have for nothing. */}
+      <section className="border-t border-line bg-cream">
+        <div className={`${SECTION} grid grid-cols-1 items-center gap-8 py-12 md:grid-cols-[1.4fr_1fr] md:py-14`}>
+          <Reveal>
+            <p className="t-label mb-3 text-accent">Free · 10 a week</p>
+            <h2 className="t-title max-w-[20ch]">We&apos;ll make your next hiring post.</h2>
+            <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-ink-soft">
+              Your logo, your roles, ready to post on Instagram in 48 hours. Built like the post that got
+              sandoitchi 38 applicants.
+            </p>
+          </Reveal>
+          <Reveal delay={120}>
+            <div className="flex flex-col items-start gap-3 md:items-end">
+              <a
+                href={FREE_POST_MAILTO}
+                className="inline-flex items-center justify-center rounded-full bg-ink px-7 py-4 text-[16px] font-medium text-bg transition-opacity duration-150 hover:opacity-90"
+              >
+                Get my free post →
+              </a>
+              <p className="text-[13px] text-ink-soft">No card needed.</p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Problem — the page's one pinned, scroll-told moment: the race story
           in three beats. Everything else on the page scrolls normally. */}
-      <section className="border-t border-line">
+      <section className="border-t border-line pb-16 md:pb-24">
         <RaceNarrative />
 
-        {/* Coda — the abandonment framing, static and quiet after the pinned
-            release. Sourced (iCIMS 2025 State of Frontline Hiring: 68%
-            hospitality application abandonment), stated at the "about two
-            thirds" level of generality that doesn't need a citation on-page.
-            Deliberately NOT the "Gen Z attention span" framing — that's a
-            generational claim, not a fact about the application experience,
-            and it's condescending to the exact people operators want to hire.
-            sandoitchi's own numbers (PROOF) are a separate, distinct data
-            point — never blended into this industry-wide claim. */}
-        <div className={`${SECTION} pb-24 md:pb-32`}>
-          <Reveal>
-            <div className="mx-auto max-w-[52ch] border-t border-line pt-14 text-center md:pt-16">
-              <h2 className="t-heading text-ink">Most applicants never finish a long application.</h2>
-              <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">
-                In hospitality, about two thirds of started applications are abandoned. The industry
-                with the most urgent hiring has the worst application experience.
-              </p>
-              <p className="mt-3 text-[15.5px] leading-relaxed text-ink-soft">
-                Your applicants are on their phones, in Instagram. AFRA meets them there: a two
-                minute conversation instead of a form they will never finish.
-              </p>
-            </div>
-          </Reveal>
-        </div>
       </section>
 
       {/* VSL */}
@@ -355,7 +378,7 @@ export default function LandingPage() {
           <div className="md:pt-2">
             {/* The hires count keeps the counting amber numeral as the view's one accent. */}
             <p className="font-display text-[clamp(2.25rem,4.6vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.01em] text-ink [text-wrap:balance]">
-              <CountUp to={PROOF.stat} className="text-accent" /> hires in two weeks. One post and a story.
+              <CountUp to={PROOF.stat} className="text-accent" /> hires from one post. The first in five days.
             </p>
             <p className="mt-5 max-w-[38ch] text-[17px] leading-relaxed text-ink-soft">{PROOF.sub}</p>
 
@@ -379,6 +402,25 @@ export default function LandingPage() {
               </p>
             </div>
           </div>
+        </Stagger>
+      </section>
+
+      {/* Playbook — free value: four lessons from the sandoitchi campaigns. */}
+      <section className={SECTION_DIVIDED}>
+        <Reveal>
+          <p className="t-label mb-5">Free playbook</p>
+          <h2 className="t-title mb-12 max-w-[22ch]">What 165 applicants taught us about hiring on Instagram.</h2>
+        </Reveal>
+        <Stagger className="grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2" step={90}>
+          {PLAYBOOK.map((l, i) => (
+            <div key={l.h} className="grid grid-cols-[auto_1fr] gap-5 border-t border-line pt-6">
+              <span className="font-display text-[2.25rem] font-medium leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 className="t-heading">{l.h}</h3>
+                <p className="mt-2.5 max-w-[46ch] text-[15px] leading-relaxed text-ink-soft">{l.p}</p>
+              </div>
+            </div>
+          ))}
         </Stagger>
       </section>
 
@@ -453,68 +495,49 @@ export default function LandingPage() {
           no "free trial" — the $149 is charged on day one). */}
       <section className={SECTION_DIVIDED}>
         <Reveal>
-          <div className="mx-auto max-w-[560px] rounded-[24px] border border-line-strong bg-card p-5 sm:p-10">
-            <p className="t-label mb-4">Pricing</p>
-            <h2 className="text-[2rem] leading-[1.08] tracking-[-0.01em] text-ink [font-family:var(--font-display)] [font-weight:500] [text-wrap:balance] sm:text-[2.5rem]">
-              {PRICING.setupFee} to set up. Nothing more until {PRICING.freeCandidateCap} screened candidates.
-            </h2>
-
-            {/* The guarantee as its own line, not buried in the terms. */}
-            <p className="mt-5 flex items-start gap-2.5 rounded-xl bg-accent-soft px-4 py-3 text-[15px] font-medium text-ink">
-              <Check className="mt-0.5 size-[18px] flex-none text-ink" />
-              {`No ${PRICING.freeCandidateCap} screened candidates in your first ${PRICING.guaranteeDays} days? We refund the ${PRICING.setupFee}.`}
-            </p>
-
-            <div className="mt-7">
-              <CTA id="pricing" size="lg" full label={`Start setup · ${PRICING.setupFee}`} />
+          {/* Horizontal: the three billing moments as numbers, left to right,
+              then the guarantee and the one action. Wording per docs/CLAIMS.md
+              (the $149 charged at signup is stated under its number; the
+              annual price leads, the monthly figure is only its anchor). */}
+          <div className="overflow-hidden rounded-[24px] border border-line-strong bg-card">
+            <div className="flex flex-wrap items-baseline justify-between gap-3 px-6 pt-7 sm:px-10 sm:pt-9">
+              <h2 className="t-title">Pricing</h2>
+              <p className="text-[14.5px] text-ink-soft">One price for every location you run.</p>
             </div>
-            {/* Terms + setup-fee disclosure in one line (docs/CLAIMS.md,
-                Billing disclosure): the $149 is charged at signup. */}
-            <p className="mt-3 text-[13px] leading-snug text-ink-soft">
-              {`${PRICING.setupFee} is charged at signup. Then ${PRICING.priceAnnual}/year (about ${PRICING.priceMonthlyEquivalent}/month), every location, starting ${PRICING.capNoticeDays} days after your ${PRICING.freeCandidateCap}th screened candidate. Card required.`}
-            </p>
-            {SALES_CALL_URL && (
-              <div className="mt-4">
-                <BookCallButton url={SALES_CALL_URL} />
-              </div>
-            )}
-
-            <div className="mt-8 grid grid-cols-1 gap-6 border-t border-line pt-8 sm:grid-cols-[1fr_1.1fr]">
+            <div className="mt-7 grid grid-cols-1 border-t border-line md:grid-cols-3">
+              {[
+                { k: "Today", n: PRICING.setupFee, d: "Setup, charged at signup." },
+                { k: `Until ${PRICING.freeCandidateCap} screened candidates`, n: "$0", d: "Nothing more is charged." },
+                {
+                  k: "After that",
+                  n: `${PRICING.priceAnnual}/yr`,
+                  d: `About ${PRICING.priceMonthlyEquivalent}/month. Starts ${PRICING.capNoticeDays} days after your ${PRICING.freeCandidateCap}th.`,
+                },
+              ].map((c, i) => (
+                <div key={c.k} className={`px-6 py-7 sm:px-10 ${i > 0 ? "border-t border-line md:border-l md:border-t-0" : ""}`}>
+                  <p className="t-label mb-3">{c.k}</p>
+                  <p className="font-display text-[clamp(2.4rem,4vw,3.2rem)] font-medium leading-none tracking-[-0.02em] text-ink">{c.n}</p>
+                  <p className="mt-3 text-[14px] leading-snug text-ink-soft">{c.d}</p>
+                </div>
+              ))}
+            </div>
+            <div className="grid grid-cols-1 items-center gap-6 border-t border-line bg-accent-soft px-6 py-7 sm:px-10 md:grid-cols-[1fr_auto]">
               <div>
-                <p className="text-[15px] font-semibold text-ink">{COST_ANCHOR.head}</p>
-                <p className="mt-1 text-[14.5px] leading-relaxed text-ink-soft">sandoitchi made 7 in two weeks.</p>
+                <p className="flex items-start gap-2.5 text-[15.5px] font-medium text-ink">
+                  <Check className="mt-0.5 size-[18px] flex-none" />
+                  {`No ${PRICING.freeCandidateCap} screened candidates in ${PRICING.guaranteeDays} days? We refund the ${PRICING.setupFee}.`}
+                </p>
+                <p className="mt-1.5 pl-[28px] text-[14px] text-ink-soft">{COST_ANCHOR.head} sandoitchi made 7.</p>
               </div>
-              <ul className="flex flex-col gap-2.5">
-                {[
-                  "Every applicant answered in seconds",
-                  "Your screening questions",
-                  "Interviews booked on your calendar",
-                  "Every location, one price",
-                ].map((li) => (
-                  <li key={li} className="flex items-start gap-2.5 text-[14.5px]">
-                    <Check className="mt-0.5 size-[17px] flex-none text-ink-soft" />
-                    {li}
-                  </li>
-                ))}
-              </ul>
+              <div className="flex flex-col items-stretch gap-2 md:min-w-[260px]">
+                <CTA id="pricing" size="lg" full label={`Start setup · ${PRICING.setupFee}`} />
+                <p className="text-center text-[12.5px] text-ink-soft">Card required. Cancel any time.</p>
+                {SALES_CALL_URL && <BookCallButton url={SALES_CALL_URL} />}
+              </div>
             </div>
-          </div>
-
-          {/* The free offer, for anyone not ready to pay: one quiet card. */}
-          <div className="mx-auto mt-5 flex max-w-[560px] flex-col items-start gap-4 rounded-[20px] border border-line bg-cream p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
-            <div>
-              <p className="text-[16px] font-semibold text-ink">Not ready? Start with a free hiring post.</p>
-              <p className="mt-1 text-[14px] leading-relaxed text-ink-soft">Your logo, ready to post in 48 hours. We make 10 a week.</p>
-            </div>
-            <a
-              href={FREE_POST_MAILTO}
-              className="inline-flex flex-none items-center justify-center rounded-full border border-line-strong px-5 py-2.5 text-[14.5px] font-medium text-ink transition duration-150 hover:bg-card"
-            >
-              Get my free post
-            </a>
           </div>
           {/* One footnote for the page's "*" lines (proof + cost anchor). */}
-          <p className="mx-auto mt-5 max-w-[560px] text-[12.5px] leading-snug text-faint">{FOOTNOTE}</p>
+          <p className="mt-5 text-[12.5px] leading-snug text-faint">{FOOTNOTE}</p>
         </Reveal>
       </section>
 

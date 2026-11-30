@@ -195,10 +195,25 @@ Verified October 2026 against the code; copy must describe exactly this.
   over about two weeks (Oct 23 – Nov 9, 2026), from one organic Instagram post and story, $0 ad spend.
   Source: the location's hiring Google Sheet and its cell edit history ("Reached Out?" / "Hired?").
   Public naming with these figures approved by sandoitchi, November 16, 2026.
-- **Stat strip (November 30, 2026):** "38 applicants from one post · 14 in the first 24 hours · 7 hires in
-  two weeks · $0 spent on ads". The 14 is counted from the Sheet's "Applied Date" timestamps: 14 of the 38
-  applied within 24 hours of the first (Oct 23, 17:05). Rows dated before Oct 23 are test rows and excluded.
-  Hire dates are not stamped in the Sheet, so no per-hire time-to-hire figure is published.
+- **Stat strip (November 30, 2026, rev. 2), from the live "Sando Hiring Dashboard" and its cell edit history
+  (Sheets > right-click > Show edit history), read November 30:**
+  - **165 applicants sourced for sandoitchi**: unique people across every campaign tab (Response_DTX_2025 31,
+    Response_Denver_2026 69, Response_TEMP_2026 22, Response_Houston_2026 39, Response_Dallas_2026 5 = 166, minus 1
+    person in both TEMP and DTX). 170 applications before de-duplicating. Excludes the "Example", "Test Tester",
+    "Hello Hi", "Just just" and test@me.com rows.
+  - **14 applied in the first 24 hours**: Houston "Applied Date", counted from the first application (Oct 23, 17:05).
+    28 in the first 7 days, 35 in the first 14.
+  - **5 days from post to first hire**: the first two Houston "Hired?" cells were set to Y on Oct 28 (5:28 PM, 5:40 PM),
+    5.0 days after the first application. Hire log, in order: Oct 28, Oct 28, Oct 29, Oct 29, Nov 10, Nov 10, Nov 11.
+    Median 5.0 days from an applicant's application to their hire being logged.
+  - **Correction, "7 hires in two weeks"**: the edit history shows 4 hires logged by day 6 and all 7 by day 19
+    (Nov 11). Two of the last three were logged in one batch on Nov 10, 8:50 PM, alongside reach-outs, so the hires may
+    have happened earlier, but the log can't show it. The homepage and OG image now say "7 hires from one post. The
+    first in 5 days." The VSL, the sales script (afra-start) and `canon3.py` still say "two weeks" until the founder
+    decides.
+  - The edit history records when the manager updated the Sheet, which is no earlier than the event itself. "Reached
+    Out?" was mostly filled in batches (Oct 26, Oct 28, Nov 2, Nov 8, Nov 10); median 2.2 days from application.
+    That number is internal only, never public.
 - **Previous figure (retired from the site):** sandoitchi, Dallas, TX — 58 applicants, 4 front-of-house
   hires, 3 days, from a single Instagram story, $0 ad spend. Approved October 2026.
 - **Value estimates:** "~$4,000 in value" and "pays for itself at five hires" ($4,788/yr) are estimates
@@ -336,7 +351,10 @@ Approved by the founder for the public VSL (`public/afra-vsl-2027.mp4`, homepage
   for the boost; never state a budget or cap.
 - **"Answered in 4 seconds"**: an example figure inside the demo, always under its "example only" label.
 
-**Free hiring post** (offer bar and pricing section): "we'll make your Instagram hiring post, with your logo, in
+**Free hiring post** (offer bar and the band under the stat strip): "we'll make your Instagram hiring post, with your logo, in
 48 hours" and "We make 10 a week." Same offer and limits as the sales script. Requests arrive by email
 (`FREE_POST_MAILTO` in `src/app/page.tsx`) until there's a signup path for it.
+
+**Free playbook** (homepage, after the case study): four lessons. Its numbers are the Houston ones above (14 in the
+first 24 hours, 28 in the first week). Advice, not claims about AFRA's performance.
 
