@@ -260,14 +260,14 @@ export default async function DashboardPage({
   } else if (waiting.length > 0) {
     rightNow = (
       <>
-        <span className="hl is-drawn">{waiting.length}</span>{" "}
+        <span className="font-semibold">{waiting.length}</span>{" "}
         {waiting.length === 1 ? "applicant is" : "applicants are"} waiting on you.
       </>
     );
   } else if (interviewsToday.length > 0) {
     rightNow = (
       <>
-        <span className="hl is-drawn">{interviewsToday.length}</span>{" "}
+        <span className="font-semibold">{interviewsToday.length}</span>{" "}
         {interviewsToday.length === 1 ? "interview" : "interviews"} today.
       </>
     );

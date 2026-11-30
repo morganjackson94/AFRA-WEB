@@ -6,7 +6,7 @@
    Text: deep periwinkle-navy — the old dark ground survives as the ink, so
    the brand DNA carries through the flip. Accent (Nov 30, 2026): neutral.
    Primary fills are sand with navy text (navy fills read too heavy), and
-   emphasis is the serif italic with a fine sand rule drawn under it (.hl),
+   emphasis is a hollow navy outline with a sand echo (.hl, display sizes),
    never a colored word. Sand is a FILL only: never text, never an icon color.
    Amber retired from the site because it is the video's accent. Secondary: dusty rose, one rule per view. Tertiary: aged
    gold, fine detail only. No pure black, no pure white surfaces except
@@ -235,29 +235,32 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   .hl — emphasis. The words turn to the serif italic and a fine sand rule
-   draws in underneath, left to right, once their Reveal parent is visible
-   (or at once with .is-drawn). The rule clones across line breaks, so a
-   phrase that wraps gets a rule on each line. Reduced motion: drawn already.
+   .hl — emphasis, from the AFRA board (same.energy/collections/AFRA): the
+   outlined, hand-cut lettering and the offset "echo" of the pointing hand.
+   The words lift out of the ink: the fill drains to a hollow navy outline
+   and a sand print of the letters slides out beneath, down and right, once
+   the Reveal parent is visible (or at once with .is-drawn). Display sizes
+   only (the stroke is sized in em). Without text-stroke support the words
+   stay solid ink, so they can never disappear. Reduced motion: final state.
    --------------------------------------------------------------------------- */
-.hl {
-  font-family: var(--font-display);
-  font-style: italic;
-  background-image: linear-gradient(var(--color-accent-edge), var(--color-accent-edge));
-  background-repeat: no-repeat;
-  background-position: 0 92%;
-  background-size: 100% max(2px, 0.055em);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  padding-bottom: 0.04em;
-}
-@media (prefers-reduced-motion: no-preference) {
+@supports (-webkit-text-stroke: 1px) {
   .hl {
-    background-size: 0% max(2px, 0.055em);
-    transition: background-size 1100ms cubic-bezier(0.22, 1, 0.36, 1) 450ms;
+    color: transparent;
+    -webkit-text-stroke: max(1px, 0.018em) var(--color-ink);
+    text-shadow: 0.05em 0.05em 0 var(--color-accent);
   }
-  .is-visible .hl,
-  .hl.is-drawn {
-    background-size: 100% max(2px, 0.055em);
+  @media (prefers-reduced-motion: no-preference) {
+    .hl {
+      color: var(--color-ink);
+      text-shadow: 0 0 0 transparent;
+      transition:
+        color 700ms cubic-bezier(0.22, 1, 0.36, 1) 450ms,
+        text-shadow 900ms cubic-bezier(0.22, 1, 0.36, 1) 650ms;
+    }
+    .is-visible .hl,
+    .hl.is-drawn {
+      color: transparent;
+      text-shadow: 0.05em 0.05em 0 var(--color-accent);
+    }
   }
 }
