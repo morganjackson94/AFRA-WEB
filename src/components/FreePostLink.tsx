@@ -9,7 +9,7 @@ import { captureAttribution, getOrCreateSessionId, sendFunnelBeacon } from "../l
 // there smoothly and puts the cursor in the first field. Same cta_click beacon
 // as CTA.tsx, told apart by elementId ("free_post_<where>").
 const STYLES = {
-  accent: "border border-accent bg-accent text-accent-ink",
+  accent: "border border-accent-edge bg-accent text-accent-ink",
   ink: "border border-ink bg-ink text-bg",
   outline: "border border-line-strong bg-transparent text-ink hover:bg-cream",
 } as const;

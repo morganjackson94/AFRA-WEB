@@ -10,7 +10,7 @@ import { VSL_CAPTIONS, VSL_POSTER, VSL_SRC } from "../lib/vsl";
 // ancestors (e.g. the Reveal wrappers), which would otherwise become the
 // containing block for `fixed` and clip the scrim short of the viewport.
 
-export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" }) {
+export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" | "phone" }) {
   const [open, setOpen] = useState(false);
   const [previewInView, setPreviewInView] = useState(false);
   const previewRef = useRef<HTMLVideoElement>(null);
@@ -98,7 +98,35 @@ export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" 
 
   return (
     <>
-      {variant === "ghost" ? (
+      {variant === "phone" ? (
+        // The hero phone: the phone from the video itself (cut from
+        // afra-vsl-2027.mp4, 0:23 to 1:16, 1.25x, muted loop). Tapping it opens
+        // the full demo. The crop is the phone's exact bounds; the elliptical
+        // radius matches the phone's own corners so no video background shows.
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Play the 2-minute demo"
+          className="group relative mx-auto block w-full max-w-[300px] cursor-pointer rounded-[16%/7.8%] [filter:drop-shadow(0_30px_50px_rgba(38,38,63,0.24))] lg:mr-0"
+        >
+          <video
+            src="/hero-phone-vsl.mp4"
+            poster="/hero-phone-vsl.jpg"
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-hidden="true"
+            className="block h-auto w-full rounded-[16%/7.8%] transition-transform duration-300 group-hover:scale-[1.015]"
+          />
+          <span className="absolute -left-6 bottom-[18%] flex items-center gap-2.5 rounded-full border border-line-strong bg-bg py-2 pl-2 pr-4 text-[14px] font-medium text-ink shadow-[0_10px_30px_rgba(38,38,63,0.18)] transition-transform duration-200 group-hover:scale-105 sm:-left-14">
+            <span className="grid size-9 place-items-center rounded-full border border-accent-edge bg-accent">
+              <Play className="ml-0.5 size-4 text-ink" />
+            </span>
+            Watch the demo · 2 min
+          </span>
+        </button>
+      ) : variant === "ghost" ? (
         <button
           onClick={() => setOpen(true)}
           className="inline-flex items-center gap-2 rounded-xl border border-line-strong px-6 py-3.5 text-base font-medium hover:border-ink"

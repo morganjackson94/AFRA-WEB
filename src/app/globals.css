@@ -5,8 +5,9 @@
    Ground: cream paper (#FCF7F1, Hermès' own body color, verified 2026-08-20).
    Text: deep periwinkle-navy — the old dark ground survives as the ink, so
    the brand DNA carries through the flip. Accent (Nov 30, 2026): neutral.
-   Primary fills are the ink itself (cream text on navy); emphasis is a warm
-   sand HIGHLIGHT drawn behind words like a marker, never a colored word.
+   Primary fills are sand with navy text (navy fills read too heavy), and
+   emphasis is the same sand drawn behind words like a marker, never a
+   colored word. Sand is a FILL only: never text, never an icon color.
    Amber retired from the site because it is the video's accent. Secondary: dusty rose, one rule per view. Tertiary: aged
    gold, fine detail only. No pure black, no pure white surfaces except
    lifted cards. All surfaces reference these tokens — no one-off hex in
@@ -14,7 +15,7 @@
    move), never black scrims with light text.
 
    Contrast (WCAG AA) on paper #FCF7F1: ink 13.9:1, ink-soft 6.6:1, gold
-   faint 4.9:1, rose 5.2:1. Cream on the navy accent fill 13.9:1. The sand
+   faint 4.9:1, rose 5.2:1. Navy on the sand accent fill 9.6:1. The sand
    highlight is a background only — text on it stays ink (12.2:1).
    =========================================================================== */
 @theme inline {
@@ -28,12 +29,13 @@
   --color-faint: #8a7440; /* aged gold (AA-tuned for paper) — tertiary (4.9:1) */
   --color-line: rgba(38, 38, 63, 0.13); /* ink hairline */
   --color-line-strong: rgba(38, 38, 63, 0.24); /* strong line */
-  --color-accent: #26263f; /* neutral primary fill = the ink (buttons, bars) */
-  --color-accent-ink: #fcf7f1; /* cream text on the navy fill (13.9:1) */
+  --color-accent: #dccbac; /* sand — neutral primary fill (buttons, offer bar); ink text on it 9.6:1 */
+  --color-accent-edge: #c4ae88; /* sand edge so a sand button holds its shape on deeper paper */
+  --color-accent-ink: #26263f; /* navy text on sand */
   --color-accent-soft: rgba(229, 215, 190, 0.42); /* sand-tinted paper — honesty fill */
   --color-highlight: #e5d7be; /* warm sand marker — the one emphasis device */
   --color-rose: #a3574b; /* dusty rose, deepened for paper (5.2:1) */
-  --color-green: #26263f; /* back-compat alias → accent */
+  --color-green: #dccbac; /* back-compat alias → accent */
   --color-green-soft: rgba(229, 215, 190, 0.42); /* back-compat → accent-soft */
 
   /* --- Threshold (onboarding) — SAME paper world, one system --- */

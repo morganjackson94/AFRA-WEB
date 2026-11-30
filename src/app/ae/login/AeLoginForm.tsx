@@ -32,7 +32,7 @@ export function AeLoginForm({ next }: { next: string }) {
         <button
           type="submit"
           disabled={pending}
-          className="w-full rounded-full bg-accent px-6 py-3.5 text-base font-medium text-accent-ink transition hover:opacity-90 disabled:opacity-50"
+          className="w-full rounded-full border border-accent-edge bg-accent px-6 py-3.5 text-base font-medium text-accent-ink transition hover:opacity-90 disabled:opacity-50"
         >
           {pending ? "Signing in…" : "Sign in"}
         </button>

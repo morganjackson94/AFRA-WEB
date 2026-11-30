@@ -55,7 +55,7 @@ export function FreePostForm() {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center justify-center rounded-full bg-accent px-8 py-4 text-base font-medium text-accent-ink transition duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
+          className="inline-flex items-center justify-center rounded-full border border-accent-edge bg-accent px-8 py-4 text-base font-medium text-accent-ink transition duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
         >
           {pending ? "Sending…" : "Get my free post"}
         </button>

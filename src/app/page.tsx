@@ -228,21 +228,9 @@ export default function LandingPage() {
             </Reveal>
           </div>
 
-          {/* Real product screenshot — a transparent (RGBA) phone cutout. No
-              box: it floats, with a drop-shadow hugging the phone silhouette,
-              bleeding into the right gutter (root's overflow-x-clip hides the
-              spillover). */}
+          {/* The phone from the video, looping; tap it to watch the demo. */}
           <Reveal delay={240}>
-            <video
-              src="/hero-phone3.mp4"
-              poster="/hero-phone.webp"
-              autoPlay
-              loop
-              muted
-              playsInline
-              aria-label="AFRA screening a job applicant by chat."
-              className="mx-auto h-auto w-full max-w-[420px] rounded-[2.5rem] lg:mx-0 lg:max-w-none lg:w-[560px] [filter:drop-shadow(0_30px_50px_rgba(38,38,63,0.22))]"
-            />
+            <DemoModal variant="phone" />
           </Reveal>
         </div>
       </header>
