@@ -107,6 +107,22 @@ const PROOF = {
   caption: "The post. sandoitchi, Houston, October 23.",
 };
 
+// The Houston numbers as a stat strip under the hero (acquisition.com-style
+// proof bar). Every figure is from sandoitchi's hiring Sheet (docs/CLAIMS.md,
+// "Proof stat — sourcing note"): 38 applicants Oct 23 to Nov 9, 14 of them in
+// the first 24 hours after the post went up, 7 hires. Raw counts only.
+const PROOF_STRIP = [
+  { n: "38", l: "applicants from one post" },
+  { n: "14", l: "in the first 24 hours" },
+  { n: "7", l: "hires in two weeks" },
+  { n: "$0", l: "spent on ads" },
+];
+
+// The free offer from the sales script (docs/CLAIMS.md, "Free hiring post"):
+// a ready-to-post Instagram hiring post with their logo, within 48 hours,
+// 10 a week. No signup path for it yet, so it starts as an email.
+const FREE_POST_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Free hiring post")}&body=${encodeURIComponent("Restaurant:\nInstagram handle:\nRoles you're hiring for:\n")}`;
+
 // Cost anchor — sits directly beside the annual price (docs/CLAIMS.md).
 const COST_ANCHOR = {
   head: "Pays for itself at five hires.*",
@@ -157,7 +173,7 @@ const FAQ: { q: string; a: string | string[] }[] = [
       "Candidates book their interview straight into your calendar",
       "One simple dashboard for every location",
       "Personal setup. We build and connect your flow for you.",
-      "First 20 screened candidates free",
+      "Nothing more charged until 20 screened candidates",
     ],
   },
 ];
@@ -169,6 +185,14 @@ export default function LandingPage() {
     // create a scroll container, so the sticky nav keeps working.
     <div className="bg-bg text-ink overflow-x-clip">
       <LandingViewTracker />
+      {/* Offer bar — the free hiring post, the one offer that asks nothing. */}
+      <a
+        href={FREE_POST_MAILTO}
+        className="block bg-accent px-6 py-2.5 text-center text-[13.5px] font-medium text-accent-ink transition-opacity hover:opacity-90"
+      >
+        <span className="font-semibold">Free:</span> we&apos;ll make your Instagram hiring post, with your logo, in 48 hours.{" "}
+        <span className="underline underline-offset-4">Get yours →</span>
+      </a>
       {/* Nav */}
       <nav className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
         <div className={`${SECTION} flex items-center justify-between py-4`}>
@@ -199,7 +223,7 @@ export default function LandingPage() {
           {/* Scale is capped (not the global t-display max) so this exact
               headline holds two balanced lines at every desktop width. */}
           <h1 className="t-display mb-10 max-w-[24ch] text-[clamp(3rem,6.5vw,5.25rem)] md:mb-14">
-            Answer applicants before they apply elsewhere.
+            Answer applicants <span className="text-accent">before they apply elsewhere.</span>
           </h1>
         </Reveal>
         <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-[1fr_0.9fr] md:gap-16">
@@ -239,6 +263,22 @@ export default function LandingPage() {
           </Reveal>
         </div>
       </header>
+
+      {/* Proof strip — four sourced Houston numbers, big and plain, right
+          under the promise (the acquisition.com move: claim, then numbers). */}
+      <section className="border-t border-line">
+        <div className={`${SECTION} py-10 md:py-12`}>
+          <Stagger className="grid grid-cols-2 gap-y-8 md:grid-cols-4" step={90}>
+            {PROOF_STRIP.map((s) => (
+              <div key={s.l} className="border-l-2 border-accent pl-5">
+                <p className="font-display text-[clamp(2.4rem,4.4vw,3.4rem)] font-medium leading-none tracking-[-0.02em] text-ink">{s.n}</p>
+                <p className="mt-2 text-[13px] font-medium uppercase tracking-[0.08em] text-ink-soft">{s.l}</p>
+              </div>
+            ))}
+          </Stagger>
+          <p className="mt-6 text-[13px] text-faint">sandoitchi, Houston · October 23 to November 9, 2026</p>
+        </div>
+      </section>
 
       {/* Problem — the page's one pinned, scroll-told moment: the race story
           in three beats. Everything else on the page scrolls normally. */}
@@ -419,41 +459,59 @@ export default function LandingPage() {
               {PRICING.setupFee} to set up. Nothing more until {PRICING.freeCandidateCap} screened candidates.
             </h2>
 
-            <div className="mt-8">
+            {/* The guarantee as its own line, not buried in the terms. */}
+            <p className="mt-5 flex items-start gap-2.5 rounded-xl bg-accent-soft px-4 py-3 text-[15px] font-medium text-ink">
+              <Check className="mt-0.5 size-[18px] flex-none text-ink" />
+              {`No ${PRICING.freeCandidateCap} screened candidates in your first ${PRICING.guaranteeDays} days? We refund the ${PRICING.setupFee}.`}
+            </p>
+
+            <div className="mt-7">
               <CTA id="pricing" size="lg" full label={`Start setup · ${PRICING.setupFee}`} />
             </div>
+            {/* Terms + setup-fee disclosure in one line (docs/CLAIMS.md,
+                Billing disclosure): the $149 is charged at signup. */}
             <p className="mt-3 text-[13px] leading-snug text-ink-soft">
-              {`Then ${PRICING.priceAnnual}/year (about ${PRICING.priceMonthlyEquivalent}/month), starting ${PRICING.capNoticeDays} days after your ${PRICING.freeCandidateCap}th screened candidate. No ${PRICING.freeCandidateCap} in your first ${PRICING.guaranteeDays} days? We refund the ${PRICING.setupFee} and cancel. Card required.`}
+              {`${PRICING.setupFee} is charged at signup. Then ${PRICING.priceAnnual}/year (about ${PRICING.priceMonthlyEquivalent}/month), every location, starting ${PRICING.capNoticeDays} days after your ${PRICING.freeCandidateCap}th screened candidate. Card required.`}
             </p>
-            {/* Setup-fee disclosure, directly under the price (docs/CLAIMS.md,
-                Billing disclosure): any copy naming the price or trial states
-                the $149 charged at signup. */}
-            <p className="mt-1.5 text-[13px] leading-snug text-ink-soft">{`+ ${PRICING.setupFee} one-time setup, charged at signup.`}</p>
-            <p className="mt-5 text-[15px] font-semibold text-ink">{COST_ANCHOR.head}</p>
-            <p className="mt-1 text-[14.5px] leading-relaxed text-ink-soft">{COST_ANCHOR.body}</p>
             {SALES_CALL_URL && (
               <div className="mt-4">
                 <BookCallButton url={SALES_CALL_URL} />
               </div>
             )}
 
-            <div className="mt-8 border-t border-line pt-8">
-              <p className="t-label mb-5">What&apos;s included</p>
-              <ul className="grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-6 border-t border-line pt-8 sm:grid-cols-[1fr_1.1fr]">
+              <div>
+                <p className="text-[15px] font-semibold text-ink">{COST_ANCHOR.head}</p>
+                <p className="mt-1 text-[14.5px] leading-relaxed text-ink-soft">sandoitchi made 7 in two weeks.</p>
+              </div>
+              <ul className="flex flex-col gap-2.5">
                 {[
-                  "Instant replies to every applicant",
-                  "Automatic screening questions",
-                  "Candidates book straight into your calendar",
-                  "One simple dashboard",
-                  "Every location you run, one price",
+                  "Every applicant answered in seconds",
+                  "Your screening questions",
+                  "Interviews booked on your calendar",
+                  "Every location, one price",
                 ].map((li) => (
-                  <li key={li} className="flex items-start gap-2.5 text-[15px]">
-                    <Check className="mt-0.5 size-[18px] flex-none text-ink-soft" />
+                  <li key={li} className="flex items-start gap-2.5 text-[14.5px]">
+                    <Check className="mt-0.5 size-[17px] flex-none text-ink-soft" />
                     {li}
                   </li>
                 ))}
               </ul>
             </div>
+          </div>
+
+          {/* The free offer, for anyone not ready to pay: one quiet card. */}
+          <div className="mx-auto mt-5 flex max-w-[560px] flex-col items-start gap-4 rounded-[20px] border border-line bg-cream p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+            <div>
+              <p className="text-[16px] font-semibold text-ink">Not ready? Start with a free hiring post.</p>
+              <p className="mt-1 text-[14px] leading-relaxed text-ink-soft">Your logo, ready to post in 48 hours. We make 10 a week.</p>
+            </div>
+            <a
+              href={FREE_POST_MAILTO}
+              className="inline-flex flex-none items-center justify-center rounded-full border border-line-strong px-5 py-2.5 text-[14.5px] font-medium text-ink transition duration-150 hover:bg-card"
+            >
+              Get my free post
+            </a>
           </div>
           {/* One footnote for the page's "*" lines (proof + cost anchor). */}
           <p className="mx-auto mt-5 max-w-[560px] text-[12.5px] leading-snug text-faint">{FOOTNOTE}</p>

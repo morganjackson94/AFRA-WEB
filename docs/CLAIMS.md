@@ -195,6 +195,10 @@ Verified October 2026 against the code; copy must describe exactly this.
   over about two weeks (Oct 23 – Nov 9, 2026), from one organic Instagram post and story, $0 ad spend.
   Source: the location's hiring Google Sheet and its cell edit history ("Reached Out?" / "Hired?").
   Public naming with these figures approved by sandoitchi, November 16, 2026.
+- **Stat strip (November 30, 2026):** "38 applicants from one post · 14 in the first 24 hours · 7 hires in
+  two weeks · $0 spent on ads". The 14 is counted from the Sheet's "Applied Date" timestamps: 14 of the 38
+  applied within 24 hours of the first (Oct 23, 17:05). Rows dated before Oct 23 are test rows and excluded.
+  Hire dates are not stamped in the Sheet, so no per-hire time-to-hire figure is published.
 - **Previous figure (retired from the site):** sandoitchi, Dallas, TX — 58 applicants, 4 front-of-house
   hires, 3 days, from a single Instagram story, $0 ad spend. Approved October 2026.
 - **Value estimates:** "~$4,000 in value" and "pays for itself at five hires" ($4,788/yr) are estimates
@@ -319,3 +323,20 @@ shipping the claim — not to ship the claim without one.
 - The Meta trial→paid conversion pixel event (the real revenue signal, as opposed to `StartTrial` at
   signup) is a deliberately descoped fast-follow — see the doc comment on `getCheckoutSessionAmount` in
   `src/lib/billing.ts` for why and what the eventual fix looks like.
+
+## VSL and free offer (approved November 30, 2026)
+
+Approved by the founder for the public VSL (`public/afra-vsl-2027.mp4`, homepage player and `/watch`):
+
+- **"100 comments on the post"**: from sandoitchi's Houston post as shown in `sandoitchi-houston-post-v2.jpg`.
+- **"2 in 3 hospitality applicants quit before they finish"**: third-party, credited on screen (Pin, "Applicant
+  drop-off rates," April 2026: 68% of hospitality applications abandoned). Industry-wide, never blended with
+  sandoitchi's own numbers.
+- **"We put your post in front of local job seekers. You never pay for the ads."**: the current offer. AFRA pays
+  for the boost; never state a budget or cap.
+- **"Answered in 4 seconds"**: an example figure inside the demo, always under its "example only" label.
+
+**Free hiring post** (offer bar and pricing section): "we'll make your Instagram hiring post, with your logo, in
+48 hours" and "We make 10 a week." Same offer and limits as the sales script. Requests arrive by email
+(`FREE_POST_MAILTO` in `src/app/page.tsx`) until there's a signup path for it.
+
