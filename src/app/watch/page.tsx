@@ -20,8 +20,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: VSL_TITLE,
     description: DESCRIPTION,
-    type: "video.other",
-    videos: [{ url: VSL_SRC, width: 1920, height: 1080, type: "video/mp4" }],
+    // No og:video: Next doesn't resolve a relative video URL against
+    // metadataBase, and messaging apps only use the image card anyway.
   },
   twitter: { card: "summary_large_image", title: VSL_TITLE, description: DESCRIPTION },
 };
