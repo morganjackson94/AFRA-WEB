@@ -34,7 +34,7 @@ async function siteTokens() {
     if (!m) throw new Error(`opengraph-image: --color-${name} not found in globals.css`);
     return m[1];
   };
-  return { ink: token("ink"), bg: token("bg"), accent: token("accent") };
+  return { ink: token("ink"), bg: token("bg"), accent: token("highlight") };
 }
 
 const font = (file: string) => readFile(join(process.cwd(), "src/assets/fonts", file));
@@ -62,7 +62,7 @@ export default async function Image() {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
-          {/* Word-per-item so "7" can carry the amber accent, as on the page. */}
+          {/* Word-per-item so "7" can carry the sand highlight, as on the page. */}
           <div
             style={{
               display: "flex",

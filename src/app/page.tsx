@@ -4,6 +4,7 @@ import { DemoModal } from "./DemoModal";
 import { BackgroundSlideshow } from "../components/BackgroundSlideshow";
 import { CountUp } from "../components/CountUp";
 import { FreePostLink } from "../components/FreePostLink";
+import { PostStack } from "../components/PostStack";
 import { FaqItem } from "../components/FaqItem";
 import { Bolt, Check, Filter, Instagram } from "../components/Icons";
 import { LandingViewTracker } from "../components/LandingViewTracker";
@@ -204,7 +205,7 @@ export default function LandingPage() {
           {/* Scale is capped (not the global t-display max) so this exact
               headline holds two balanced lines at every desktop width. */}
           <h1 className="t-display mb-10 max-w-[24ch] text-[clamp(3rem,6.5vw,5.25rem)] md:mb-14">
-            Answer applicants <span className="text-accent">before they apply elsewhere.</span>
+            Answer applicants <span className="hl">before they apply elsewhere.</span>
           </h1>
         </Reveal>
         <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-[1fr_0.9fr] md:gap-16">
@@ -251,7 +252,7 @@ export default function LandingPage() {
         <div className={`${SECTION} py-10 md:py-12`}>
           <Stagger className="grid grid-cols-2 gap-y-8 md:grid-cols-4" step={90}>
             {PROOF_STRIP.map((s) => (
-              <div key={s.l} className="border-l-2 border-accent pl-5">
+              <div key={s.l} className="border-l-[3px] border-highlight pl-5">
                 <p className="font-display text-[clamp(2.4rem,4.4vw,3.4rem)] font-medium leading-none tracking-[-0.02em] text-ink">{s.n}</p>
                 <p className="mt-2 text-[13px] font-medium uppercase tracking-[0.08em] text-ink-soft">{s.l}</p>
               </div>
@@ -267,7 +268,7 @@ export default function LandingPage() {
       <section className="border-t border-line bg-cream">
         <div className={`${SECTION} grid grid-cols-1 items-center gap-14 py-16 md:grid-cols-[1fr_1.05fr] md:py-24`}>
           <Reveal>
-            <p className="t-label mb-3 text-accent">Start here · Free</p>
+            <p className="t-label mb-3"><span className="hl">Start here · Free</span></p>
             <h2 className="t-title max-w-[18ch]">We&apos;ll make your next hiring post.</h2>
             <p className="mt-4 max-w-[44ch] text-[16.5px] leading-relaxed text-ink-soft">
               Built like the post that got sandoitchi 38 applicants. Ready to post on Instagram in 48 hours.
@@ -280,7 +281,7 @@ export default function LandingPage() {
                 "Ready in 48 hours. No card needed.",
               ].map((li) => (
                 <li key={li} className="flex items-start gap-2.5 text-[15.5px] text-ink">
-                  <Check className="mt-0.5 size-[18px] flex-none text-accent" />
+                  <Check className="mt-0.5 size-[18px] flex-none text-ink" />
                   {li}
                 </li>
               ))}
@@ -291,22 +292,13 @@ export default function LandingPage() {
             </div>
           </Reveal>
           <Reveal delay={150}>
-            <figure>
-              <div className="relative mx-auto aspect-[3/2] w-full max-w-[560px]">
-                <div className="absolute left-0 top-[12%] w-[44%] -rotate-[7deg] overflow-hidden rounded-xl shadow-[0_18px_40px_rgba(38,38,63,0.18)]">
-                  <Image src="/free-post-example-tacos.jpg" alt="Sample hiring post for a made-up taqueria" width={640} height={800} sizes="250px" className="h-auto w-full" />
-                </div>
-                <div className="absolute right-0 top-[12%] w-[44%] rotate-[7deg] overflow-hidden rounded-xl shadow-[0_18px_40px_rgba(38,38,63,0.18)]">
-                  <Image src="/free-post-example-coffee.jpg" alt="Sample hiring post for a made-up coffee shop" width={640} height={800} sizes="250px" className="h-auto w-full" />
-                </div>
-                <div className="absolute left-1/2 top-0 z-10 w-[50%] -translate-x-1/2 overflow-hidden rounded-xl shadow-[0_28px_60px_rgba(38,38,63,0.28)] ring-1 ring-black/5">
-                  <Image src="/free-post-example-sandoitchi.jpg" alt="sandoitchi's real Houston hiring post" width={512} height={640} sizes="280px" className="h-auto w-full" />
-                </div>
-              </div>
-              <figcaption className="mt-6 text-center text-[13px] text-faint">
-                Middle: sandoitchi&apos;s real post, 38 applicants. Sides: samples.
-              </figcaption>
-            </figure>
+            <PostStack
+              posts={[
+                { src: "/free-post-example-sandoitchi.jpg", w: 512, h: 640, alt: "sandoitchi's real Houston hiring post", caption: "sandoitchi's real post · 38 applicants" },
+                { src: "/free-post-example-coffee.jpg", w: 640, h: 800, alt: "Sample hiring post for a made-up coffee shop", caption: "Sample · coffee shop" },
+                { src: "/free-post-example-tacos.jpg", w: 640, h: 800, alt: "Sample hiring post for a made-up taqueria", caption: "Sample · taqueria" },
+              ]}
+            />
           </Reveal>
         </div>
       </section>
@@ -335,8 +327,8 @@ export default function LandingPage() {
       <StepsSketch title="Three steps. Then it runs itself." steps={STEPS} note={STEPS_NOTE} />
 
       {/* Proof — image-led asymmetric split: the real Houston hiring post on one side,
-          the one sourced number counting up on the other. Amber stays
-          reserved for that numeral — the single accent this view carries. */}
+          the one sourced number counting up on the other. The sand marker
+          is reserved for that numeral — the single accent this view carries. */}
       <section className={SECTION_DIVIDED}>
         <Reveal>
           {/* Numeral treatment signals this is the first entry in an ongoing
@@ -360,9 +352,9 @@ export default function LandingPage() {
           </figure>
 
           <div className="md:pt-2">
-            {/* The hires count keeps the counting amber numeral as the view's one accent. */}
+            {/* The hires count keeps the counting numeral, marked in sand, as the view's one accent. */}
             <p className="font-display text-[clamp(2.25rem,4.6vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.01em] text-ink [text-wrap:balance]">
-              <CountUp to={PROOF.stat} className="text-accent" /> hires from one post. The first in five days.
+              <CountUp to={PROOF.stat} className="hl" /> hires from one post. The first in five days.
             </p>
             <p className="mt-5 max-w-[38ch] text-[17px] leading-relaxed text-ink-soft">{PROOF.sub}</p>
 
@@ -398,7 +390,7 @@ export default function LandingPage() {
         <Stagger className="grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2" step={90}>
           {PLAYBOOK.map((l, i) => (
             <div key={l.h} className="grid grid-cols-[auto_1fr] gap-5 border-t border-line pt-6">
-              <span className="font-display text-[2.25rem] font-medium leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-display text-[2.25rem] font-medium leading-none text-ink-soft">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <h3 className="t-heading">{l.h}</h3>
                 <p className="mt-2.5 max-w-[46ch] text-[15px] leading-relaxed text-ink-soft">{l.p}</p>
@@ -423,7 +415,7 @@ export default function LandingPage() {
         </Reveal>
         <Stagger className="grid grid-cols-1 gap-4 md:grid-cols-3" step={100}>
           {/* Lead cell — amber-tinted, spans 2. */}
-          <div className="rounded-2xl border border-[rgba(196,118,40,0.35)] bg-accent-soft p-8 md:col-span-2">
+          <div className="rounded-2xl border border-line-strong bg-accent-soft p-8 md:col-span-2">
             <span className="mb-5 grid size-11 place-items-center rounded-xl bg-accent text-accent-ink">
               <FEATURES.replies.icon className="size-5" />
             </span>

@@ -127,9 +127,9 @@ export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" 
           )}
           {/* Scrim keeps the play button + text legible over live footage. */}
           <div className="absolute inset-0 grid place-items-center bg-[#1e1e33]/45">
-            {/* The lit amber play button — this poster's single accent moment. */}
-            <span className="grid size-[74px] place-items-center rounded-full bg-accent transition-transform group-hover:scale-105">
-              <Play className="ml-1 size-7 text-accent-ink" />
+            {/* A cream play button on the dark poster — this poster's single accent moment. */}
+            <span className="grid size-[74px] place-items-center rounded-full bg-bg transition-transform group-hover:scale-105">
+              <Play className="ml-1 size-7 text-ink" />
             </span>
           </div>
           <span className="absolute right-4 top-4 rounded-full border border-line-strong bg-cream px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink">

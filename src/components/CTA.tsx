@@ -28,7 +28,7 @@ export function CTA({
   size?: "base" | "lg";
   full?: boolean;
   label?: string;
-  // "accent" = the lit amber primary (one per view); "outline" = the quiet
+  // "accent" = the navy primary (one per view); "outline" = the quiet
   // cream-on-periwinkle treatment for the persistent nav button, so the sticky
   // CTA never competes with each section's single amber moment.
   tone?: "accent" | "outline";
