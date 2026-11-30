@@ -103,7 +103,7 @@ export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" 
     <>
       {variant === "phone" ? (
         // The hero phone: the phone from the video itself (cut from
-        // afra-vsl-2027.mp4, 0:23 to 1:16, 1.25x, muted loop). Tapping it opens
+        // afra-vsl-2027.mp4, 0:41 to 1:16 — the DM, from the first reply — 1.25x, muted loop). Tapping it opens
         // the full demo. The crop is the phone's exact bounds; the elliptical
         // radius matches the phone's own corners so no video background shows.
         // Square warm-grey backdrop (the old hero card's #c1bcb7), the phone

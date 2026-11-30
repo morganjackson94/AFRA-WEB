@@ -6,8 +6,8 @@
    Text: deep periwinkle-navy — the old dark ground survives as the ink, so
    the brand DNA carries through the flip. Accent (Nov 30, 2026): neutral.
    Primary fills are sand with navy text (navy fills read too heavy), and
-   emphasis is the same sand drawn behind words like a marker, never a
-   colored word. Sand is a FILL only: never text, never an icon color.
+   emphasis is the serif italic with a fine sand rule drawn under it (.hl),
+   never a colored word. Sand is a FILL only: never text, never an icon color.
    Amber retired from the site because it is the video's accent. Secondary: dusty rose, one rule per view. Tertiary: aged
    gold, fine detail only. No pure black, no pure white surfaces except
    lifted cards. All surfaces reference these tokens — no one-off hex in
@@ -235,26 +235,29 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   .hl — the sand marker. A highlight band behind the lower ~45% of the text,
-   drawn left to right once when its Reveal parent becomes visible (or at load
-   for the hero). Clones across line breaks. Reduced motion: drawn already.
+   .hl — emphasis. The words turn to the serif italic and a fine sand rule
+   draws in underneath, left to right, once their Reveal parent is visible
+   (or at once with .is-drawn). The rule clones across line breaks, so a
+   phrase that wraps gets a rule on each line. Reduced motion: drawn already.
    --------------------------------------------------------------------------- */
 .hl {
-  background-image: linear-gradient(var(--color-highlight), var(--color-highlight));
+  font-family: var(--font-display);
+  font-style: italic;
+  background-image: linear-gradient(var(--color-accent-edge), var(--color-accent-edge));
   background-repeat: no-repeat;
-  background-position: 0 88%;
-  background-size: 100% 42%;
+  background-position: 0 92%;
+  background-size: 100% max(2px, 0.055em);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  padding: 0 0.06em;
+  padding-bottom: 0.04em;
 }
 @media (prefers-reduced-motion: no-preference) {
   .hl {
-    background-size: 0% 42%;
+    background-size: 0% max(2px, 0.055em);
     transition: background-size 1100ms cubic-bezier(0.22, 1, 0.36, 1) 450ms;
   }
   .is-visible .hl,
   .hl.is-drawn {
-    background-size: 100% 42%;
+    background-size: 100% max(2px, 0.055em);
   }
 }
