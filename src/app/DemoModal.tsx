@@ -106,11 +106,13 @@ export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" 
         // afra-vsl-2027.mp4, 0:23 to 1:16, 1.25x, muted loop). Tapping it opens
         // the full demo. The crop is the phone's exact bounds; the elliptical
         // radius matches the phone's own corners so no video background shows.
+        // Square warm-grey backdrop (the old hero card's #c1bcb7), the phone
+        // centered at 43% of its width. The whole card is the play button.
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Play the 2-minute demo"
-          className="group relative mx-auto block w-full max-w-[300px] cursor-pointer rounded-[16%/7.8%] [filter:drop-shadow(0_30px_50px_rgba(38,38,63,0.24))] lg:mr-0"
+          className="group mx-auto grid aspect-square w-full max-w-[420px] cursor-pointer place-items-center rounded-[2.5rem] bg-[#c1bcb7] lg:mx-0 lg:max-w-none lg:w-[560px]"
         >
           <video
             src="/hero-phone-vsl.mp4"
@@ -120,14 +122,8 @@ export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" 
             muted
             playsInline
             aria-hidden="true"
-            className="block h-auto w-full rounded-[16%/7.8%] transition-transform duration-300 group-hover:scale-[1.015]"
+            className="block h-auto w-[43%] rounded-[16%/7.8%] [filter:drop-shadow(0_24px_36px_rgba(38,38,63,0.28))] transition-transform duration-300 group-hover:scale-[1.02]"
           />
-          <span className="absolute -left-6 bottom-[18%] flex items-center gap-2.5 rounded-full border border-line-strong bg-bg py-2 pl-2 pr-4 text-[14px] font-medium text-ink shadow-[0_10px_30px_rgba(38,38,63,0.18)] transition-transform duration-200 group-hover:scale-105 sm:-left-14">
-            <span className="grid size-9 place-items-center rounded-full border border-accent-edge bg-accent">
-              <Play className="ml-0.5 size-4 text-ink" />
-            </span>
-            Watch the demo · 2 min
-          </span>
         </button>
       ) : variant === "ghost" ? (
         <button
