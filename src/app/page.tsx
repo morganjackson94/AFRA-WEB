@@ -507,7 +507,7 @@ export default function LandingPage() {
             <div className="mt-7 grid grid-cols-1 border-t border-line md:grid-cols-3">
               {[
                 { k: "Today", n: PRICING.setupFee, d: "Setup, charged at signup." },
-                { k: `Until ${PRICING.freeCandidateCap} screened candidates`, n: "$0", d: "Nothing more is charged." },
+                { k: `Until ${PRICING.freeCandidateCap} screened`, n: "$0", d: `Nothing more until your ${PRICING.freeCandidateCap}th screened candidate.` },
                 {
                   k: "After that",
                   n: `${PRICING.priceAnnual}/yr`,
