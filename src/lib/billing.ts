@@ -15,7 +15,22 @@ export const TRIAL_DAYS = 14; // 2-week free trial (monthly path only)
 // makes a trial possible at all), just a longer commitment per renewal.
 // Stripe renews this natively (interval: "year") — nothing in this file
 // drives renewal.
-export const ANNUAL_PRICE_CENTS = 478800;
+// The price constants and the location-pricing math live in pricing.ts (no
+// Stripe import, so client components can use them); re-exported here so
+// existing imports keep working.
+export {
+  ANNUAL_PRICE_CENTS,
+  BASE_INCLUDED_LOCATIONS,
+  EXTRA_LOCATION_ANNUAL_CENTS,
+  ICP_MIN_LOCATIONS,
+  MAX_LOCATIONS,
+  extraLocationsFor,
+  annualPriceCentsFor,
+  formatDollars,
+  annualPriceParenthetical,
+  annualPricePhrase,
+} from "./pricing";
+import { ANNUAL_PRICE_CENTS, EXTRA_LOCATION_ANNUAL_CENTS, extraLocationsFor } from "./pricing";
 // One-time setup fee, charged at checkout on BOTH signup paths — AFRA can't
 // float the ManyChat Pro cost (~$39/mo) that's due before the operator's own
 // subscription generates revenue. The phone path already charges this via
@@ -143,6 +158,9 @@ export interface BillingProvider {
     cancelUrl: string;
     /** Reuse this Stripe customer (a retried checkout) instead of creating a new one. */
     existingCustomerId?: string;
+    /** Exact location count. Locations past BASE_INCLUDED_LOCATIONS are billed
+     *  as a second recurring line item (EXTRA_LOCATION_ANNUAL_CENTS each). */
+    locationCount?: number | null;
   }): Promise<{ checkoutUrl: string; sessionId: string; customerId: string }>;
 
   /**
@@ -202,8 +220,11 @@ export class StripeBillingProvider implements BillingProvider {
   private foundingProductId?: string;
   private setupProductId?: string;
 
+  private readonly isLive: boolean;
+
   constructor(secretKey: string) {
     this.stripe = new Stripe(secretKey);
+    this.isLive = secretKey.startsWith("sk_live_");
   }
 
   /** The recurring price's product. Reuses STRIPE_PRODUCT_ID or creates one once. */
@@ -324,6 +345,7 @@ export class StripeBillingProvider implements BillingProvider {
     cancelUrl: string;
     /** Reuse this Stripe customer (a retried checkout) instead of creating a new one. */
     existingCustomerId?: string;
+    locationCount?: number | null;
   }) {
     // Create the customer up front so we persist its id. Stripe Checkout
     // collects the card on its own page — required up front by default for
@@ -368,10 +390,38 @@ export class StripeBillingProvider implements BillingProvider {
           },
         };
 
+    // Locations past BASE_INCLUDED_LOCATIONS: a second RECURRING yearly line
+    // item, so Checkout puts it on the same subscription as the base plan —
+    // same trial, same renewal, same guarantee refund/cancel. Uses the live
+    // STRIPE_EXTRA_LOCATION_PRICE_ID when set; otherwise inline price_data
+    // with inline product_data (no product is pre-created, so a cold start
+    // can't litter the live account with duplicate products).
+    const extras = extraLocationsFor(args.locationCount);
+    const extraPriceId = process.env.STRIPE_EXTRA_LOCATION_PRICE_ID;
+    if (extras > 0 && !extraPriceId && this.isLive) {
+      console.warn("[billing] STRIPE_EXTRA_LOCATION_PRICE_ID unset in live mode; using inline price_data");
+    }
+    const extraLineItems: Stripe.Checkout.SessionCreateParams.LineItem[] =
+      extras === 0
+        ? []
+        : [
+            extraPriceId
+              ? { price: extraPriceId, quantity: extras }
+              : {
+                  quantity: extras,
+                  price_data: {
+                    currency: "usd",
+                    unit_amount: EXTRA_LOCATION_ANNUAL_CENTS,
+                    recurring: { interval: "year" },
+                    product_data: { name: "AFRA — Additional location" },
+                  },
+                },
+          ];
+
     const session = await this.stripe.checkout.sessions.create({
       mode: "subscription", // recurring annual, WITH a trial (see subscription_data)
       customer: customer.id,
-      line_items: [lineItem, setupLineItem],
+      line_items: [lineItem, ...extraLineItems, setupLineItem],
       // The account now has a Terms of Service URL in Business settings
       // (afravisibility.com/terms-of-service) — required for this to work.
       // Matches the phone-signup Payment Link, which already collects this.
@@ -402,7 +452,12 @@ export class StripeBillingProvider implements BillingProvider {
       cancel_url: args.cancelUrl,
       client_reference_id: args.operatorId,
       // metadata is echoed on the webhook event for operator matching.
-      metadata: { operatorId: args.operatorId, plan: "founding_annual" },
+      metadata: {
+        operatorId: args.operatorId,
+        plan: "founding_annual",
+        locationCount: String(args.locationCount ?? ""),
+        extraLocations: String(extras),
+      },
     });
 
     if (!session.url) throw new Error("Stripe did not return a Checkout URL");
@@ -560,6 +615,7 @@ export class FakeBillingProvider implements BillingProvider {
     cancelUrl: string;
     /** Reuse this Stripe customer (a retried checkout) instead of creating a new one. */
     existingCustomerId?: string;
+    locationCount?: number | null;
   }) {
     // Offline: there's no Stripe-hosted page and no webhook. Route to a DEV-ONLY
     // confirm endpoint that stands in for both — it calls the same server-side

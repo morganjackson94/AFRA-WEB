@@ -1,6 +1,6 @@
 # AFRA Terms of Service
 
-**Effective Date:** November 16, 2026
+**Effective Date:** December 1, 2026
 
 These Terms of Service ("Terms") govern your access to and use of the AFRA software-as-a-service ("SaaS") platform and related services (collectively, the "Service") provided by AFRA Visibility, LLC ("AFRA," "we," "us," or "our"). By accessing or using the Service, you agree to be bound by these Terms. If you do not agree to these Terms, you may not access or use the Service.
 
@@ -34,7 +34,7 @@ You acknowledge and agree that for the purposes of data protection laws, you are
 
 ## 5. Fees, Free Trial, and Payment
 
-a. **Subscription Fee:** The Service is billed at a flat rate of $4,788 per year (approximately $399 per month), covering all of your locations.
+a. **Subscription Fee:** The Service is billed yearly based on the number of locations you run. The base plan is $4,788 per year (approximately $399 per month) and covers up to three locations. Each additional location is $1,200 per year (approximately $100 per month). Your yearly fee is shown before you pay at checkout. If the number of locations you run changes, we may adjust your fee at your next renewal, with notice under Section 7(b). Accounts that signed up before December 1, 2026 keep the flat rate of $4,788 per year covering all of their locations.
 
 b. **Setup Fee:** A one-time setup fee of $149 is charged to your payment method at signup, when you complete checkout. The setup fee is separate from your subscription and from the free trial described in Section 5(c): it is charged immediately, whether or not you are in a trial. The setup fee is refunded under the 30-day guarantee in Section 5(c). Otherwise it is non-refundable, including if you cancel, except where AFRA, in its sole discretion, agrees in writing to refund it.
 

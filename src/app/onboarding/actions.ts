@@ -11,7 +11,9 @@ import { type DraftAnswers, deleteDraft, loadDraft, saveDraft } from "../../lib/
 import { prisma } from "../../lib/prisma";
 import { CALENDAR_IDS, ROLE_TITLES as SHARED_ROLE_TITLES } from "../../lib/onboardingOptions";
 import { provision } from "../../lib/provision";
-import { computeReachFlag, locationCountForBucket } from "../../lib/qualification";
+import { bucketForCount, isBelowIcpFloor, parseLocationCount } from "../../lib/icp";
+import { ICP_MIN_LOCATIONS } from "../../lib/pricing";
+import { computeReachFlag } from "../../lib/qualification";
 import { appBaseUrl, createSession } from "../../lib/session";
 import { validateOtherRoleText } from "../../lib/textSanitize";
 import { type Attribution, logWizardFunnelEvent, type WizardFunnelEventType } from "../../lib/wizardFunnel";
@@ -121,7 +123,10 @@ export async function startOnboardingAction(
   // validated against the option lists and NEVER returns an error here — these
   // are informational only. Even a blank value must never block a real
   // operator from reaching checkout.
-  const locationsBucket = String(formData.get("locationsBucket") ?? "").trim() || undefined;
+  // Exact count (December 2026): it sets the price and the ICP floor below,
+  // so unlike the soft signals around it, it IS validated and required.
+  const locationCount = parseLocationCount(formData.get("locationCount"));
+  const locationsBucket = locationCount ? bucketForCount(locationCount) : undefined;
   const followerBand = String(formData.get("followerBand") ?? "").trim() || undefined;
   const hiringFrequency = String(formData.get("hiringFrequency") ?? "").trim() || undefined;
   const reachFlag = computeReachFlag(followerBand);
@@ -145,6 +150,16 @@ export async function startOnboardingAction(
     return { error: "Add your booking link. It's what lets candidates book their interview." };
   }
   if (!instagramHandle) return { error: "Add the Instagram handle you use for hiring." };
+  if (!locationCount) return { error: "Tell us how many locations you run." };
+  // ICP floor (src/lib/icp.ts): hard gate. Below it, only an AE's pre-filled
+  // link can carry a capped, server-validated exception — the flag lives in
+  // the server-stored draft (createPrefill), never in anything the browser posts.
+  const icpException = isBelowIcpFloor(locationCount);
+  if (icpException && prefill?.answers.icpException !== true) {
+    return {
+      error: `AFRA is built for restaurant groups with ${ICP_MIN_LOCATIONS} or more locations. If you have 10k+ Instagram followers, email ${CONTACT_EMAIL} and we'll take a look.`,
+    };
+  }
   // Required: it's how you log back in. No email, no way to send a magic
   // link, no way back into your own dashboard after closing the tab.
   if (!email || !email.includes("@")) return { error: "Add your email so you can log back in later." };
@@ -212,7 +227,7 @@ export async function startOnboardingAction(
         facebookHandle,
         role: { title: roleTitles[0], pay: pay || undefined },
         roles: roleTitles.map((title) => ({ title, pay: pay || undefined })),
-        locationCount: locationsBucket ? locationCountForBucket(locationsBucket) : undefined,
+        locationCount,
         calendarChoice,
         bookingLinkUrl,
         // Always real now (required above) — the Stripe customer/checkout
@@ -232,6 +247,9 @@ export async function startOnboardingAction(
       { startTrial: !isFounding },
     );
     operatorId = result.operatorId;
+    // Pricing input (extra-location line items at checkout) + the exception
+    // flag (AE commission and cap tracking). Written on the retry path too.
+    await prisma.operator.update({ where: { id: operatorId }, data: { locationCount, icpException } });
 
     if (prefill) {
       // The AE's business name (provision() otherwise names the operator
@@ -300,7 +318,7 @@ export async function startOnboardingAction(
 // record) — no provisioning, no charge. The reason comes from a fixed hidden
 // input driven by isNonOperator/isOverCapacity/isRestrictedJurisdiction (see
 // OnboardingWizard), not free user text.
-const LEAD_REASONS = new Set(["0_locations", "over_capacity", "restricted_jurisdiction"]);
+const LEAD_REASONS = new Set(["0_locations", "over_capacity", "restricted_jurisdiction", "below_icp_floor"]);
 
 export async function submitQualificationLeadAction(_prev: LeadState, formData: FormData): Promise<LeadState> {
   const email = normalizeEmail(String(formData.get("email") ?? ""));

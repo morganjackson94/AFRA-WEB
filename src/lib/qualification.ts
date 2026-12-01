@@ -3,12 +3,12 @@
 // (OnboardingWizard) and the server action that persists it, so the two never
 // drift on what a valid bucket/band/frequency value is.
 //
-// Onboarding Wizard redesign: location count no longer redirects ANYONE away
-// from checkout — even the extremes (1-2, 16+) just get a soft note and
-// proceed. isNonOperator()/isOverCapacity() below are kept only so historical
+// December 2026: location count IS a hard gate again — the ICP floor
+// (ICP_MIN_LOCATIONS, src/lib/icp.ts) closes checkout below 3 locations, and
+// the exact count sets the price (src/lib/pricing.ts). Follower band and
+// hiring frequency stay soft signals. isNonOperator()/isOverCapacity() below are kept only so historical
 // Operator rows written under the old "0"/"15+" buckets still label/read
 // correctly; the wizard no longer calls them.
-import { ANNUAL_PRICE_CENTS } from "./billing";
 
 export const LOCATION_BUCKETS = [
   { value: "1-2", label: "1-2" },
@@ -77,45 +77,6 @@ const LOCATION_COUNT_BY_BUCKET: Record<string, number> = {
 
 export function locationCountForBucket(bucket: string): number {
   return LOCATION_COUNT_BY_BUCKET[bucket] ?? 1;
-}
-
-// Per-location price framing (decided 2026-08-01, see docs/CLAIMS.md) — AFRA's
-// flat $4,788/yr gets cheaper per location the more locations an operator
-// runs, unlike per-location/per-seat competitors. Reflecting that back at the
-// operator is honest arithmetic, not a fabricated stat.
-//
-// This displays a MONTHLY-equivalent per-location figure even though the
-// underlying price is annual (see copy framing in docs/CLAIMS.md: "$4,788/year
-// — about $399/month" keeps the monthly figure as an anchor) — so the annual
-// total is divided by 12 before dividing by locationCount. Swapping
-// MONTHLY_PRICE_CENTS for ANNUAL_PRICE_CENTS here without that /12 would
-// silently multiply every displayed per-location number by 12.
-//
-// perLocationMonthlyDollars takes an EXACT count (used for the underlying
-// math/tests). The wizard only ever has a BUCKET, so
-// perLocationMonthlyDollarsForBucket uses each bucket's UPPER bound — the
-// smallest true per-location cost anyone in that bucket could be paying —
-// so the UI can honestly say "as low as ~$X/location/month" without
-// presenting a bucketed estimate as an exact figure. "16+" has no upper
-// bound; 16 (the bucket's own floor) is used as the last concrete number we
-// have, which if anything undersells operators with many more locations.
-// "1-2" is deliberately absent from the map below — per-location framing is
-// weakest exactly where it's least true, so that bucket shows the flat price
-// only (see OnboardingWizard.tsx step 4).
-export function perLocationMonthlyDollars(locationCount: number): number {
-  return Math.round(ANNUAL_PRICE_CENTS / 12 / locationCount / 100);
-}
-
-const LOCATION_BUCKET_UPPER_BOUND: Partial<Record<string, number>> = {
-  "3-5": 5,
-  "6-10": 10,
-  "11-15": 15,
-  "16+": 16,
-};
-
-export function perLocationMonthlyDollarsForBucket(bucket: string): number | null {
-  const n = LOCATION_BUCKET_UPPER_BOUND[bucket];
-  return n ? perLocationMonthlyDollars(n) : null;
 }
 
 export type LocationBucket = (typeof LOCATION_BUCKETS)[number]["value"];

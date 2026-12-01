@@ -76,7 +76,8 @@ export async function createPrefillAction(_prev: AeIntakeState, formData: FormDa
   const result = await createPrefill(prisma, aeId, {
     email: String(formData.get("email") ?? ""),
     businessName: String(formData.get("businessName") ?? ""),
-    locationsBucket: String(formData.get("locationsBucket") ?? ""),
+    locationCount: String(formData.get("locationCount") ?? ""),
+    icpException: formData.get("icpException") === "on",
     primaryState: String(formData.get("primaryState") ?? ""),
     hasNycLocation: formData.get("hasNycLocation") === "on",
     roles,

@@ -185,7 +185,7 @@ async function runTrialEndingSoonJob() {
       const trialEndDate = endDate.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
       const token = await createLoginToken(prisma, id);
       const dashboardUrl = `${appBaseUrl()}/login/verify?token=${token}`;
-      const result = await sendTrialEndingSoonEmail({ to: operator.email, dashboardUrl, trialEndDate, daysRemaining });
+      const result = await sendTrialEndingSoonEmail({ to: operator.email, dashboardUrl, trialEndDate, daysRemaining, locationCount: operator.locationCount });
       if (result.sent) {
         sent++;
       } else {
@@ -268,7 +268,7 @@ async function runRenewalNoticeJob() {
       const renewalDate = renewsAt.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
       const token = await createLoginToken(prisma, id);
       const dashboardUrl = `${appBaseUrl()}/login/verify?token=${token}`;
-      const result = await sendRenewalNoticeEmail({ to: operator.email, dashboardUrl, renewalDate, daysRemaining });
+      const result = await sendRenewalNoticeEmail({ to: operator.email, dashboardUrl, renewalDate, daysRemaining, locationCount: operator.locationCount });
       if (result.sent) {
         sent++;
       } else {

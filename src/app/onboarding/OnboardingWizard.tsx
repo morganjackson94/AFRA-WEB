@@ -19,9 +19,20 @@ import {
   FOLLOWER_BANDS,
   HIRING_FREQUENCIES,
   LOCATION_BUCKETS,
-  perLocationMonthlyDollarsForBucket,
   US_STATES,
 } from "../../lib/qualification";
+import { countRangeForBucket, parseLocationCount } from "../../lib/icp";
+import {
+  ANNUAL_PRICE_CENTS,
+  annualPriceCentsFor,
+  annualPriceParenthetical,
+  BASE_INCLUDED_LOCATIONS,
+  EXTRA_LOCATION_ANNUAL_CENTS,
+  extraLocationsFor,
+  formatDollars,
+  ICP_MIN_LOCATIONS,
+  MAX_LOCATIONS,
+} from "../../lib/pricing";
 import { Reveal } from "../../components/Reveal";
 import { trackMetaCustomEvent, trackMetaEvent } from "../../lib/metaPixel";
 import { getQuestionSetForRole } from "../../lib/screeningQuestions";
@@ -125,6 +136,9 @@ export function OnboardingWizard({
   // Step 1
   const [email, setEmail] = useState("");
   const [locationsBucket, setLocationsBucket] = useState("");
+  // Exact count, asked right after the bucket tap. Sets the price (base plan
+  // covers BASE_INCLUDED_LOCATIONS, then per extra location) and the ICP floor.
+  const [locationCount, setLocationCount] = useState("");
   // Step 2
   const [primaryState, setPrimaryState] = useState("");
   // Tri-state, not boolean: null = "hasn't answered yet". Only matters when
@@ -275,9 +289,19 @@ export function OnboardingWizard({
 
   const nycNeedsAnswer = primaryState === "NY" && hasNycLocation === null;
   const isLowReach = computeReachFlag(followerBand);
-  // Personalized per-location reflection for step 4 (see qualification.ts —
-  // null for the 1-2 bucket, where per-location framing is weakest).
-  const perLocationMonthly = perLocationMonthlyDollarsForBucket(locationsBucket);
+  // ICP floor (src/lib/icp.ts). Below it, self-serve checkout is closed and
+  // step 1 collects an email as a lead (reason "below_icp_floor") instead.
+  // The only way through is an AE's pre-filled link carrying a
+  // server-validated, capped high-trust exception.
+  const prefillException = prefill?.answers.icpException === true;
+  const belowFloor = locationsBucket === "1-2" && !prefillException;
+  const countRange = countRangeForBucket(locationsBucket);
+  const parsedCount = parseLocationCount(locationCount);
+  const countValid =
+    parsedCount !== null &&
+    countRange !== null &&
+    parsedCount >= countRange.min &&
+    (countRange.max === null || parsedCount <= countRange.max);
   const otherValidation = roles.includes(OTHER_ROLE) ? validateOtherRoleText(otherRoleText) : null;
   const finalRoleTitles = [
     ...roles.filter((r) => r !== OTHER_ROLE),
@@ -287,6 +311,7 @@ export function OnboardingWizard({
   function buildAnswers() {
     return {
       locationsBucket,
+      locationCount: parsedCount,
       primaryState,
       hasNycLocation,
       roles,
@@ -306,6 +331,7 @@ export function OnboardingWizard({
 
   function applyDraftAnswers(a: Record<string, unknown>) {
     if (typeof a.locationsBucket === "string") setLocationsBucket(a.locationsBucket);
+    if (typeof a.locationCount === "number") setLocationCount(String(a.locationCount));
     if (typeof a.primaryState === "string") setPrimaryState(a.primaryState);
     if (typeof a.hasNycLocation === "boolean") setHasNycLocation(a.hasNycLocation);
     if (Array.isArray(a.roles)) setRoles(a.roles as string[]);
@@ -379,7 +405,7 @@ export function OnboardingWizard({
 
   const canContinue =
     step === 1
-      ? email.trim().includes("@") && locationsBucket !== ""
+      ? email.trim().includes("@") && locationsBucket !== "" && !belowFloor && countValid
       : step === 2
         ? primaryState !== "" && !nycNeedsAnswer
         : step === 3
@@ -424,6 +450,7 @@ export function OnboardingWizard({
       <input type="hidden" name="calendarChoice" value={calendarChoice} />
       <input type="hidden" name="bookingLinkUrl" value={bookingLinkUrl} />
       <input type="hidden" name="locationsBucket" value={locationsBucket} />
+      <input type="hidden" name="locationCount" value={parsedCount ?? ""} />
       <input type="hidden" name="primaryState" value={primaryState} />
       <input type="hidden" name="hasNycLocation" value={hasNycLocation ? "true" : "false"} />
       <input type="hidden" name="disqualifiers" value={JSON.stringify(disqualifiers)} />
@@ -431,13 +458,17 @@ export function OnboardingWizard({
       {/* Restricted always exits via the step-2 panel now — the other two
           legacy Lead reasons (0 locations / over capacity) no longer exist
           in this flow (see qualification.ts). */}
-      <input type="hidden" name="reason" value={restricted ? "restricted_jurisdiction" : ""} />
+      <input type="hidden" name="reason" value={restricted ? "restricted_jurisdiction" : belowFloor ? "below_icp_floor" : ""} />
       <input
         type="hidden"
         name="detail"
-        value={matchedRestrictedJurisdictions(primaryState ? [primaryState] : [], hasNycLocation === true)
-          .map((j) => `${j.state} (${j.law})`)
-          .join(", ")}
+        value={
+          belowFloor && !restricted
+            ? "1-2 locations"
+            : matchedRestrictedJurisdictions(primaryState ? [primaryState] : [], hasNycLocation === true)
+                .map((j) => `${j.state} (${j.law})`)
+                .join(", ")
+        }
       />
       <input type="hidden" name="tosAccepted" value={tosAccepted ? "true" : "false"} />
       <input type="hidden" name="followerBand" value={followerBand} />
@@ -531,7 +562,7 @@ export function OnboardingWizard({
               <div className="divide-y divide-threshold-line rounded-2xl border border-threshold-line">
                 <ReviewRow
                   label="Locations"
-                  value={`${labelFor(LOCATION_BUCKETS, locationsBucket)} · ${email || "No email"}`}
+                  value={`${parsedCount ?? labelFor(LOCATION_BUCKETS, locationsBucket)} · ${email || "No email"}`}
                   onEdit={() => editStep(1)}
                 />
                 <ReviewRow
@@ -651,14 +682,67 @@ export function OnboardingWizard({
                     <PillGroup field="locationsBucket" options={LOCATION_BUCKETS} selected={locationsBucket} onSelect={setLocationsBucket} />
                   </div>
                 </Reveal>
-                {(locationsBucket === "1-2" || locationsBucket === "16+") && (
-                  <Reveal delay={340}>
-                    <p className="mt-3 text-[13px] leading-relaxed text-threshold-ink-soft">
-                      AFRA is built for multi-location operators — you&apos;re welcome to continue.
-                    </p>
+                {belowFloor && (
+                  <Reveal delay={80}>
+                    <div className="mt-8 rounded-2xl border border-threshold-line bg-threshold-soft p-6">
+                      {leadState.submitted ? (
+                        <>
+                          <p className="font-medium text-threshold-ink">Thanks, we got it.</p>
+                          <p className="mt-1.5 text-sm text-threshold-ink-soft">
+                            We&apos;ll take a look and reach out if it&apos;s a fit.
+                          </p>
+                        </>
+                      ) : (
+                        <>
+                          <p className="text-[15px] leading-relaxed text-threshold-ink">
+                            {`AFRA is built for restaurant groups with ${ICP_MIN_LOCATIONS} or more locations, so we can't set you up here. If your Instagram has a big following (10k+), leave your email and we'll take a look.`}
+                          </p>
+                          <div className="mt-4">
+                            <Field label="Your email">
+                              <input
+                                type="email"
+                                data-field="email"
+                                className={inputClass}
+                                placeholder="you@venue.com"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                              />
+                            </Field>
+                          </div>
+                          {leadState.error && <p className="mt-2 text-sm text-red-300">{leadState.error}</p>}
+                        </>
+                      )}
+                    </div>
                   </Reveal>
                 )}
-                {locationsBucket !== "" && (
+                {locationsBucket !== "" && !belowFloor && countRange && (
+                  <Reveal delay={60}>
+                    <div className="mt-8">
+                      <Field label="Exactly how many?">
+                        <input
+                          type="number"
+                          data-field="locationCount"
+                          inputMode="numeric"
+                          min={countRange.min}
+                          max={countRange.max ?? MAX_LOCATIONS}
+                          step={1}
+                          className={inputClass}
+                          placeholder={String(countRange.min)}
+                          value={locationCount}
+                          onChange={(e) => setLocationCount(e.target.value)}
+                        />
+                      </Field>
+                      {locationCount !== "" && !countValid && (
+                        <p className="mt-2 text-[13px] text-threshold-ink-soft">
+                          {countRange.max === null
+                            ? `Enter a number from ${countRange.min} to ${MAX_LOCATIONS}.`
+                            : `Enter a number from ${countRange.min} to ${countRange.max}, or pick a different range.`}
+                        </p>
+                      )}
+                    </div>
+                  </Reveal>
+                )}
+                {locationsBucket !== "" && !belowFloor && (
                   <Reveal delay={80}>
                     <div className="mt-8">
                       <Field label="Where should we send your setup?">
@@ -788,26 +872,28 @@ export function OnboardingWizard({
                   <SectionLabel index="04" tone="dark">Price</SectionLabel>
                 </Reveal>
                 <Reveal hero delay={90}>
-                  <h2 className="t-title mt-6 mb-4 text-threshold-ink">$149 to get set up, then $4,788/year, about $399/month, every location included</h2>
+                  <h2 className="t-title mt-6 mb-4 text-threshold-ink">
+                    {`$149 to get set up, then ${formatDollars(annualPriceCentsFor(parsedCount))}/year, ${annualPriceParenthetical(parsedCount)}`}
+                  </h2>
                 </Reveal>
                 <Reveal delay={200}>
                   <p className="mb-8 text-[16px] leading-relaxed text-threshold-ink-soft">
-                    The $149 is charged at checkout and covers your build. After that it&apos;s one flat
-                    rate, starting 3 days after your 20th screened candidate. No 20 in your first 30 days, and we refund the $149. A few
+                    The $149 is charged at checkout and covers your build. After that it&apos;s your yearly
+                    plan, starting 3 days after your 20th screened candidate. No 20 in your first 30 days, and we refund the $149. A few
                     more questions and you&apos;re done.
                   </p>
                 </Reveal>
-                {perLocationMonthly !== null && (
+                {extraLocationsFor(parsedCount) > 0 && (
                   <Reveal delay={260}>
                     <p className="mb-8 text-[15px] font-medium text-threshold-ink">
-                      {`Across your ${locationsBucket} locations, that's as low as ~$${perLocationMonthly}/location/month.`}
+                      {`${formatDollars(ANNUAL_PRICE_CENTS)} covers your first ${BASE_INCLUDED_LOCATIONS} locations, plus ${formatDollars(EXTRA_LOCATION_ANNUAL_CENTS)}/year for each of the other ${extraLocationsFor(parsedCount)}.`}
                     </p>
                   </Reveal>
                 )}
                 <Reveal delay={300}>
                   <ul className="space-y-3">
                     {[
-                      "$149 one-time setup, then a flat $4,788/year (about $399/mo), every location covered",
+                      `$149 one-time setup, then ${formatDollars(annualPriceCentsFor(parsedCount))}/year (${annualPriceParenthetical(parsedCount)})`,
                       "Nothing more until 3 days after your 20th screened candidate",
                       "No 20 screened candidates in your first 30 days? We refund the $149 and cancel",
                     ].map((line) => (
@@ -1040,7 +1126,7 @@ export function OnboardingWizard({
                 Takes about a minute
               </p>
             </>
-          ) : restricted ? (
+          ) : restricted || (step === 1 && belowFloor) ? (
             leadState.submitted ? (
               <Link
                 href="/"
@@ -1055,7 +1141,7 @@ export function OnboardingWizard({
                 disabled={!email.trim().includes("@") || leadPending}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-threshold-ink px-6 py-3.5 text-base font-medium text-threshold transition duration-300 ease-editorial hover:opacity-90 disabled:opacity-40"
               >
-                {leadPending ? "Sending…" : "Keep me posted"}
+                {leadPending ? "Sending…" : restricted ? "Keep me posted" : "Leave my email"}
               </button>
             )
           ) : reviewing ? (
@@ -1097,9 +1183,13 @@ export function OnboardingWizard({
               {pending ? "Setting up your account…" : "Finish setup"}
             </button>
           )}
-          {!showIntro && step === 1 && !canContinue && (
+          {!showIntro && step === 1 && !canContinue && !belowFloor && (
             <p className="mt-3 text-center text-[13.5px] text-threshold-ink-soft">
-              {locationsBucket === "" ? "Pick a location count to continue" : "Add your email to continue"}
+              {locationsBucket === ""
+                ? "Pick a location count to continue"
+                : !countValid
+                  ? "Add your exact number of locations"
+                  : "Add your email to continue"}
             </p>
           )}
           {!showIntro && reviewing && !tosAccepted && (

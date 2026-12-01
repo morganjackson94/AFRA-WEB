@@ -29,7 +29,7 @@
     "email-normalization:smoke": "tsx scripts/email-normalization-smoke.ts",
     "wizard-funnel:smoke": "tsx scripts/wizard-funnel-smoke.ts",
     "wizard-funnel:report": "tsx scripts/wizard-funnel-report.ts",
-    "per-location-price:smoke": "tsx scripts/per-location-price-smoke.ts",
+    "location-pricing:smoke": "tsx scripts/location-pricing-smoke.ts",
     "trial-counter:smoke": "tsx scripts/trial-counter-smoke.ts",
     "renewal-notice:smoke": "tsx scripts/renewal-notice-smoke.ts",
     "trial-cap:e2e": "tsx scripts/trial-cap-e2e.ts",

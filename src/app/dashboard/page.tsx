@@ -9,7 +9,7 @@ import { SafeModeHandoff } from "../../components/SafeModeHandoff";
 import { SectionLabel } from "../../components/SectionLabel";
 import { WorkspaceHeader } from "./WorkspaceHeader";
 import { OPERATOR_ONBOARDING_CALL_URL } from "../../lib/constants";
-import { describeBilling, describeReadiness, guaranteeRefundStillAhead } from "../../lib/dashboard";
+import { describeBilling, describeReadiness, guaranteeRefundStillAhead, yearlyPriceLabel } from "../../lib/dashboard";
 import { prisma } from "../../lib/prisma";
 import { FREE_CANDIDATE_CAP } from "../../lib/billing";
 import { isBillingActive } from "../../lib/readiness";
@@ -115,6 +115,7 @@ export default async function DashboardPage({
     // trial end (stored when Stripe's trial_end was moved), so no lag here.
     trialEndsAt: operator.trialEndsAt,
     subscriptionCancelAt: operator.subscriptionCancelAt,
+    locationCount: operator.locationCount,
   });
   const canCancel =
     operator.billingStatus !== "canceled" && operator.billingStatus !== "none" && !operator.subscriptionCancelAt;
@@ -528,7 +529,7 @@ export default async function DashboardPage({
             <SectionLabel>Booked interviews</SectionLabel>
             {bookingsView.length === 0 ? (
               <p className="mt-3 text-sm text-faint">
-                Booked interviews land here. Billing is $4,788/year flat, all locations, starting 3 days
+                Booked interviews land here. Billing is {yearlyPriceLabel(operator.locationCount)}, starting 3 days
                 after your 20th screened candidate. No 20 in your first 30 days: we refund the $149.
               </p>
             ) : (
@@ -627,7 +628,7 @@ export default async function DashboardPage({
             </ul>
           )}
           <p className="mt-2 text-xs text-faint">
-            Booked interviews land here. Billing is $4,788/year flat, all locations, starting 3 days
+            Booked interviews land here. Billing is {yearlyPriceLabel(operator.locationCount)}, starting 3 days
             after your 20th screened candidate. No 20 in your first 30 days: we refund the $149.
           </p>
           <p className="mt-2 text-xs text-faint">

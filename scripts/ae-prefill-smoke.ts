@@ -37,7 +37,7 @@ const OTHER_EMAIL = "prefill-paid@smoke.test";
 
 const base: AePrefillInput = {
   email: "  Prefill@Smoke.Test ",
-  locationsBucket: "3-5",
+  locationCount: "4",
   primaryState: "TX",
   hasNycLocation: false,
   roles: ["Front of House", "Line Cook", "Dishwasher"],
@@ -85,6 +85,16 @@ async function main() {
   const noRole = await createPrefill(prisma, "david", { ...base, roles: [] });
   assert(!noRole.ok, "no roles is refused");
 
+  console.log("ICP floor (3+ locations):");
+  const noCount = await createPrefill(prisma, "david", { ...base, locationCount: "" });
+  assert(!noCount.ok, "a missing location count is refused");
+  const two = await createPrefill(prisma, "david", { ...base, locationCount: "2" });
+  assert(!two.ok, "2 locations without the exception box is refused");
+  const lowReach = await createPrefill(prisma, "david", { ...base, locationCount: "1", icpException: true });
+  assert(!lowReach.ok, "an exception without 10k+ followers is refused");
+  const noCloses = await createPrefill(prisma, "david", { ...base, locationCount: "1", icpException: true, followerBand: "10k_plus" });
+  assert(!noCloses.ok, "an exception before 4 in-ICP closes is refused (1 in 5 cap)");
+
   const first = await createPrefill(prisma, "david", base);
   assert(first.ok, "valid answers create a code");
   if (!first.ok) return;
@@ -97,6 +107,8 @@ async function main() {
   assert(a.otherRoleText === "Dishwasher", "the free-text role is carried as otherRoleText");
   assert(JSON.stringify(a.disqualifiers) === JSON.stringify(["no_weekends"]), "unknown deal-breaker slugs are dropped");
   assert(a.tosAccepted === false, "terms are never pre-accepted for the operator");
+  assert(a.locationCount === 4 && a.locationsBucket === "3-5", "exact count is stored, bucket derived from it");
+  assert(a.icpException === false, "an in-ICP code carries no exception flag");
 
   console.log("Opening a code:");
   const loaded = await loadPrefillDraft(prisma, first.code.toLowerCase());
