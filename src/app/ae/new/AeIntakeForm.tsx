@@ -3,7 +3,15 @@
 import { useActionState } from "react";
 import { aeLogoutAction, createPrefillAction, type AeIntakeState } from "../actions";
 import { CALENDAR_CHOICES, DISQUALIFIERS, ROLE_TITLES } from "../../../lib/onboardingOptions";
-import { FOLLOWER_BANDS, HIRING_FREQUENCIES, LOCATION_BUCKETS, US_STATES } from "../../../lib/qualification";
+import {
+  ANNUAL_PRICE_CENTS,
+  BASE_INCLUDED_LOCATIONS,
+  EXTRA_LOCATION_ANNUAL_CENTS,
+  formatDollars,
+  ICP_MIN_LOCATIONS,
+  MAX_LOCATIONS,
+} from "../../../lib/pricing";
+import { FOLLOWER_BANDS, HIRING_FREQUENCIES, US_STATES } from "../../../lib/qualification";
 
 const INITIAL: AeIntakeState = {};
 
@@ -76,13 +84,30 @@ export function AeIntakeForm({ aeId }: { aeId: string }) {
         </Field>
 
         <div className="grid grid-cols-2 gap-4">
-          <Field label="Locations">
-            <Select name="locationsBucket" options={LOCATION_BUCKETS} />
+          <Field label="How many locations?">
+            <input
+              type="number"
+              name="locationCount"
+              required
+              min={1}
+              max={MAX_LOCATIONS}
+              step={1}
+              inputMode="numeric"
+              className={inputClass}
+              placeholder="e.g. 4"
+            />
           </Field>
           <Field label="Main state">
             <Select name="primaryState" options={US_STATES} defaultValue="TX" />
           </Field>
         </div>
+        <p className="-mt-3 text-[13.5px] leading-relaxed text-ink-soft">
+          {`${ICP_MIN_LOCATIONS}+ locations only. Price: ${formatDollars(ANNUAL_PRICE_CENTS)}/yr covers up to ${BASE_INCLUDED_LOCATIONS}, then ${formatDollars(EXTRA_LOCATION_ANNUAL_CENTS)}/yr for each extra location.`}
+        </p>
+        <Check
+          name="icpException"
+          label={`Below-${ICP_MIN_LOCATIONS} exception: 10k+ Instagram followers (capped at 1 in 5 of your closes, no commission)`}
+        />
         <Check name="hasNycLocation" label="Any location in New York City?" />
 
         <Group legend="Roles they're hiring">

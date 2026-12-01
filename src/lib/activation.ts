@@ -197,6 +197,9 @@ export async function startFoundingCheckout(
     cancelUrl: urls.cancelUrl,
     // Set when this is a retry (they backed out of Stripe the first time).
     existingCustomerId: operator.stripeCustomerId ?? undefined,
+    // Locations past the base plan's included count become extra-location
+    // line items (billing.ts, location-based pricing).
+    locationCount: operator.locationCount,
   });
   await prisma.operator.update({
     where: { id: operatorId },
@@ -437,6 +440,7 @@ async function sendWelcomeEmailOnce(
     console.log(`[welcome-email] attempting send to operator ${operatorId}`);
     const result = await sendWelcomeAwaitingSetupEmail({
       to: operator.email,
+      locationCount: operator.locationCount,
       dashboardUrl,
       bookingUrl: OPERATOR_ONBOARDING_CALL_URL,
     });
@@ -922,6 +926,7 @@ async function sendTrialEndNoticeOnce(
     const daysRemaining = Math.max(1, Math.round((trialEndsAt.getTime() - Date.now()) / (24 * 60 * 60 * 1000)));
     const result = await sendTrialEndNoticeEmail({
       to: operator.email,
+      locationCount: operator.locationCount,
       cancelUrl,
       trialEndDate: formatTrialEnd(trialEndsAt),
       daysRemaining,
@@ -968,6 +973,7 @@ export async function sendTrialCapWarningOnce(
     const dashboardUrl = `${appBaseUrl()}/login/verify?token=${token}&to=billing`;
     const result = await sendTrialCapWarningEmail({
       to: operator.email,
+      locationCount: operator.locationCount,
       dashboardUrl,
       used: operator.screenedCandidateCount,
       cap: FREE_CANDIDATE_CAP,
@@ -1002,7 +1008,7 @@ async function sendTrialEndedEmailOnce(
     const token = await createLoginToken(prisma, operatorId);
     const dashboardUrl = `${appBaseUrl()}/login/verify?token=${token}`;
     console.log(`[trial-ended-email] attempting send to operator ${operatorId}`);
-    const result = await sendTrialEndedEmail({ to: operator.email, dashboardUrl });
+    const result = await sendTrialEndedEmail({ to: operator.email, dashboardUrl, locationCount: operator.locationCount });
     if (result.sent) {
       console.log(`[trial-ended-email] sent to operator ${operatorId}`);
     } else {

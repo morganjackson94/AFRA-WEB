@@ -2,9 +2,10 @@ import { createHmac, randomInt, timingSafeEqual } from "crypto";
 import type { Prisma, PrismaClient } from "../generated/prisma/client";
 import { hashToken } from "./auth";
 import { normalizeEmail } from "./constants";
+import { bucketForCount, checkAeException, isBelowIcpFloor, parseLocationCount } from "./icp";
 import { isRestrictedJurisdiction } from "./jurisdiction";
 import { CALENDAR_IDS, DISQUALIFIER_VALUES, ROLE_TITLES } from "./onboardingOptions";
-import { FOLLOWER_BANDS, HIRING_FREQUENCIES, LOCATION_BUCKETS, US_STATES } from "./qualification";
+import { FOLLOWER_BANDS, HIRING_FREQUENCIES, US_STATES } from "./qualification";
 import { validateOtherRoleText } from "./textSanitize";
 
 // AE pre-filled setup link. On a sales call the AE fills in the operator's
@@ -124,7 +125,10 @@ export type AePrefillInput = {
   /** What the restaurant calls itself. Becomes Operator.name (it otherwise
    *  defaults to the Instagram handle) and ManyChat's business-name blank. */
   businessName?: string;
-  locationsBucket: string;
+  /** Exact location count (the AE asks). Drives pricing and the ICP floor. */
+  locationCount: string | number;
+  /** The AE ticked "below-3 exception" (see icp.ts). */
+  icpException?: boolean;
   primaryState: string;
   hasNycLocation: boolean;
   /** Role titles: ROLE_TITLES entries plus at most one free-text "Other". */
@@ -158,7 +162,8 @@ export async function createPrefill(
 ): Promise<CreatePrefillResult> {
   const email = normalizeEmail(input.email ?? "");
   if (!email || !email.includes("@")) return { ok: false, error: "Add the operator's email." };
-  if (!values(LOCATION_BUCKETS).includes(input.locationsBucket)) return { ok: false, error: "Pick how many locations they run." };
+  const locationCount = parseLocationCount(input.locationCount);
+  if (!locationCount) return { ok: false, error: "Add how many locations they run (a number)." };
   if (!values(US_STATES).includes(input.primaryState)) return { ok: false, error: "Pick their main state." };
   if (isRestrictedJurisdiction([input.primaryState], input.primaryState === "NY" && input.hasNycLocation)) {
     return {
@@ -185,6 +190,16 @@ export async function createPrefill(
   if (!values(HIRING_FREQUENCIES).includes(input.hiringFrequency)) return { ok: false, error: "Pick how often they hire." };
   if (!CALENDAR_IDS.includes(input.calendarChoice)) return { ok: false, error: "Pick their calendar type." };
 
+  // ICP floor (icp.ts): below it, only a capped high-trust exception closes.
+  const icpException = isBelowIcpFloor(locationCount);
+  if (icpException) {
+    const check = await checkAeException(prisma, aeRef, {
+      followerBand: input.followerBand,
+      exceptionRequested: !!input.icpException,
+    }, now);
+    if (!check.ok) return { ok: false, error: check.error };
+  }
+
   const existing = await prisma.operator.findUnique({ where: { email }, select: { billingStatus: true } });
   if (existing && isPaidStatus(existing.billingStatus)) {
     return { ok: false, error: "Already a customer. Send them to log in at afravisibility.com/login." };
@@ -195,7 +210,11 @@ export async function createPrefill(
   const answers = {
     email,
     businessName,
-    locationsBucket: input.locationsBucket,
+    locationCount,
+    locationsBucket: bucketForCount(locationCount),
+    // Server-set only (never from the wizard's client state): lets
+    // startOnboardingAction accept this below-floor signup.
+    icpException,
     primaryState: input.primaryState,
     hasNycLocation: input.primaryState === "NY" ? input.hasNycLocation : false,
     roles: [...known, ...(otherRoleText ? [OTHER_ROLE] : [])],

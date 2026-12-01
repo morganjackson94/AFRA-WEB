@@ -3,6 +3,7 @@
 // and an explicit console-logged stub otherwise so local dev/testing works
 // without an email provider. The stub NEVER pretends to have sent anything.
 
+import { annualPriceCentsFor, annualPriceParenthetical, annualPricePhrase, formatDollars } from "./pricing";
 import { CONTACT_EMAIL } from "./constants";
 
 export type SendResult = { sent: boolean; stub?: boolean };
@@ -66,14 +67,14 @@ export async function sendMagicLinkEmail(args: { to: string; verifyUrl: string }
  * wording lives in docs/CLAIMS.md — this must stay in sync with it.
  */
 export async function sendWelcomeAwaitingSetupEmail(
-  args: { to: string; dashboardUrl: string; bookingUrl: string },
+  args: { to: string; dashboardUrl: string; bookingUrl: string; locationCount?: number | null },
 ): Promise<SendResult> {
   const subject = "You're in. Book your ten minutes.";
   const text = `Hi there,
 
 You're in. Welcome to AFRA.
 
-$149 was charged today for your setup. Nothing else is charged until we've screened 20 candidates for you. If we can't get you 20 in the first 30 days, we refund the $149 and cancel, and you owe nothing. Once you have your 20, it's $4,788 a year (about $399 a month), every location included.
+$149 was charged today for your setup. Nothing else is charged until we've screened 20 candidates for you. If we can't get you 20 in the first 30 days, we refund the $149 and cancel, and you owe nothing. Once you have your 20, it's ${annualPricePhrase(args.locationCount)}.
 
 We're building your setup now. One thing to do: book your ten-minute call.
 
@@ -97,7 +98,7 @@ Dallas, TX`;
   const html = `
     <p>Hi there,</p>
     <p>You're in. Welcome to AFRA.</p>
-    <p>$149 was charged today for your setup. Nothing else is charged until we've screened 20 candidates for you. If we can't get you 20 in the first 30 days, we refund the $149 and cancel, and you owe nothing. Once you have your 20, it's $4,788 a year (about $399 a month), every location included.</p>
+    <p>$149 was charged today for your setup. Nothing else is charged until we've screened 20 candidates for you. If we can't get you 20 in the first 30 days, we refund the $149 and cancel, and you owe nothing. Once you have your 20, it's ${annualPricePhrase(args.locationCount)}.</p>
     <p><strong>We're building your setup now. One thing to do: book your ten-minute call.</strong></p>
     <p><a href="${args.bookingUrl}">${args.bookingUrl}</a></p>
     <p>On that call you connect your Instagram (you log into Facebook and click yes) and watch a test candidate land in your spreadsheet. That's the whole call.</p>
@@ -238,12 +239,12 @@ Dallas, TX`;
  * charge; this is the honest "billing has started" moment, not a surprise.
  */
 export async function sendTrialEndedEmail(
-  args: { to: string; dashboardUrl: string },
+  args: { to: string; dashboardUrl: string; locationCount?: number | null },
 ): Promise<SendResult> {
-  const subject = "Your trial's ended. You're on $4,788/year.";
+  const subject = `Your trial's ended. You're on ${formatDollars(annualPriceCentsFor(args.locationCount))}/year.`;
   const text = `Hi there,
 
-Your trial has ended. You're now on the standard $4,788/year plan (about $399/month), billed to the card on file.
+Your trial has ended. You're now on your AFRA plan, ${formatDollars(annualPriceCentsFor(args.locationCount))} a year (${annualPriceParenthetical(args.locationCount)}), billed to the card on file.
 
 You can cancel any time from your dashboard: ${args.dashboardUrl} (sign in with this email address, one-time link, no password). Canceling stops future renewals; it doesn't refund the year already charged.
 
@@ -255,7 +256,7 @@ Dallas, TX`;
 
   const html = `
     <p>Hi there,</p>
-    <p>Your trial has ended. You're now on the standard $4,788/year plan (about $399/month), billed to the card on file.</p>
+    <p>Your trial has ended. You're now on your AFRA plan, ${formatDollars(annualPriceCentsFor(args.locationCount))} a year (${annualPriceParenthetical(args.locationCount)}), billed to the card on file.</p>
     <p>You can cancel any time from your dashboard: <a href="${args.dashboardUrl}">${args.dashboardUrl}</a> (sign in with this email address, one-time link, no password). Canceling stops future renewals; it doesn't refund the year already charged.</p>
     <p>Reply any time. This comes straight to me.</p>
     <p>Morgan<br/>AFRA Visibility<br/>Dallas, TX</p>
@@ -277,15 +278,15 @@ Dallas, TX`;
  * fewer days left than the job's own trigger window.
  */
 export async function sendTrialEndingSoonEmail(
-  args: { to: string; dashboardUrl: string; trialEndDate: string; daysRemaining: number },
+  args: { to: string; dashboardUrl: string; trialEndDate: string; daysRemaining: number; locationCount?: number | null },
 ): Promise<SendResult> {
   const whenPhrase = args.daysRemaining === 1 ? "Tomorrow" : `In ${args.daysRemaining} days`;
   const subject = args.daysRemaining === 1 ? "Your trial ends tomorrow" : `Your trial ends in ${args.daysRemaining} days`;
   const text = `Hi there,
 
-${whenPhrase}, on ${args.trialEndDate}, your trial ends and we'll charge $4,788 for the year to the card on file, unless you cancel before then. (If you reach 20 screened candidates first, it ends 3 days after that instead, and we'll email you the new date.)
+${whenPhrase}, on ${args.trialEndDate}, your trial ends and we'll charge ${formatDollars(annualPriceCentsFor(args.locationCount))} for the year to the card on file, unless you cancel before then. (If you reach 20 screened candidates first, it ends 3 days after that instead, and we'll email you the new date.)
 
-If everything's working the way you want, there's nothing to do. If it's not, or you're not sure, reply to this email or cancel from your dashboard before ${args.trialEndDate} and you won't be charged the $4,788.
+If everything's working the way you want, there's nothing to do. If it's not, or you're not sure, reply to this email or cancel from your dashboard before ${args.trialEndDate} and you won't be charged the ${formatDollars(annualPriceCentsFor(args.locationCount))}.
 
 Your dashboard: ${args.dashboardUrl} (sign in with this email address, one-time link, no password).
 
@@ -297,8 +298,8 @@ Dallas, TX`;
 
   const html = `
     <p>Hi there,</p>
-    <p>${whenPhrase}, on ${args.trialEndDate}, your trial ends and we'll charge $4,788 for the year to the card on file, unless you cancel before then. (If you reach 20 screened candidates first, it ends 3 days after that instead, and we'll email you the new date.)</p>
-    <p>If everything's working the way you want, there's nothing to do. If it's not, or you're not sure, reply to this email or cancel from your dashboard before ${args.trialEndDate} and you won't be charged the $4,788.</p>
+    <p>${whenPhrase}, on ${args.trialEndDate}, your trial ends and we'll charge ${formatDollars(annualPriceCentsFor(args.locationCount))} for the year to the card on file, unless you cancel before then. (If you reach 20 screened candidates first, it ends 3 days after that instead, and we'll email you the new date.)</p>
+    <p>If everything's working the way you want, there's nothing to do. If it's not, or you're not sure, reply to this email or cancel from your dashboard before ${args.trialEndDate} and you won't be charged the ${formatDollars(annualPriceCentsFor(args.locationCount))}.</p>
     <p>Your dashboard: <a href="${args.dashboardUrl}">${args.dashboardUrl}</a> (sign in with this email address, one-time link, no password).</p>
     <p>Reply any time. This comes straight to me.</p>
     <p>Morgan<br/>AFRA Visibility<br/>Dallas, TX</p>
@@ -314,14 +315,14 @@ Dallas, TX`;
  * date doesn't exist until the cap is actually reached.
  */
 export async function sendTrialCapWarningEmail(
-  args: { to: string; dashboardUrl: string; used: number; cap: number; noticeDays: number },
+  args: { to: string; dashboardUrl: string; used: number; cap: number; noticeDays: number; locationCount?: number | null },
 ): Promise<SendResult> {
   const subject = `You've screened ${args.used} of your ${args.cap} trial candidates`;
   const text = `Hi there,
 
-A heads-up: AFRA has screened ${args.used} candidates for you so far. When you reach ${args.cap}, your trial ends ${args.noticeDays} days later and we'll charge $4,788 for the year (about $399/month, every location included) to the card on file. We'll email you the exact date the moment you hit ${args.cap}. (If you don't reach ${args.cap} within 30 days of signing up, we refund your $149 and cancel instead, and you owe nothing.)
+A heads-up: AFRA has screened ${args.used} candidates for you so far. When you reach ${args.cap}, your trial ends ${args.noticeDays} days later and we'll charge ${formatDollars(annualPriceCentsFor(args.locationCount))} for the year (${annualPriceParenthetical(args.locationCount)}) to the card on file. We'll email you the exact date the moment you hit ${args.cap}. (If you don't reach ${args.cap} within 30 days of signing up, we refund your $149 and cancel instead, and you owe nothing.)
 
-If everything's working the way you want, there's nothing to do. If it's not, cancel from your dashboard before your trial ends and you won't be charged the $4,788.
+If everything's working the way you want, there's nothing to do. If it's not, cancel from your dashboard before your trial ends and you won't be charged the ${formatDollars(annualPriceCentsFor(args.locationCount))}.
 
 Your dashboard: ${args.dashboardUrl} (sign in with this email address, one-time link, no password).
 
@@ -333,8 +334,8 @@ Dallas, TX`;
 
   const html = `
     <p>Hi there,</p>
-    <p>A heads-up: AFRA has screened ${args.used} candidates for you so far. When you reach ${args.cap}, your trial ends ${args.noticeDays} days later and we'll charge $4,788 for the year (about $399/month, every location included) to the card on file. We'll email you the exact date the moment you hit ${args.cap}. (If you don't reach ${args.cap} within 30 days of signing up, we refund your $149 and cancel instead, and you owe nothing.)</p>
-    <p>If everything's working the way you want, there's nothing to do. If it's not, cancel from your dashboard before your trial ends and you won't be charged the $4,788.</p>
+    <p>A heads-up: AFRA has screened ${args.used} candidates for you so far. When you reach ${args.cap}, your trial ends ${args.noticeDays} days later and we'll charge ${formatDollars(annualPriceCentsFor(args.locationCount))} for the year (${annualPriceParenthetical(args.locationCount)}) to the card on file. We'll email you the exact date the moment you hit ${args.cap}. (If you don't reach ${args.cap} within 30 days of signing up, we refund your $149 and cancel instead, and you owe nothing.)</p>
+    <p>If everything's working the way you want, there's nothing to do. If it's not, cancel from your dashboard before your trial ends and you won't be charged the ${formatDollars(annualPriceCentsFor(args.locationCount))}.</p>
     <p>Your dashboard: <a href="${args.dashboardUrl}">${args.dashboardUrl}</a> (sign in with this email address, one-time link, no password).</p>
     <p>Reply any time. This comes straight to me.</p>
     <p>Morgan<br/>AFRA Visibility<br/>Dallas, TX</p>
@@ -351,15 +352,15 @@ Dallas, TX`;
  * cancelUrl lands on the dashboard's billing section (?to=billing).
  */
 export async function sendTrialEndNoticeEmail(
-  args: { to: string; cancelUrl: string; trialEndDate: string; daysRemaining: number; cap: number },
+  args: { to: string; cancelUrl: string; trialEndDate: string; daysRemaining: number; cap: number; locationCount?: number | null },
 ): Promise<SendResult> {
   const whenPhrase = args.daysRemaining === 1 ? "tomorrow" : `in ${args.daysRemaining} days`;
   const subject = args.daysRemaining === 1 ? "Your trial ends tomorrow" : `Your trial ends in ${args.daysRemaining} days`;
   const text = `Hi there,
 
-AFRA has now screened ${args.cap} candidates for you, so your trial ends ${whenPhrase}, on ${args.trialEndDate}. That's when we'll charge $4,788 for the year (about $399/month, every location included) to the card on file.
+AFRA has now screened ${args.cap} candidates for you, so your trial ends ${whenPhrase}, on ${args.trialEndDate}. That's when we'll charge ${formatDollars(annualPriceCentsFor(args.locationCount))} for the year (${annualPriceParenthetical(args.locationCount)}) to the card on file.
 
-If you want to keep going, there's nothing to do. If you don't, cancel before ${args.trialEndDate} and you won't be charged the $4,788:
+If you want to keep going, there's nothing to do. If you don't, cancel before ${args.trialEndDate} and you won't be charged the ${formatDollars(annualPriceCentsFor(args.locationCount))}:
 
 Cancel or manage billing: ${args.cancelUrl} (sign in with this email address, one-time link, no password).
 
@@ -371,8 +372,8 @@ Dallas, TX`;
 
   const html = `
     <p>Hi there,</p>
-    <p>AFRA has now screened ${args.cap} candidates for you, so your trial ends ${whenPhrase}, on <strong>${args.trialEndDate}</strong>. That's when we'll charge $4,788 for the year (about $399/month, every location included) to the card on file.</p>
-    <p>If you want to keep going, there's nothing to do. If you don't, cancel before ${args.trialEndDate} and you won't be charged the $4,788.</p>
+    <p>AFRA has now screened ${args.cap} candidates for you, so your trial ends ${whenPhrase}, on <strong>${args.trialEndDate}</strong>. That's when we'll charge ${formatDollars(annualPriceCentsFor(args.locationCount))} for the year (${annualPriceParenthetical(args.locationCount)}) to the card on file.</p>
+    <p>If you want to keep going, there's nothing to do. If you don't, cancel before ${args.trialEndDate} and you won't be charged the ${formatDollars(annualPriceCentsFor(args.locationCount))}.</p>
     <p><a href="${args.cancelUrl}">Cancel or manage billing</a> (sign in with this email address, one-time link, no password).</p>
     <p>Reply any time. This comes straight to me.</p>
     <p>Morgan<br/>AFRA Visibility<br/>Dallas, TX</p>
@@ -387,12 +388,12 @@ Dallas, TX`;
  * charge, and how to cancel. Pricing wording verbatim from docs/CLAIMS.md.
  */
 export async function sendRenewalNoticeEmail(
-  args: { to: string; dashboardUrl: string; renewalDate: string; daysRemaining: number },
+  args: { to: string; dashboardUrl: string; renewalDate: string; daysRemaining: number; locationCount?: number | null },
 ): Promise<SendResult> {
   const subject = `Your AFRA subscription renews on ${args.renewalDate}`;
   const text = `Hi there,
 
-A heads-up: on ${args.renewalDate} (in ${args.daysRemaining} days), your AFRA subscription renews automatically and we'll charge $4,788 for the next year (about $399/month, every location included) to the card on file.
+A heads-up: on ${args.renewalDate} (in ${args.daysRemaining} days), your AFRA subscription renews automatically and we'll charge ${formatDollars(annualPriceCentsFor(args.locationCount))} for the next year (${annualPriceParenthetical(args.locationCount)}) to the card on file.
 
 If you want to keep going, there's nothing to do. If you don't, cancel from your dashboard before ${args.renewalDate}. You'll keep full access until then and won't be charged again.
 
@@ -406,7 +407,7 @@ Dallas, TX`;
 
   const html = `
     <p>Hi there,</p>
-    <p>A heads-up: on ${args.renewalDate} (in ${args.daysRemaining} days), your AFRA subscription renews automatically and we'll charge $4,788 for the next year (about $399/month, every location included) to the card on file.</p>
+    <p>A heads-up: on ${args.renewalDate} (in ${args.daysRemaining} days), your AFRA subscription renews automatically and we'll charge ${formatDollars(annualPriceCentsFor(args.locationCount))} for the next year (${annualPriceParenthetical(args.locationCount)}) to the card on file.</p>
     <p>If you want to keep going, there's nothing to do. If you don't, cancel from your dashboard before ${args.renewalDate}. You'll keep full access until then and won't be charged again.</p>
     <p>Your dashboard: <a href="${args.dashboardUrl}">${args.dashboardUrl}</a> (sign in with this email address, one-time link, no password).</p>
     <p>Reply any time. This comes straight to me.</p>
@@ -542,15 +543,21 @@ export async function sendFreePostRequestEmail(args: {
   restaurant: string;
   instagram: string;
   email: string;
+  locationCount?: number;
   to?: string;
 }): Promise<SendResult> {
   const to = args.to ?? process.env.FULFILLMENT_EMAIL ?? CONTACT_EMAIL;
-  const subject = `Free hiring post: ${args.restaurant}`;
+  const below = args.locationCount !== undefined && args.locationCount < 3;
+  // Below the ICP floor: recorded, not fulfilled by default. Only worth a post
+  // if they'd qualify as a high-trust exception (10k+ followers).
+  const subject = `${below ? "[Below 3 locations] " : ""}Free hiring post: ${args.restaurant}`;
   const ig = `https://instagram.com/${args.instagram}`;
-  const text = `New free hiring post request.\n\nRestaurant: ${args.restaurant}\nInstagram: @${args.instagram} (${ig})\nEmail: ${args.email}\n\nReply to this email to answer them directly.`;
+  const locLine = args.locationCount !== undefined ? `\nLocations: ${args.locationCount}${below ? " (below the 3+ floor; only fulfill if 10k+ followers)" : ""}` : "";
+  const text = `New free hiring post request.\n\nRestaurant: ${args.restaurant}\nInstagram: @${args.instagram} (${ig})\nEmail: ${args.email}${locLine}\n\nReply to this email to answer them directly.`;
   const html = `
     <p>New free hiring post request.</p>
     <p><strong>Restaurant:</strong> ${esc(args.restaurant)}<br/>
+    ${args.locationCount !== undefined ? `<strong>Locations:</strong> ${args.locationCount}${below ? " (below the 3+ floor; only fulfill if 10k+ followers)" : ""}<br/>` : ""}
     <strong>Instagram:</strong> <a href="${esc(ig)}">@${esc(args.instagram)}</a><br/>
     <strong>Email:</strong> ${esc(args.email)}</p>
     <p style="color:#888;font-size:13px">Reply to this email to answer them directly.</p>

@@ -21,12 +21,12 @@ export const LEGAL_DOC_TITLES: Record<LegalDocId, string> = {
   candidateNotice: "Candidate Data Notice",
 };
 
-// The latest legal "Effective Date" (Terms, November 16, 2026: 30-day
-// guarantee). The three documents' dates can differ; this is the newest. Bump
+// The latest legal "Effective Date" (Terms, December 1, 2026: location-based
+// pricing; before that November 16, 2026: 30-day guarantee). The three documents' dates can differ; this is the newest. Bump
 // this (and re-check it still matches all three files) whenever the legal
 // docs are revised, so recorded consent (Operator.tosVersion) stays
 // distinguishable from what a later revision says.
-export const LEGAL_DOC_VERSION = "2026-11-16";
+export const LEGAL_DOC_VERSION = "2026-12-01";
 
 /** Reads a legal document's markdown source. Server-only (uses fs). */
 export function getLegalDocContent(id: LegalDocId): string {

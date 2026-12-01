@@ -75,8 +75,9 @@ model Operator {
   // — nothing here ever blocks a real operator from reaching checkout. See
   // src/lib/qualification.ts for the allowed bucket/band values and the
   // reachFlag threshold.
-  /// "1" | "2-3" | "4-8" | "9-15" | "15+" ("0" never reaches provision() — see
-  /// the graceful non-operator redirect, which captures a Lead instead).
+  /// One of LOCATION_BUCKETS in qualification.ts ("1-2" | "3-5" | "6-10" |
+  /// "11-15" | "16+"); older rows may hold retired bucket values. Since
+  /// December 2026 it's derived from locationCount.
   locationsBucket String?
   /// "under_500" | "500_2k" | "2k_10k" | "10k_plus"
   followerBand    String?
@@ -228,6 +229,17 @@ model Operator {
   /// The AE who closed this operator via a pre-filled setup link (an
   /// AE_ACCOUNTS key). Null for self-serve signups. Used for commission.
   sourceAe String?
+
+  // --- ICP + location-based pricing (December 2026, see src/lib/icp.ts) -------
+  /// Exact location count confirmed at signup (wizard or AE form). Drives the
+  /// subscription price: locations past BASE_INCLUDED_LOCATIONS are billed as
+  /// extra-location line items (billing.ts). Null for operators who signed up
+  /// before this field existed (they're on the base price only).
+  locationCount Int?
+  /// True when an AE closed this operator below the ICP floor
+  /// (ICP_MIN_LOCATIONS) as a high-trust exception. Counts against that AE's
+  /// exception cap and is NOT commission-eligible (see the rep comp terms).
+  icpException Boolean @default(false)
 
   /// Idempotency claim for the internal handoff email to the Fulfillment Rep
   /// (sendHandoffEmailOnce, activation.ts) — same claim-before-send idiom as

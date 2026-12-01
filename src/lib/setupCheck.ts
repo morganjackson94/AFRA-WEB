@@ -157,7 +157,9 @@ export async function getSetupSummary(prisma: PrismaClient, operatorId: string):
     roles,
     bookingLinkUrl,
     calendar: op.locations[0]?.calendarConnections[0]?.provider ?? null,
-    locationsLabel: label(LOCATION_BUCKETS, op.locationsBucket),
+    locationsLabel:
+      (op.locationCount ? String(op.locationCount) : label(LOCATION_BUCKETS, op.locationsBucket)) +
+      (op.icpException ? " (below-3 exception)" : ""),
     followersLabel: label(FOLLOWER_BANDS, op.followerBand),
     lowReach: op.reachFlag,
     hiringLabel: label(HIRING_FREQUENCIES, op.hiringFrequency),

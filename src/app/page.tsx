@@ -144,10 +144,10 @@ const FAQ: { q: string; a: string | string[] }[] = [
   { q: "How does follow-up work?", a: "AFRA replies to every applicant instantly and runs your screening questions on its own. It doesn't send reminders or chase candidates for you. To follow up with someone, message them in the same Instagram chat, where the whole conversation already is." },
   { q: "How long does setup take?", a: "Setup takes about a minute: connect Instagram, pick your role and calendar. You're live within 7 days." },
   { q: "How do applicants start the conversation?", a: "They comment or message a keyword on your hiring post. We set it up for you, so there's nothing to configure. If you want a specific word, just ask and we'll change it." },
-  { q: "I run several locations. How does that work?", a: "Your plan covers all of them. Each location gets its own hiring link and its own pipeline, so applicants land in the right place." },
+  { q: "I run several locations. How does that work?", a: "That's who AFRA is built for: restaurant groups with 3 or more locations. Each location gets its own hiring link and its own pipeline, so applicants land in the right place." },
   { q: "Do I need to connect this to my POS or scheduling system?", a: "No. AFRA works alongside whatever you already use. Candidates and interviews live in your dashboard and your calendar. There is nothing to integrate." },
-  { q: "Is the free hiring post really free?", a: "Yes. We make the post with your logo and the roles you're hiring for, and send it to you within 48 hours. No card, and you don't have to sign up for anything. We make 10 a week." },
-  { q: "How much does AFRA cost?", a: "We go over pricing on a short call, once we know AFRA is a fit for your restaurant. One price covers every location you run." },
+  { q: "Is the free hiring post really free?", a: "Yes, for restaurant groups with 3 or more locations. We make the post with your logo and the roles you're hiring for, and send it to you within 48 hours. No card, and you don't have to sign up for anything. We make 10 a week." },
+  { q: "How much does AFRA cost?", a: "We go over pricing on a short call, once we know AFRA is a fit for your restaurant group. Your price depends on how many locations you run." },
   {
     q: "What exactly do I get?",
     a: [

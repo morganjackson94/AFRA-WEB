@@ -3,10 +3,14 @@
 // does NOT recompute gates. Its whole job is to turn that honest state into copy
 // without blurring "ready" (configured, NOT accepting applicants) into "live".
 
-import { ANNUAL_PRICE_CENTS, FREE_CANDIDATE_CAP } from "./billing";
+import { FREE_CANDIDATE_CAP } from "./billing";
+import { annualPriceCentsFor, annualPriceParenthetical, formatDollars } from "./pricing";
 
-const ANNUAL_PRICE_DISPLAY = `$${(ANNUAL_PRICE_CENTS / 100).toLocaleString("en-US")}`; // $4,788
-const MONTHLY_EQUIVALENT_DISPLAY = `$${Math.round(ANNUAL_PRICE_CENTS / 12 / 100)}`; // $399
+/** "$4,788/year (about $399 a month, covering up to 3 locations)" for this
+ *  operator's location count (null = pre-location-pricing operator). */
+export function yearlyPriceLabel(locationCount: number | null | undefined): string {
+  return `${formatDollars(annualPriceCentsFor(locationCount))}/year (${annualPriceParenthetical(locationCount)})`;
+}
 
 export type GateState = {
   readinessState: string; // "pending" | "ready" | "live"
@@ -98,6 +102,8 @@ export function describeBilling(
     /** 30-day guarantee deadline (null for pre-guarantee signups). */
     guaranteeEndsAt?: Date | null;
     guaranteeRefundedAt?: Date | null;
+    /** Exact location count (null = signed up before location pricing). */
+    locationCount?: number | null;
   },
 ): { label: string; detail: string } {
   if (plan === "founding_annual") {
@@ -108,7 +114,7 @@ export function describeBilling(
           const endsOn = extra.trialEndsAt.toLocaleDateString("en-US", { month: "short", day: "numeric" });
           return {
             label: "Trial ending",
-            detail: `You've reached ${FREE_CANDIDATE_CAP} screened candidates. Your trial ends ${endsOn}, then ${ANNUAL_PRICE_DISPLAY}/year (about ${MONTHLY_EQUIVALENT_DISPLAY}/month). Cancel before then and you won't be charged.`,
+            detail: `You've reached ${FREE_CANDIDATE_CAP} screened candidates. Your trial ends ${endsOn}, then ${yearlyPriceLabel(extra?.locationCount)}. Cancel before then and you won't be charged.`,
           };
         }
         const deadline = extra?.guaranteeEndsAt;
@@ -116,13 +122,13 @@ export function describeBilling(
           const byDate = deadline.toLocaleDateString("en-US", { month: "short", day: "numeric" });
           return {
             label: "Trial",
-            detail: `${used} of ${FREE_CANDIDATE_CAP} screened candidates. Nothing more is charged until 3 days after your ${FREE_CANDIDATE_CAP}th. If you don't reach ${FREE_CANDIDATE_CAP} by ${byDate}, we refund your $149 and cancel. Once you have your ${FREE_CANDIDATE_CAP}, it's ${ANNUAL_PRICE_DISPLAY}/year (about ${MONTHLY_EQUIVALENT_DISPLAY}/month).`,
+            detail: `${used} of ${FREE_CANDIDATE_CAP} screened candidates. Nothing more is charged until 3 days after your ${FREE_CANDIDATE_CAP}th. If you don't reach ${FREE_CANDIDATE_CAP} by ${byDate}, we refund your $149 and cancel. Once you have your ${FREE_CANDIDATE_CAP}, it's ${yearlyPriceLabel(extra?.locationCount)}.`,
           };
         }
         // Pre-guarantee signups: still on the original 60-day trial.
         return {
           label: "Trial",
-          detail: `${used} of ${FREE_CANDIDATE_CAP} screened candidates. Nothing more is charged until 3 days after your ${FREE_CANDIDATE_CAP}th, or the end of your 60-day trial, whichever comes first. Then ${ANNUAL_PRICE_DISPLAY}/year (about ${MONTHLY_EQUIVALENT_DISPLAY}/month).`,
+          detail: `${used} of ${FREE_CANDIDATE_CAP} screened candidates. Nothing more is charged until 3 days after your ${FREE_CANDIDATE_CAP}th, or the end of your 60-day trial, whichever comes first. Then ${yearlyPriceLabel(extra?.locationCount)}.`,
         };
       }
       case "active":
@@ -137,7 +143,7 @@ export function describeBilling(
             detail: `Your subscription won't renew. You keep full access until ${until}, and you won't be charged again.`,
           };
         }
-        return { label: "Active", detail: `${ANNUAL_PRICE_DISPLAY}/year (about ${MONTHLY_EQUIVALENT_DISPLAY}/month), billed annually.` };
+        return { label: "Active", detail: `${yearlyPriceLabel(extra?.locationCount)}, billed annually.` };
       case "past_due":
         return { label: "Payment failed", detail: "Update your card to keep your plan active." };
       case "trial_pending":
