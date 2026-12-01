@@ -234,8 +234,9 @@ Verified October 2026 against the code; copy must describe exactly this.
     (Nov 11). Two of the last three were logged in one batch on Nov 10, 8:50 PM, alongside reach-outs, so the hires may
     have happened earlier, but the log can't show it. The homepage and OG image now say "7 hires from one post. The
     first in 5 days." The re-voiced VSL (November 30, voice "Fraser") says "seven hires, the first one just five days
-    in" and its stat card reads "hires, the first in 5 days". The sales script (afra-start) and `canon3.py` still say
-    "two weeks" until the founder decides.
+    in" and its stat card reads "hires, the first in 5 days". The sales script (afra-start), the practice page and
+    `canon3.py` were updated Dec 1 to "7 hires from one post and a story, the first one five days in." No asset
+    says "two weeks" any more.
   - The edit history records when the manager updated the Sheet, which is no earlier than the event itself. "Reached
     Out?" was mostly filled in batches (Oct 26, Oct 28, Nov 2, Nov 8, Nov 10); median 2.2 days from application.
     That number is internal only, never public.
