@@ -206,7 +206,7 @@ export default function LandingPage() {
           {/* Scale is capped (not the global t-display max) so this exact
               headline holds two balanced lines at every desktop width. */}
           <h1 className="t-display mb-10 max-w-[24ch] text-[clamp(3rem,6.5vw,5.25rem)] md:mb-14">
-            Answer applicants <span className="hl">before they apply elsewhere.</span>
+            Answer applicants before they apply elsewhere.
           </h1>
         </Reveal>
         <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-[1fr_0.9fr] md:gap-16">
