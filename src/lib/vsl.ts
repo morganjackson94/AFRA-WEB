@@ -6,4 +6,4 @@ export const VSL_SRC = "/afra-vsl-2027.mp4";
 export const VSL_POSTER = "/afra-vsl-2027-poster.jpg";
 export const VSL_CAPTIONS = "/afra-vsl-2027.vtt";
 export const VSL_TITLE = "How to stop losing good applicants to whoever answers first";
-export const VSL_SECONDS = 139;
+export const VSL_SECONDS = 141;
