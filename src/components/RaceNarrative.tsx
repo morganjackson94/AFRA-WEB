@@ -25,10 +25,10 @@ const PHRASES: { text: React.ReactNode; window: [number, number, number, number]
     // The last phrase fades out only across the final beat, so it dissolves
     // exactly as the pin releases into the coda below — never an empty stage.
     // Same-family italic for the emphasis word (the Garamond italic is the
-    // Hermès-kit accent move), amber as this view's single accent moment.
+    // Hermès-kit accent move), the sand marker as this view's single accent moment.
     text: (
       <>
-        Whoever answers <em className="text-accent">first</em> wins.
+        Whoever answers <em className="hl is-drawn">first</em> wins.
       </>
     ),
     window: [0.66, 0.74, 0.94, 1],

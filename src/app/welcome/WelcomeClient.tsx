@@ -51,7 +51,7 @@ export function WelcomeClient({
         </p>
         <Link
           href={continueHref}
-          className="inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 text-base font-medium text-accent-ink transition hover:opacity-90"
+          className="inline-flex w-full items-center justify-center rounded-full border border-accent-edge bg-accent px-6 py-3.5 text-base font-medium text-accent-ink transition hover:opacity-90"
         >
           Continue to your dashboard
         </Link>

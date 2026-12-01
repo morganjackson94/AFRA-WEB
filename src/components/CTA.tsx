@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { captureAttribution, getOrCreateSessionId, sendFunnelBeacon } from "../lib/sessionAttribution";
 
-// Four of these exist on the homepage (nav, hero, pricing, final) — id
+// No longer on the homepage or /watch (November 30, 2026: the free hiring
+// post, FreePostLink.tsx, is the way in; pricing moved to the sales call).
+// Kept for the ids already in WizardFunnelEvent data — id
 // distinguishes which one a cta_click event is about (WizardFunnelEvent.
 // elementId), so "the leak is before step 1" can be split further into
 // "which CTA people do/don't tap." Beacon-only, not the usual server action:
@@ -22,11 +24,11 @@ export function CTA({
   label = "Get started",
   tone = "accent",
 }: {
-  id: "nav" | "hero" | "pricing" | "final";
+  id: "nav" | "hero" | "pricing" | "final" | "watch";
   size?: "base" | "lg";
   full?: boolean;
   label?: string;
-  // "accent" = the lit amber primary (one per view); "outline" = the quiet
+  // "accent" = the navy primary (one per view); "outline" = the quiet
   // cream-on-periwinkle treatment for the persistent nav button, so the sticky
   // CTA never competes with each section's single amber moment.
   tone?: "accent" | "outline";
@@ -41,7 +43,7 @@ export function CTA({
       }}
       className={`inline-flex items-center justify-center rounded-full font-medium transition duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.98] ${
         tone === "accent"
-          ? "border border-accent bg-accent text-accent-ink"
+          ? "border border-accent-edge bg-accent text-accent-ink"
           : "border border-line-strong bg-transparent text-ink hover:bg-cream"
       } ${size === "lg" ? "py-4 text-base" : "px-5 py-2.5 text-[14.5px]"} ${
         // Full-width buttons get tighter side padding on phones so longer

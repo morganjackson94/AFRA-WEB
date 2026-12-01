@@ -168,7 +168,7 @@ export function CreativeEditor(props: {
             <p className="font-display text-2xl font-medium">{slots.headline || "Headline"}</p>
             <p className="text-base font-medium">{slots.roleLabel || "Role"}</p>
             <p className="text-sm text-ink-soft">{slots.payLabel || "Pay"}</p>
-            <p className="pt-2 text-sm font-medium text-accent">{slots.cta || "Tap to apply"}</p>
+            <p className="pt-2 text-sm font-medium text-ink underline underline-offset-4">{slots.cta || "Tap to apply"}</p>
           </div>
         </div>
         <p className="mt-3 text-center text-xs text-faint">

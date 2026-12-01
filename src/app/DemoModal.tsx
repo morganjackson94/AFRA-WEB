@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Play, X } from "../components/Icons";
+import { VSL_CAPTIONS, VSL_POSTER, VSL_SRC } from "../lib/vsl";
 
 
 // The overlay is portaled to <body> so it escapes transformed / will-change
 // ancestors (e.g. the Reveal wrappers), which would otherwise become the
 // containing block for `fixed` and clip the scrim short of the viewport.
 
-export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" }) {
+export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" | "phone" }) {
   const [open, setOpen] = useState(false);
   const [previewInView, setPreviewInView] = useState(false);
   const previewRef = useRef<HTMLVideoElement>(null);
@@ -20,8 +21,11 @@ export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" 
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -81,12 +85,15 @@ export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" 
         </button>
         {open && (
           <video
-            src="/AFRA-VSL-b.mp4"
+            src={VSL_SRC}
+            poster={VSL_POSTER}
             controls
             autoPlay
             playsInline
             className="size-full"
-          />
+          >
+            <track kind="captions" src={VSL_CAPTIONS} srcLang="en" label="English" />
+          </video>
         )}
       </div>
     </div>
@@ -94,7 +101,31 @@ export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" 
 
   return (
     <>
-      {variant === "ghost" ? (
+      {variant === "phone" ? (
+        // The hero phone: the phone from the video itself (cut from
+        // afra-vsl-2027.mp4, 0:41 to 1:16 — the DM, from the first reply — 1.25x, muted loop). Tapping it opens
+        // the full demo. The crop is the phone's exact bounds; the elliptical
+        // radius matches the phone's own corners so no video background shows.
+        // Square warm-grey backdrop (the old hero card's #c1bcb7), the phone
+        // centered at 43% of its width. The whole card is the play button.
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Play the 2-minute demo"
+          className="group mx-auto grid aspect-square w-full max-w-[420px] cursor-pointer place-items-center rounded-[2.5rem] bg-[#c1bcb7] lg:mx-0 lg:max-w-none lg:w-[560px]"
+        >
+          <video
+            src="/hero-phone-vsl.mp4"
+            poster="/hero-phone-vsl.jpg"
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-hidden="true"
+            className="block h-auto w-[43%] rounded-[16%/7.8%] [filter:drop-shadow(0_24px_36px_rgba(38,38,63,0.28))] transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </button>
+      ) : variant === "ghost" ? (
         <button
           onClick={() => setOpen(true)}
           className="inline-flex items-center gap-2 rounded-xl border border-line-strong px-6 py-3.5 text-base font-medium hover:border-ink"
@@ -110,7 +141,7 @@ export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" 
           {previewInView && (
             <video
               ref={previewRef}
-              src="/AFRA-VSL-b.mp4"
+              src={VSL_SRC}
               muted
               autoPlay
               loop={false}
@@ -123,9 +154,9 @@ export function DemoModal({ variant = "ghost" }: { variant?: "ghost" | "poster" 
           )}
           {/* Scrim keeps the play button + text legible over live footage. */}
           <div className="absolute inset-0 grid place-items-center bg-[#1e1e33]/45">
-            {/* The lit amber play button — this poster's single accent moment. */}
-            <span className="grid size-[74px] place-items-center rounded-full bg-accent transition-transform group-hover:scale-105">
-              <Play className="ml-1 size-7 text-accent-ink" />
+            {/* A cream play button on the dark poster — this poster's single accent moment. */}
+            <span className="grid size-[74px] place-items-center rounded-full bg-bg transition-transform group-hover:scale-105">
+              <Play className="ml-1 size-7 text-ink" />
             </span>
           </div>
           <span className="absolute right-4 top-4 rounded-full border border-line-strong bg-cream px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink">

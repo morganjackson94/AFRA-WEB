@@ -574,7 +574,7 @@ export function OnboardingWizard({
                   data-field="tosAccepted"
                   checked={tosAccepted}
                   onChange={(e) => setTosAccepted(e.target.checked)}
-                  className="mt-0.5 size-4 flex-none rounded border-threshold-line bg-threshold-soft accent-accent"
+                  className="mt-0.5 size-4 flex-none rounded border-threshold-line bg-threshold-soft accent-ink"
                 />
                 <span>
                   I agree to the{" "}
@@ -812,7 +812,7 @@ export function OnboardingWizard({
                       "No 20 screened candidates in your first 30 days? We refund the $149 and cancel",
                     ].map((line) => (
                       <li key={line} className="flex items-start gap-2.5 text-[15px] text-threshold-ink-soft">
-                        <Check className="mt-0.5 size-[16px] flex-none text-accent" />
+                        <Check className="mt-0.5 size-[16px] flex-none text-ink" />
                         {line}
                       </li>
                     ))}
@@ -1003,7 +1003,7 @@ export function OnboardingWizard({
                       data-field="tosAccepted"
                       checked={tosAccepted}
                       onChange={(e) => setTosAccepted(e.target.checked)}
-                      className="mt-0.5 size-4 flex-none rounded border-threshold-line bg-threshold-soft accent-accent"
+                      className="mt-0.5 size-4 flex-none rounded border-threshold-line bg-threshold-soft accent-ink"
                     />
                     I agree to the{" "}
                     <LegalLinks termsContent={termsContent} privacyContent={privacyContent} variant="consent" />.
@@ -1107,7 +1107,7 @@ export function OnboardingWizard({
           )}
           {(reviewing || (step === TOTAL && !returnToReview)) && !restricted && (
             <p className="mt-3 flex items-start justify-center gap-1.5 text-center text-[13.5px] leading-snug text-threshold-ink-soft">
-              <Check className="mt-0.5 size-3.5 flex-none text-accent" />
+              <Check className="mt-0.5 size-3.5 flex-none text-ink" />
               <span>
                 $149 setup fee charged today. Your $4,788/year subscription starts 3 days after your 20th screened
                 candidate. No 20 in 30 days: we refund the $149.

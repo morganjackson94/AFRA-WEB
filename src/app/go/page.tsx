@@ -42,7 +42,7 @@ export default async function GoPage({ searchParams }: { searchParams: Promise<{
         </label>
         <button
           type="submit"
-          className="w-full rounded-full bg-accent px-6 py-3.5 text-base font-medium text-accent-ink transition hover:opacity-90"
+          className="w-full rounded-full border border-accent-edge bg-accent px-6 py-3.5 text-base font-medium text-accent-ink transition hover:opacity-90"
         >
           Continue
         </button>

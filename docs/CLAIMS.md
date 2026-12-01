@@ -195,6 +195,26 @@ Verified October 2026 against the code; copy must describe exactly this.
   over about two weeks (Oct 23 – Nov 9, 2026), from one organic Instagram post and story, $0 ad spend.
   Source: the location's hiring Google Sheet and its cell edit history ("Reached Out?" / "Hired?").
   Public naming with these figures approved by sandoitchi, November 16, 2026.
+- **Stat strip (November 30, 2026, rev. 2), from the live "Sando Hiring Dashboard" and its cell edit history
+  (Sheets > right-click > Show edit history), read November 30:**
+  - **165 applicants sourced for sandoitchi**: unique people across every campaign tab (Response_DTX_2025 31,
+    Response_Denver_2026 69, Response_TEMP_2026 22, Response_Houston_2026 39, Response_Dallas_2026 5 = 166, minus 1
+    person in both TEMP and DTX). 170 applications before de-duplicating. Excludes the "Example", "Test Tester",
+    "Hello Hi", "Just just" and test@me.com rows.
+  - **14 applied in the first 24 hours**: Houston "Applied Date", counted from the first application (Oct 23, 17:05).
+    28 in the first 7 days, 35 in the first 14.
+  - **5 days from post to first hire**: the first two Houston "Hired?" cells were set to Y on Oct 28 (5:28 PM, 5:40 PM),
+    5.0 days after the first application. Hire log, in order: Oct 28, Oct 28, Oct 29, Oct 29, Nov 10, Nov 10, Nov 11.
+    Median 5.0 days from an applicant's application to their hire being logged.
+  - **Correction, "7 hires in two weeks"**: the edit history shows 4 hires logged by day 6 and all 7 by day 19
+    (Nov 11). Two of the last three were logged in one batch on Nov 10, 8:50 PM, alongside reach-outs, so the hires may
+    have happened earlier, but the log can't show it. The homepage and OG image now say "7 hires from one post. The
+    first in 5 days." The re-voiced VSL (November 30, voice "Willow") says "seven hires, the first one just five days
+    in" and its stat card reads "hires, the first in 5 days". The sales script (afra-start) and `canon3.py` still say
+    "two weeks" until the founder decides.
+  - The edit history records when the manager updated the Sheet, which is no earlier than the event itself. "Reached
+    Out?" was mostly filled in batches (Oct 26, Oct 28, Nov 2, Nov 8, Nov 10); median 2.2 days from application.
+    That number is internal only, never public.
 - **Previous figure (retired from the site):** sandoitchi, Dallas, TX — 58 applicants, 4 front-of-house
   hires, 3 days, from a single Instagram story, $0 ad spend. Approved October 2026.
 - **Value estimates:** "~$4,000 in value" and "pays for itself at five hires" ($4,788/yr) are estimates
@@ -319,3 +339,43 @@ shipping the claim — not to ship the claim without one.
 - The Meta trial→paid conversion pixel event (the real revenue signal, as opposed to `StartTrial` at
   signup) is a deliberately descoped fast-follow — see the doc comment on `getCheckoutSessionAmount` in
   `src/lib/billing.ts` for why and what the eventual fix looks like.
+
+## VSL and free offer (approved November 30, 2026)
+
+Approved by the founder for the public VSL (`public/afra-vsl-2027.mp4`, homepage player and `/watch`):
+
+- **"100 comments on the post"**: from sandoitchi's Houston post as shown in `sandoitchi-houston-post-v2.jpg`.
+- **"2 in 3 hospitality applicants quit before they finish"**: third-party, credited on screen (Pin, "Applicant
+  drop-off rates," April 2026: 68% of hospitality applications abandoned). Industry-wide, never blended with
+  sandoitchi's own numbers.
+- **"We put your post in front of local job seekers. You never pay for the ads."**: the current offer. AFRA pays
+  for the boost; never state a budget or cap.
+- **"Answered in 4 seconds"**: an example figure inside the demo, always under its "example only" label.
+
+**Free hiring post** (offer bar and the band under the stat strip): "we'll make your Instagram hiring post, with your logo, in
+48 hours" and "We make 10 a week." Same offer and limits as the sales script. Requests come through the
+three-field form on the homepage (`#free-post`: restaurant, Instagram handle, email), saved as a `Lead` with
+reason `free_post` and emailed to FULFILLMENT_EMAIL (or CONTACT_EMAIL) with Reply-To set to the requester. The
+confirmation promises an email within 48 hours, and a schedule if that week's 10 are taken.
+
+**Free playbook** (homepage, after the case study): four lessons. Its numbers are the Houston ones above (14 in the
+first 24 hours, 28 in the first week). Advice, not claims about AFRA's performance.
+
+## Pricing off the homepage (November 30, 2026)
+
+The founder moved pricing to the sales call: the homepage and /watch no longer show the $149 setup fee, the annual
+price, the trial or the guarantee, and their call to action is the free hiring post (`FreePostLink`, cta_click
+elementId `free_post_<placement>`, which scrolls to the request form). The FAQ answers "How much does AFRA cost?" with "We go over pricing on a short
+call… One price covers every location you run." With no price on the page, the Billing disclosure and cost-anchor
+rules have nothing to attach to there; they still apply wherever a price appears (onboarding, checkout, the sales
+call, email). The "Pays for itself at five hires.*" line and its footnote left with the pricing card.
+
+Free post showcase: the middle image is sandoitchi's real Houston post (approved client, public by name). The two side
+images are generated samples for made-up restaurants ("Lupita's Tacos", "Hollow Oak Coffee") and the caption says so.
+Never swap in a real non-client brand: non-client makeovers stay in private outreach.
+
+## Accent (November 30, 2026)
+
+Amber is the video's accent, so the site dropped it: primary buttons are the navy ink with cream text, and emphasis
+is the sand marker (`.hl`, `--color-highlight`) behind words. Text is never sand-colored.
+

@@ -43,7 +43,7 @@ export function AeIntakeForm({ aeId }: { aeId: string }) {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="block w-full rounded-full bg-accent px-6 py-3.5 text-center text-base font-medium text-accent-ink hover:opacity-90"
+            className="block w-full rounded-full border border-accent-edge bg-accent px-6 py-3.5 text-center text-base font-medium text-accent-ink hover:opacity-90"
           >
             Start another
           </button>
@@ -130,7 +130,7 @@ export function AeIntakeForm({ aeId }: { aeId: string }) {
         <button
           type="submit"
           disabled={pending}
-          className="sticky bottom-4 w-full rounded-full bg-accent px-6 py-4 text-base font-medium text-accent-ink shadow-lg transition hover:opacity-90 disabled:opacity-50"
+          className="sticky bottom-4 w-full rounded-full border border-accent-edge bg-accent px-6 py-4 text-base font-medium text-accent-ink shadow-lg transition hover:opacity-90 disabled:opacity-50"
         >
           {pending ? "Making the code…" : "Get the code"}
         </button>
@@ -160,7 +160,7 @@ function Group({ legend, children }: { legend: string; children: React.ReactNode
 function Check({ name, value, label }: { name: string; value?: string; label: string }) {
   return (
     <label className="flex min-h-11 items-center gap-3 text-[15.5px]">
-      <input type="checkbox" name={name} value={value ?? "on"} className="size-5 flex-none accent-accent" />
+      <input type="checkbox" name={name} value={value ?? "on"} className="size-5 flex-none accent-ink" />
       {label}
     </label>
   );

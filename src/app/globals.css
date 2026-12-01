@@ -4,16 +4,19 @@
    AFRA design system — ONE warm-paper world (hermes.com-matched ground).
    Ground: cream paper (#FCF7F1, Hermès' own body color, verified 2026-08-20).
    Text: deep periwinkle-navy — the old dark ground survives as the ink, so
-   the brand DNA carries through the flip. Accent: candlelit amber, ONE
-   moment per view. Secondary: dusty rose, one rule per view. Tertiary: aged
+   the brand DNA carries through the flip. Accent (Nov 30, 2026): neutral.
+   Primary fills are sand with navy text (navy fills read too heavy), and
+   emphasis is sand letters with a navy outline and hard navy drop (.hl, display sizes),
+   never a colored word. Sand is a FILL only: never text, never an icon color.
+   Amber retired from the site because it is the video's accent. Secondary: dusty rose, one rule per view. Tertiary: aged
    gold, fine detail only. No pure black, no pure white surfaces except
    lifted cards. All surfaces reference these tokens — no one-off hex in
    components; imagery gets pale paper washes with dark text (the Hermès
    move), never black scrims with light text.
 
    Contrast (WCAG AA) on paper #FCF7F1: ink 13.9:1, ink-soft 6.6:1, gold
-   faint 4.9:1, rose 5.2:1. Amber is accent/large/fill only (~3.2:1 as text
-   on ground) — body text is never amber; amber text is display-scale only.
+   faint 4.9:1, rose 5.2:1. Navy on the sand accent fill 9.6:1. The sand
+   highlight is a background only — text on it stays ink (12.2:1).
    =========================================================================== */
 @theme inline {
   /* --- Warm paper palette --- */
@@ -26,12 +29,14 @@
   --color-faint: #8a7440; /* aged gold (AA-tuned for paper) — tertiary (4.9:1) */
   --color-line: rgba(38, 38, 63, 0.13); /* ink hairline */
   --color-line-strong: rgba(38, 38, 63, 0.24); /* strong line */
-  --color-accent: #c47628; /* candlelit amber — single accent per view */
-  --color-accent-ink: #1e1e33; /* deep periwinkle — text on amber (4.63:1) */
-  --color-accent-soft: rgba(196, 118, 40, 0.1); /* amber-tinted paper — honesty fill */
+  --color-accent: #dccbac; /* sand — neutral primary fill (buttons, offer bar); ink text on it 9.6:1 */
+  --color-accent-edge: #c4ae88; /* sand edge so a sand button holds its shape on deeper paper */
+  --color-accent-ink: #26263f; /* navy text on sand */
+  --color-accent-soft: rgba(229, 215, 190, 0.42); /* sand-tinted paper — honesty fill */
+  --color-highlight: #e5d7be; /* warm sand marker — the one emphasis device */
   --color-rose: #a3574b; /* dusty rose, deepened for paper (5.2:1) */
-  --color-green: #c47628; /* back-compat alias → amber (green removed) */
-  --color-green-soft: rgba(196, 118, 40, 0.1); /* back-compat → amber-soft */
+  --color-green: #dccbac; /* back-compat alias → accent */
+  --color-green-soft: rgba(229, 215, 190, 0.42); /* back-compat → accent-soft */
 
   /* --- Threshold (onboarding) — SAME paper world, one system --- */
   --color-threshold: #fcf7f1; /* same ground as the rest of the app */
@@ -65,7 +70,7 @@ body {
 }
 
 ::selection {
-  background: rgba(196, 118, 40, 0.25); /* warm amber-tinted highlight on paper */
+  background: rgba(229, 215, 190, 0.9); /* sand highlight */
 }
 
 /* ---------------------------------------------------------------------------
@@ -226,5 +231,36 @@ body {
     opacity: 1;
     transform: none;
     filter: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   .hl — emphasis, from the AFRA board (same.energy/collections/AFRA): the
+   outlined, cut-out lettering. The words become sand letters with a navy
+   outline and a hard navy drop, like a printed sticker. On reveal the solid
+   ink lightens to sand and the drop slides out down-right (once the Reveal
+   parent is visible, or at once with .is-drawn). Display sizes only.
+   Without text-stroke support the words stay solid ink. Reduced motion:
+   final state.
+   --------------------------------------------------------------------------- */
+@supports (-webkit-text-stroke: 1px) {
+  .hl {
+    color: var(--color-accent);
+    -webkit-text-stroke: max(1px, 0.018em) var(--color-ink);
+    text-shadow: 0.045em 0.045em 0 var(--color-ink);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hl {
+      color: var(--color-ink);
+      text-shadow: 0 0 0 var(--color-ink);
+      transition:
+        color 800ms cubic-bezier(0.22, 1, 0.36, 1) 450ms,
+        text-shadow 900ms cubic-bezier(0.22, 1, 0.36, 1) 650ms;
+    }
+    .is-visible .hl,
+    .hl.is-drawn {
+      color: var(--color-accent);
+      text-shadow: 0.045em 0.045em 0 var(--color-ink);
+    }
   }
 }

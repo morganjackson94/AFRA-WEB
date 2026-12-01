@@ -260,14 +260,14 @@ export default async function DashboardPage({
   } else if (waiting.length > 0) {
     rightNow = (
       <>
-        <span className="text-accent">{waiting.length}</span>{" "}
+        <span className="font-semibold">{waiting.length}</span>{" "}
         {waiting.length === 1 ? "applicant is" : "applicants are"} waiting on you.
       </>
     );
   } else if (interviewsToday.length > 0) {
     rightNow = (
       <>
-        <span className="text-accent">{interviewsToday.length}</span>{" "}
+        <span className="font-semibold">{interviewsToday.length}</span>{" "}
         {interviewsToday.length === 1 ? "interview" : "interviews"} today.
       </>
     );
@@ -325,7 +325,7 @@ export default async function DashboardPage({
       return (
         <Link
           href={g.action.href}
-          className="inline-flex items-center justify-center rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition hover:opacity-90"
+          className="inline-flex items-center justify-center rounded-full border border-accent-edge bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition hover:opacity-90"
         >
           {g.cta}
         </Link>
@@ -337,7 +337,7 @@ export default async function DashboardPage({
           <input type="hidden" name="channelConnectionId" value={g.action.channelConnectionId} />
           <button
             type="submit"
-            className="inline-flex items-center justify-center rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-full border border-accent-edge bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition hover:opacity-90"
           >
             {g.cta}
           </button>
@@ -394,7 +394,7 @@ export default async function DashboardPage({
         <Reveal>
           {/* The not-live hero: amber-framed honesty state. The ONE amber moment
               is the primary CTA — the lit window, the next step to take. */}
-          <div className="rounded-2xl border border-accent bg-accent-soft p-7 md:p-8">
+          <div className="rounded-2xl border border-accent-edge bg-accent-soft p-7 md:p-8">
             <p className="max-w-[54ch] text-[15px] leading-relaxed text-ink">
               You&apos;re not accepting applicants yet. Connect the pieces below and your hiring link
               goes live.
@@ -703,7 +703,7 @@ export default async function DashboardPage({
     <div className="min-h-screen bg-bg text-ink">
       <main className="mx-auto max-w-5xl px-6 py-12 md:py-16">
         {awaitingPayment && (
-          <div className="mb-8 rounded-2xl border border-accent bg-accent-soft p-4 text-sm text-ink">
+          <div className="mb-8 rounded-2xl border border-accent-edge bg-accent-soft p-4 text-sm text-ink">
             Confirming your payment… this updates the moment Stripe confirms it. Your plan activates on
             confirmed payment, not on this redirect.
           </div>
@@ -714,7 +714,7 @@ export default async function DashboardPage({
             already confirmed active (usually true by the time Stripe redirects
             back, since the webhook typically beats the browser here). */}
         {justPaid && (
-          <div className="mb-8 rounded-2xl border border-accent bg-accent-soft p-5 text-sm leading-relaxed text-ink">
+          <div className="mb-8 rounded-2xl border border-accent-edge bg-accent-soft p-5 text-sm leading-relaxed text-ink">
             {channel?.manychatConnectUrl ? (
               <>
                 <span className="font-medium">You&apos;re in. Welcome to AFRA.</span>{" "}
