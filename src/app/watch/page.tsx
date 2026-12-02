@@ -41,7 +41,10 @@ export default function WatchPage() {
         controls
         playsInline
         preload="metadata"
-        className="aspect-video w-full max-w-[1040px] bg-[#1e1e33]"
+        // Sized so video + actions always fit one screen: capped by width and by
+        // the height left after the buttons (~11rem), whichever is smaller.
+        style={{ width: "min(100%, 1040px, calc((100dvh - 11rem) * 16 / 9))" }}
+        className="aspect-video bg-[#1e1e33]"
       >
         <track kind="captions" src={VSL_CAPTIONS} srcLang="en" label="English" default />
       </video>
