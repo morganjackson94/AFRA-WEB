@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { BookCallButton } from "../../components/BookCallButton";
 import { FreePostLink } from "../../components/FreePostLink";
-import { CONTACT_EMAIL } from "../../lib/constants";
 import { VSL_CAPTIONS, VSL_POSTER, VSL_SRC, VSL_TITLE } from "../../lib/vsl";
 
 // The shareable home for the VSL. Reps send this link (call script: the
@@ -28,61 +25,40 @@ export const metadata: Metadata = {
 
 const SALES_CALL_URL = process.env.SALES_CALL_URL;
 
+// Minimal by design (Dec 2026, "think yeezy.com"): no nav, no titles, no copy.
+// The video, centered on bare paper, and two quiet actions under it. The words
+// live in the video and in the share card (metadata above), not on the page.
+const ACTION =
+  "inline-flex h-11 min-w-[11rem] items-center justify-center rounded-full px-6 text-[12.5px] font-medium uppercase tracking-[0.14em] transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.98]";
+
 export default function WatchPage() {
   return (
-    <div className="min-h-dvh bg-bg text-ink">
-      <nav className="border-b border-line">
-        <div className="mx-auto flex max-w-[1120px] items-center justify-between px-6 py-4">
-          <Link href="/" aria-label="AFRA home">
-            <Image
-              src="/afra-logo-mark.png"
-              alt="AFRA"
-              width={809}
-              height={230}
-              priority
-              sizes="100px"
-              // Same treatment as the homepage nav: the cream mark, inverted onto paper.
-              className="h-7 w-auto invert"
-            />
-          </Link>
-        </div>
-      </nav>
+    <main className="flex min-h-dvh flex-col items-center justify-center bg-bg px-5 py-10 text-ink">
+      <h1 className="sr-only">{VSL_TITLE}</h1>
+      <video
+        src={VSL_SRC}
+        poster={VSL_POSTER}
+        controls
+        playsInline
+        preload="metadata"
+        className="aspect-video w-full max-w-[1040px] bg-[#1e1e33]"
+      >
+        <track kind="captions" src={VSL_CAPTIONS} srcLang="en" label="English" default />
+      </video>
 
-      <main className="mx-auto max-w-[1120px] px-6 py-12 md:py-16">
-        <p className="t-label mb-4">For restaurant owners and managers · 2 minutes</p>
-        <h1 className="t-title mb-10 max-w-[24ch]">{VSL_TITLE}.</h1>
-
-        <video
-          src={VSL_SRC}
-          poster={VSL_POSTER}
-          controls
-          playsInline
-          preload="metadata"
-          className="aspect-video w-full rounded-2xl border border-line-strong bg-[#1e1e33]"
-        >
-          <track kind="captions" src={VSL_CAPTIONS} srcLang="en" label="English" default />
-        </video>
-
-        <section className="mt-14 grid gap-10 border-t border-line pt-12 md:grid-cols-[1.3fr_1fr] md:items-end">
-          <div>
-            <p className="t-label mb-4">Before we talk</p>
-            <h2 className="t-title max-w-[22ch]">How many people messaged you about a job this week?</h2>
-            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-ink-soft">
-              And how many of them heard back? Bring that number. It&rsquo;s what we&rsquo;ll look at together.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3">
-            {SALES_CALL_URL && <BookCallButton url={SALES_CALL_URL} elementId="watch_book_call" label="Book a call" />}
-            <FreePostLink where="watch" size="lg" className="w-full" />
-            <p className="mt-2 text-center text-[13.5px] text-ink-soft">
-              Questions?{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4 hover:text-ink">
-                {CONTACT_EMAIL}
-              </a>
-            </p>
-          </div>
-        </section>
-      </main>
-    </div>
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <FreePostLink where="watch" bare className={`${ACTION} border border-accent-edge bg-accent text-accent-ink hover:opacity-90`}>
+          Get my free post
+        </FreePostLink>
+        {SALES_CALL_URL && (
+          <BookCallButton
+            url={SALES_CALL_URL}
+            elementId="watch_book_call"
+            label="Book a call"
+            className={`${ACTION} border border-line-strong text-ink hover:bg-cream`}
+          />
+        )}
+      </div>
+    </main>
   );
 }
