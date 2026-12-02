@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BookCallButton } from "../../components/BookCallButton";
-import { FreePostLink } from "../../components/FreePostLink";
+import { FreePostModal } from "../../components/FreePostModal";
 import { VSL_CAPTIONS, VSL_POSTER, VSL_SRC, VSL_TITLE } from "../../lib/vsl";
 
 // The shareable home for the VSL. Reps send this link (call script: the
@@ -28,6 +28,7 @@ const SALES_CALL_URL = process.env.SALES_CALL_URL;
 // Minimal by design (Dec 2026, "think yeezy.com"): no nav, no titles, no copy.
 // The video, centered on bare paper, and two quiet actions under it. The words
 // live in the video and in the share card (metadata above), not on the page.
+// "Get my free post" opens the request form in a modal, so nobody leaves the video.
 const ACTION =
   "inline-flex h-11 min-w-[11rem] items-center justify-center rounded-full px-6 text-[12.5px] font-medium uppercase tracking-[0.14em] transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.98]";
 
@@ -50,9 +51,7 @@ export default function WatchPage() {
       </video>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <FreePostLink where="watch" bare className={`${ACTION} border border-accent-edge bg-accent text-accent-ink hover:opacity-90`}>
-          Get my free post
-        </FreePostLink>
+        <FreePostModal where="watch" className={`${ACTION} cursor-pointer border border-accent-edge bg-accent text-accent-ink hover:opacity-90`} />
         {SALES_CALL_URL && (
           <BookCallButton
             url={SALES_CALL_URL}
