@@ -15,7 +15,7 @@ import { X } from "./Icons";
 export function FreePostModal({
   where,
   className = "",
-  children = "Get my free post",
+  children = "Feature my opening",
 }: {
   where: string;
   className?: string;
@@ -50,7 +50,7 @@ export function FreePostModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Get your free hiring post"
+      aria-label="Get your opening featured, free"
       className="fixed inset-0 z-[100] flex h-dvh w-screen items-center justify-center overflow-y-auto bg-[rgba(18,18,30,.6)] p-5 backdrop-blur-[2px]"
       onClick={(e) => e.target === e.currentTarget && setOpen(false)}
     >

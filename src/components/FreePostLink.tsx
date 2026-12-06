@@ -19,7 +19,7 @@ export function FreePostLink({
   size = "base",
   tone = "accent",
   className = "",
-  children = "Get my free post",
+  children = "Feature my opening",
   bare = false,
 }: {
   where: string;

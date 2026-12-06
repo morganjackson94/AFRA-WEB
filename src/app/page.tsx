@@ -146,7 +146,7 @@ const FAQ: { q: string; a: string | string[] }[] = [
   { q: "How do applicants start the conversation?", a: "They comment or message a keyword on your hiring post. We set it up for you, so there's nothing to configure. If you want a specific word, just ask and we'll change it." },
   { q: "I run several locations. How does that work?", a: "That's who AFRA is built for: restaurant groups with 3 or more locations. Each location gets its own hiring link and its own pipeline, so applicants land in the right place." },
   { q: "Do I need to connect this to my POS or scheduling system?", a: "No. AFRA works alongside whatever you already use. Candidates and interviews live in your dashboard and your calendar. There is nothing to integrate." },
-  { q: "Is the free hiring post really free?", a: "Yes, for restaurant groups with 3 or more locations. We make the post with your logo and the roles you're hiring for, and send it to you within 48 hours. No card, and you don't have to sign up for anything. We make 10 a week." },
+  { q: "Is the free feature really free?", a: "Yes, for restaurant groups with 3 or more locations. We make a post with your logo and the roles you're hiring for, and send it to you within 48 hours. Once you say yes, it goes up on our Instagram hiring page. Applicants message us, we ask your questions, and the serious ones go in a Google Sheet for you. Nothing goes on your account. No card, and you don't have to sign up for anything. The one thing we ask: reach out to the people we send you. We feature 10 a week." },
   { q: "How much does AFRA cost?", a: "We go over pricing on a short call, once we know AFRA is a fit for your restaurant group. Your price depends on how many locations you run." },
   {
     q: "What exactly do I get?",
@@ -167,14 +167,14 @@ export default function LandingPage() {
     // create a scroll container, so the sticky nav keeps working.
     <div className="bg-bg text-ink overflow-x-clip">
       <LandingViewTracker />
-      {/* Offer bar — the free hiring post, the one offer that asks nothing. */}
+      {/* Offer bar — the free feature on our hiring page, the one offer that asks nothing. */}
       <FreePostLink
         where="offer_bar"
         bare
         className="block bg-accent px-6 py-2.5 text-center text-[13.5px] font-medium text-accent-ink transition-opacity hover:opacity-90"
       >
-        <span className="font-semibold">Free:</span> we&apos;ll make your Instagram hiring post, with your logo, in 48 hours.{" "}
-        <span className="underline underline-offset-4">Get yours →</span>
+        <span className="font-semibold">Free:</span> we&apos;ll feature your job opening on our Instagram hiring page and send you the serious applicants.{" "}
+        <span className="underline underline-offset-4">Get featured →</span>
       </FreePostLink>
       {/* Nav */}
       <nav className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
@@ -258,16 +258,17 @@ export default function LandingPage() {
         <div className={`${SECTION} grid grid-cols-1 items-center gap-14 py-16 md:grid-cols-[1fr_1.05fr] md:py-24`}>
           <Reveal>
             <p className="t-label mb-3">Start here · Free</p>
-            <h2 className="t-title max-w-[18ch]">We&apos;ll make your next hiring post.</h2>
+            <h2 className="t-title max-w-[18ch]">We&apos;ll feature your next job opening.</h2>
             <p className="mt-4 max-w-[44ch] text-[16.5px] leading-relaxed text-ink-soft">
-              Built like the post that got sandoitchi 38 applicants. Ready to post on Instagram in 48 hours.
+              On our own Instagram hiring page, in a post built like the one that got sandoitchi 38 applicants. You meet your
+              applicants before you spend anything.
             </p>
             <ul className="mt-7 flex flex-col gap-3">
               {[
-                "Your logo and colors",
-                "The roles you're hiring for",
-                "A comment keyword, so applicants reply right in Instagram",
-                "Ready to post in 48 hours",
+                "A post with your logo and the roles you're hiring for",
+                "We answer every applicant and ask your questions",
+                "The serious ones in a Google Sheet, sent to you",
+                "Nothing on your account, and nothing goes up until you say yes",
               ].map((li) => (
                 <li key={li} className="flex items-start gap-2.5 text-[15.5px] text-ink">
                   <Check className="mt-0.5 size-[18px] flex-none text-ink" />

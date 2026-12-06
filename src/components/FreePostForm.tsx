@@ -19,7 +19,7 @@ export function FreePostForm() {
           <Check className="size-5 flex-none" /> Thanks, we got it.
         </p>
         <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
-          Our free posts are for restaurant groups with 3 or more locations. We&apos;ll take a look and email{" "}
+          Free features are for restaurant groups with 3 or more locations. We&apos;ll take a look and email{" "}
           {state.email ? <span className="text-ink">{state.email}</span> : "you"} if it&apos;s a fit.
         </p>
       </div>
@@ -30,11 +30,12 @@ export function FreePostForm() {
     return (
       <div role="status" className="rounded-2xl border border-line-strong bg-card p-6">
         <p className="flex items-center gap-2.5 text-[17px] font-medium text-ink">
-          <Check className="size-5 flex-none" /> Got it. Your post is in the queue.
+          <Check className="size-5 flex-none" /> Got it. You&apos;re in the queue.
         </p>
         <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
-          We&apos;ll email {state.email ? <span className="text-ink">{state.email}</span> : "you"}{" "}within 48 hours. If this
-          week&apos;s 10 are already taken, we&apos;ll tell you when yours is scheduled.
+          We&apos;ll email {state.email ? <span className="text-ink">{state.email}</span> : "you"}{" "}your post within 48 hours.
+          Nothing goes up until you reply YES. If this week&apos;s 10 are already taken, we&apos;ll tell you when yours is
+          scheduled.
         </p>
       </div>
     );
@@ -77,9 +78,9 @@ export function FreePostForm() {
           disabled={pending}
           className="inline-flex items-center justify-center rounded-full border border-accent-edge bg-accent px-8 py-4 text-base font-medium text-accent-ink transition duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
         >
-          {pending ? "Sending…" : "Get my free post"}
+          {pending ? "Sending…" : "Feature my opening"}
         </button>
-        <p className="text-[13.5px] text-ink-soft">For groups with 3+ locations. No card. We make 10 a week.</p>
+        <p className="text-[13.5px] text-ink-soft">For groups with 3+ locations. No card. We feature 10 a week.</p>
       </div>
     </form>
   );
