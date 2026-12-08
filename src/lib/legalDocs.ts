@@ -6,19 +6,23 @@ import { join } from "node:path";
 // review) — never duplicate this copy inline in a component. Read at request
 // time (files are tiny; no need for a build step or CMS).
 
-export const LEGAL_DOC_IDS = ["terms", "privacy", "candidateNotice"] as const;
+export const LEGAL_DOC_IDS = ["terms", "privacy", "candidateNotice", "featuredTerms"] as const;
 export type LegalDocId = (typeof LEGAL_DOC_IDS)[number];
 
 const LEGAL_DOC_FILES: Record<LegalDocId, string> = {
   terms: "terms.md",
   privacy: "privacy.md",
   candidateNotice: "candidate-notice.md",
+  // Draft until attorney sign-off; versioned separately (FEATURED_TERMS_VERSION
+  // in src/lib/featured.ts) and recorded on each FeaturedApproval.
+  featuredTerms: "featured-terms.md",
 };
 
 export const LEGAL_DOC_TITLES: Record<LegalDocId, string> = {
   terms: "Terms of Service",
   privacy: "Privacy Policy",
   candidateNotice: "Candidate Data Notice",
+  featuredTerms: "Featured Post Terms",
 };
 
 // The latest legal "Effective Date" (Terms, December 1, 2026: location-based

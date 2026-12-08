@@ -564,3 +564,25 @@ export async function sendFreePostRequestEmail(args: {
   `;
   return sendViaResend({ to, subject, html, text, replyTo: args.email });
 }
+
+/** Tells the founder an owner just approved a Featured Post, so it can go up. */
+export async function sendFeaturedApprovedEmail(args: {
+  restaurantName: string;
+  keyword: string;
+  approverName: string;
+  approverRole: string;
+  approvedAt: Date;
+  createdBy: string;
+  to?: string;
+}): Promise<SendResult> {
+  const to = args.to ?? process.env.FULFILLMENT_EMAIL ?? CONTACT_EMAIL;
+  const when = args.approvedAt.toLocaleString("en-US", { timeZone: "America/Chicago", dateStyle: "medium", timeStyle: "short" });
+  const subject = `Approved: Featured Post for ${args.restaurantName} (${args.keyword})`;
+  const text = `${args.approverName} (${args.approverRole}) approved the Featured Post for ${args.restaurantName} on ${when} Central.\n\nDM word: ${args.keyword}\nRep: ${args.createdBy}\n\nNext: turn on the ${args.keyword} keyword automation in ManyChat, post it, then text the owner that it's live.`;
+  const html = `
+    <p><strong>${esc(args.approverName)}</strong> (${esc(args.approverRole)}) approved the Featured Post for <strong>${esc(args.restaurantName)}</strong> on ${esc(when)} Central.</p>
+    <p>DM word: <strong>${esc(args.keyword)}</strong><br/>Rep: ${esc(args.createdBy)}</p>
+    <p>Next: turn on the ${esc(args.keyword)} keyword automation in ManyChat, post it, then text the owner that it's live.</p>
+  `;
+  return sendViaResend({ to, subject, html, text });
+}

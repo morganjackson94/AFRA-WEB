@@ -661,3 +661,38 @@ model Booking {
   @@index([candidateId])
   @@index([locationId])
 }
+
+/// One owner approval of a Featured Post (a free post of their opening on
+/// AFRA's own Instagram). A rep creates the row from /ae/featured and texts
+/// the owner /approve/<code>; the owner's tap fills the approval fields. The
+/// row is the legal record that the restaurant accepted the Featured Post
+/// terms (content/legal/featured-terms.md) and allowed its name and logo, so
+/// keep it for as long as any of that restaurant's applicant data is kept.
+model FeaturedApproval {
+  id                 String    @id @default(cuid())
+  /// 10 characters from CODE_ALPHABET; the only secret in the link.
+  code               String    @unique
+  /// The DM word applicants send, e.g. "ROSA".
+  keyword            String
+  restaurantName     String
+  /// What the post offers, one role per line, as the owner gave it on Call 1.
+  roles              String
+  /// Comma-separated labels from FEATURED_MUST_HAVES.
+  mustHaves          String
+  /// Optional link to the post preview image.
+  previewUrl         String?
+  /// The cell number the rep texts the link to.
+  sentToPhone        String
+  /// AE id (AE_ACCOUNTS key) of the rep who created it.
+  createdBy          String
+  createdAt          DateTime  @default(now())
+  expiresAt          DateTime
+  approvedAt         DateTime?
+  approverName       String?
+  approverRole       String?
+  authorityConfirmed Boolean   @default(false)
+  /// FEATURED_TERMS_VERSION shown on the page when they approved.
+  termsVersion       String?
+  approverIp         String?
+  approverUserAgent  String?
+}
