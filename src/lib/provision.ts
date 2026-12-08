@@ -150,6 +150,7 @@ export async function provision(
         locationStates: inputs.locationStates ?? [],
         hasNycLocation: inputs.hasNycLocation ?? false,
         disqualifiers: inputs.disqualifiers ?? [],
+        screeningModel: "instahire",
         badHireText: inputs.badHireText,
         bookingLinkUrl: inputs.bookingLinkUrl,
         tosAcceptedAt: inputs.tosAccepted ? new Date() : null,

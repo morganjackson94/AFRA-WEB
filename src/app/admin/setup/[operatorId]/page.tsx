@@ -117,7 +117,13 @@ export default async function SetupDetailPage({ params }: { params: Promise<{ op
           </dd>
           <dt className="text-ink-soft">Roles</dt>
           <dd>{s.roles.map((r) => (r.pay ? `${r.title} (${r.pay})` : r.title)).join(", ")}</dd>
-          <dt className="text-ink-soft">Deal-breakers</dt>
+          <dt className="text-ink-soft">Screening</dt>
+          <dd>
+            {s.screeningModel === "instahire"
+              ? "InstaHire: no work-authorization question, nobody screened out"
+              : "Knockouts (earlier model)"}
+          </dd>
+          <dt className="text-ink-soft">{s.screeningModel === "instahire" ? "Extra questions" : "Deal-breakers"}</dt>
           <dd>{s.dealBreakers.join(", ") || "None"}</dd>
           <dt className="text-ink-soft">Followers</dt>
           <dd>

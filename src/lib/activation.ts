@@ -378,6 +378,7 @@ async function sendHandoffEmailOnce(
       state: s.state,
       roles: s.roles,
       dealBreakers: s.dealBreakers,
+      screeningModel: s.screeningModel,
       followersLabel: s.followersLabel,
       lowReach: s.lowReach,
       hiringLabel: s.hiringLabel,

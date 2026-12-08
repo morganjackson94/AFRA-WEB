@@ -106,7 +106,16 @@ model Operator {
   // Both survive checkout so they're queryable later by that future pass; see
   // src/lib/provision.ts.
   /// Slugs from a fixed knockout list, e.g. ["no_weekends","no_food_handler_cert"].
+  /// Under screeningModel "instahire" these are only the extra questions the
+  /// chat asks; they never screen anyone out.
   disqualifiers String[] @default([])
+  /// "instahire" (December 2026 onward): no work-authorization question, no
+  /// knockouts, and everyone who finishes the chat counts as screened, the
+  /// same as the sandoitchi InstaHire flows. "knockouts": the earlier model,
+  /// kept for operators who signed up under it until each is switched by hand.
+  /// The column default is "knockouts" so existing rows keep their billing
+  /// behavior; provision() sets "instahire" for every new operator.
+  screeningModel String @default("knockouts")
   /// Free-text answer to "describe someone you hired recently and regretted."
   badHireText   String?
 

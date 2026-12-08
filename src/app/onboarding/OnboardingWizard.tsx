@@ -576,7 +576,7 @@ export function OnboardingWizard({
                   onEdit={() => editStep(3)}
                 />
                 <ReviewRow
-                  label="Deal-breakers"
+                  label="Extra questions"
                   value={
                     disqualifiers.length
                       ? disqualifiers.map((d) => labelFor(DISQUALIFIERS, d)).join(", ")
@@ -907,18 +907,19 @@ export function OnboardingWizard({
               </div>
             )}
 
-            {/* Step 5 — Disqualifiers (the screener input) */}
+            {/* Step 5 — Extra questions (asked in the chat; nobody is screened out) */}
             {step === 5 && (
               <div>
                 <Reveal delay={0}>
                   <SectionLabel index="05" tone="dark">Fit</SectionLabel>
                 </Reveal>
                 <Reveal hero delay={90}>
-                  <h2 className="t-title mt-6 mb-4 text-threshold-ink">What makes someone the wrong hire?</h2>
+                  <h2 className="t-title mt-6 mb-4 text-threshold-ink">What do you want to know about each applicant?</h2>
                 </Reveal>
                 <Reveal delay={200}>
                   <p className="mb-8 text-[16px] leading-relaxed text-threshold-ink-soft">
-                    We&apos;ll screen these out automatically. Pick any that apply.
+                    We&apos;ll ask these in the chat. Every answer shows in your Sheet, nobody is turned away, and
+                    you decide who to call.
                   </p>
                 </Reveal>
                 <Reveal delay={300}>
@@ -931,13 +932,12 @@ export function OnboardingWizard({
                     }
                   />
                   <p className="mt-3 text-[13px] leading-relaxed text-threshold-ink-soft">
-                    Pick your genuine dealbreakers — not your preferences. Every one you select adds a question to
-                    the conversation, and longer screeners lose good candidates.
+                    Pick only what you&apos;d actually check. Each one adds a question to the chat, and longer chats
+                    lose good applicants.
                   </p>
                   {disqualifiers.length > 5 && (
                     <p className="mt-2 text-[13px] leading-relaxed text-threshold-ink-soft">
-                      That&apos;s a long screener — every question past this point costs completion. You&apos;re
-                      welcome to be strict, just know the tradeoff.
+                      That&apos;s a long chat: every question past this point means fewer finished applications.
                     </p>
                   )}
                 </Reveal>

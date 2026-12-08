@@ -4,15 +4,18 @@
 
 export const ROLE_TITLES = ["Front of House", "Back of House", "Barista", "Line Cook"] as const;
 
+// The fixed list of extra questions an operator can add (onboarding step 5,
+// AE intake). The values are the historical knockout slugs; under the
+// instahire screening model they're questions only and screen nobody out.
 export const DISQUALIFIERS = [
-  { value: "no_weekends", label: "No weekend availability" },
-  { value: "no_evenings", label: "No evening availability" },
-  { value: "under_6mo_experience", label: "Under 6 months experience" },
-  { value: "no_transportation", label: "No reliable transportation" },
-  { value: "cant_open", label: "Can't work opening shifts" },
-  { value: "cant_close", label: "Can't work closing shifts" },
-  { value: "no_food_handler_cert", label: "No food handler cert" },
-  { value: "wont_commit_3mo", label: "Won't commit to 3+ months" },
+  { value: "no_weekends", label: "Weekend availability" },
+  { value: "no_evenings", label: "Evening availability" },
+  { value: "under_6mo_experience", label: "6+ months experience" },
+  { value: "no_transportation", label: "Reliable transportation" },
+  { value: "cant_open", label: "Opening shifts" },
+  { value: "cant_close", label: "Closing shifts" },
+  { value: "no_food_handler_cert", label: "Food handler card" },
+  { value: "wont_commit_3mo", label: "Can commit 3+ months" },
 ] as const;
 
 export const CALENDAR_CHOICES = [

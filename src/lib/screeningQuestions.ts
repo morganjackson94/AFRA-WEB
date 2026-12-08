@@ -15,6 +15,17 @@
 // group, the wizard has no such role.
 //
 // Deliberately no age/certification question (pending legal/BFOQ review).
+//
+// Two screening models (Operator.screeningModel):
+//   * "instahire" (every operator provisioned from December 2026): the
+//     sandoitchi InstaHire shape. No work-authorization question (1 is
+//     skipped), and the operator's picks in 3 are only extra questions: no
+//     answer screens anyone out, so everyone who finishes the chat is
+//     "screened" and counts toward the 20. The restaurant decides who to call.
+//   * "knockouts" (earlier operators, until switched by hand): everything as
+//     described above, including automatic screen-outs.
+// Pass the model to buildAssembledQuestions() and screenOutSlugs() so both
+// stay in step.
 
 export type ChoiceQuestion = {
   kind: "choice";
@@ -229,13 +240,28 @@ export function getQuestionSetForRole(roleTitle: string | undefined | null): Rol
  * construction — cheap dropouts protect completion rate, expensive ones
  * (free text) destroy it if asked first.
  */
+export type ScreeningModel = "instahire" | "knockouts";
+
+export function isInstahireModel(model: string | null | undefined): boolean {
+  return model === "instahire";
+}
+
+/** The operator slugs that actually screen candidates out: none under the
+ *  instahire model, where the same picks are informational questions only.
+ *  Use this (not Operator.disqualifiers directly) wherever an answer is
+ *  judged: evaluateDisqualification, decodeAnswer, snapshotAnswers. */
+export function screenOutSlugs(model: string | null | undefined, operatorDisqualifiers: string[]): string[] {
+  return isInstahireModel(model) ? [] : operatorDisqualifiers;
+}
+
 export function buildAssembledQuestions(
   roleTitle: string | undefined | null,
   operatorDisqualifiers: string[],
   operatorRoleTitles: string[],
+  model?: string | null,
 ): ScreeningQuestion[] {
   return [
-    WORK_AUTH_QUESTION,
+    ...(isInstahireModel(model) ? [] : [WORK_AUTH_QUESTION]),
     ...(operatorRoleTitles.length > 1 ? [ROLE_SELECT_QUESTION] : []),
     ...KNOCKOUT_QUESTIONS.filter((q) =>
       q.conditionalDisqualifiers!.some((c) => operatorDisqualifiers.includes(c.slug)),

@@ -54,8 +54,8 @@ const FEATURES = {
   },
   screening: {
     icon: Filter,
-    title: "Smart screening",
-    body: "A few questions sort the serious applicants from the maybes.",
+    title: "Your questions, answered",
+    body: "Every applicant answers a few quick questions, so you know their experience and availability before you call.",
   },
   instagram: {
     icon: Instagram,
@@ -108,7 +108,7 @@ const PLAYBOOK = [
     p: "“Comment JOBS” keeps the applicant inside Instagram. A link in bio sends them to a form on another site, and that's where people drop off.",
   },
   {
-    h: "Screen in three questions.",
+    h: "Ask three questions.",
     p: "Experience, the role they want, and one real service question. Their answers tell you more than a resume, and they take two minutes on a phone.",
   },
   {
@@ -127,7 +127,7 @@ export const metadata: Metadata = {
 
 const STEPS = [
   { n: "01", h: "Connect your Instagram", p: "It's where applicants already message you. Nothing new for them to download." },
-  { n: "02", h: "We answer & screen instantly", p: "Every applicant gets a reply in seconds and a few smart questions, automatically." },
+  { n: "02", h: "We answer instantly", p: "Every applicant gets a reply in seconds and a few quick questions, automatically." },
   { n: "03", h: "Candidates book their interview", p: "Good applicants book a time themselves. No phone tag, no chasing." },
 ];
 
@@ -136,12 +136,12 @@ const STEPS = [
 // three steps work. A structural claim about what AFRA does, not a claim
 // about live operator volume — see docs/CLAIMS.md's delivery-status note.
 const STEPS_NOTE =
-  "AFRA doesn't ask you to change how you hire. It runs on the Instagram you already use and puts screened candidates straight into the process you already have.";
+  "AFRA doesn't ask you to change how you hire. It runs on the Instagram you already use and puts every finished application straight into the process you already have.";
 
 const FAQ: { q: string; a: string | string[] }[] = [
   { q: "Do I need to run ads?", a: "No. It works with the Instagram posts you already make: comment-to-apply, link in bio, or a QR in your window." },
   { q: "How fast can I actually fill a shift?", a: "As fast as good applicants reply. AFRA answers them instantly, and candidates can book their interview the same day, so you're not waiting days to fill the floor." },
-  { q: "How does follow-up work?", a: "AFRA replies to every applicant instantly and runs your screening questions on its own. It doesn't send reminders or chase candidates for you. To follow up with someone, message them in the same Instagram chat, where the whole conversation already is." },
+  { q: "How does follow-up work?", a: "AFRA replies to every applicant instantly and asks your questions on its own. It doesn't send reminders or chase candidates for you. To follow up with someone, message them in the same Instagram chat, where the whole conversation already is." },
   { q: "How long does setup take?", a: "Setup takes about a minute: connect Instagram, pick your role and calendar. You're live within 7 days." },
   { q: "How do applicants start the conversation?", a: "They comment or message a keyword on your hiring post. We set it up for you, so there's nothing to configure. If you want a specific word, just ask and we'll change it." },
   { q: "I run several locations. How does that work?", a: "That's who AFRA is built for: restaurant groups with 3 or more locations. Each location gets its own hiring link and its own pipeline, so applicants land in the right place." },
@@ -152,7 +152,7 @@ const FAQ: { q: string; a: string | string[] }[] = [
     q: "What exactly do I get?",
     a: [
       "Instant replies to every applicant, day or night",
-      "Automatic screening, so you only see people worth your time",
+      "A few quick questions for every applicant, so you know who to call first",
       "Candidates book their interview straight into your calendar",
       "One simple dashboard for every location",
       "Personal setup. We build and connect your flow for you.",
@@ -360,9 +360,9 @@ export default function LandingPage() {
               </span>
               <h3 className="t-heading">Two minutes for them. A clear picture for you.</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
-                Applicants answer your screening questions in the app they already have open, and
-                every answer lands with them in your dashboard. Their experience, availability, and
-                dealbreakers, in their own words, before the interview.
+                Applicants answer your questions in the app they already have open, and every answer
+                lands with them in your dashboard. Their experience, availability, and what they&apos;re
+                looking for, in their own words, before the interview.
               </p>
             </div>
           </div>
@@ -397,7 +397,7 @@ export default function LandingPage() {
         </Reveal>
         <Reveal>
           <p className="mb-10 max-w-[52ch] text-[15px] leading-relaxed text-ink-soft">
-            Instant replies, automatic screening, and candidates booking their own interviews, all in
+            Instant replies, your questions answered, and candidates booking their own interviews, all in
             one dashboard.
           </p>
         </Reveal>

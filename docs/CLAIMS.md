@@ -15,6 +15,33 @@ possible, so the trial terms (`FREE_CANDIDATE_CAP`/`TRIAL_DAYS_BACKSTOP`) are co
 pass. There are no paying customers on the monthly interval at the time of this change, so this is a
 clean cutover, not a migration.
 
+## InstaHire screening model + risk-free first month (December 9, 2026) — supersedes "screened against your criteria"
+
+**Why:** the sandoitchi InstaHire flows that produced AFRA's proof never screened anyone out. They answered
+every applicant, asked a few questions, took contact details with consent, and put everyone who finished in
+the Sheet; the restaurant contacted them all. Automatic knockouts and a work-authorization question added
+legal risk (software deciding who's out) and weren't part of what worked. Every operator provisioned from now
+on runs the InstaHire model (`Operator.screeningModel = "instahire"`, set in `provision()`): no
+work-authorization question, the operator's picks from the fixed list are extra questions only, and everyone
+who finishes the chat counts toward the 20. Earlier operators stay on `"knockouts"` until switched by hand, so
+their billing doesn't change without notice.
+
+**Approved wording (sales script, verbatim):** "You put down $149 to set it up. Nothing else charges until 20
+people have finished applying and are in your Sheet. If you don't get 20 finished applications in the first 30
+days, you get every dollar back. Once you have your 20, it's $4,788 for the year, which covers up to three
+locations, plus $1,200 a year for each location after that."
+
+**Short form (opener):** "Set it up today. If you don't get 20 finished applications in 30 days, you get every
+dollar back." Say the $149 and the annual price before they pay (see Billing disclosure).
+
+- **"Finished application"** = completed the chat (answered the questions and gave contact details). Never
+  say AFRA screens people out, picks the best, or decides who's a fit: the restaurant decides who to call.
+- **Terms:** §5(c) counts candidates who "complete and pass your screening." Under the InstaHire model nobody
+  fails, so that is everyone who completes; the legal text needs no change. Under the knockouts model, keep
+  saying "screened" and the older wording below.
+- **Not on the site:** prices and the guarantee stay in the sales conversation (Nov 30, 2026 decision). The
+  site's free hiring post is the "not ready yet" offer: we make the post, they post it.
+
 ## Location-based pricing + the 3-location floor (December 1, 2026) — supersedes "one price for every location"
 
 **Why:** flat pricing overcharged the operators who fit worst (one or two units, who hire rarely, close often
@@ -128,8 +155,8 @@ Fixed September 2026 — see the canonical claims table below for the corrected 
 | Renewal | Recurring annual subscription, billed to the card on file until canceled | Standard subscription renewal — no separate renewal conversation. Retired: the old one-time-charge "we'll reach out before your year is up" language and its backing TODO in `billing.ts` — a subscription (annual or otherwise) is the renewal mechanism, Stripe renews it natively. We email a reminder about 30 days before each annual renewal (renewal notice, below). See `content/legal/terms.md` §7(a). |
 | Time to live | Setup takes about a minute. You're live within 7 days. | See "7-day promise" below |
 | 7-day promise | If you're not live within 7 days, we'll help you get there | No longer backed by a money-back guarantee (retired below) — the trial itself is the risk reversal for the $4,788/yr subscription, which charges nothing regardless of the 7-day timeline (the $149 setup fee is separate — see the Setup fee row above, charged at signup either way). Do not restore "or you don't pay" wording; it implied a guarantee mechanism that no longer exists. |
-| Core outcome | Candidates are screened against your criteria, then book straight into your calendar | AFRA never books an interview itself — no calendar integration exists (confirmed in the Phase 1 audit: `UnbuiltCalendarProvider` throws, the live ManyChat flow has no scheduling node). The candidate books, using the operator's own booking link — required at onboarding step 7 specifically so this claim is true for every operator. |
-| Screening capability | Candidates are screened against the operator's own criteria before reaching them. Do not claim scoring, ranking, grading, or "top candidates." | Knockout qualification is automated and operator-specific (`evaluateDisqualification`, `src/lib/screeningQuestions.ts`); competency answers are stored as raw free text and read manually. No AI grading exists in this repo. |
+| Core outcome | Every applicant gets an answer in seconds and your questions; everyone who finishes lands in your Sheet, and you decide who to call. (Knockouts-model operators only: "screened against your criteria".) | AFRA never books an interview itself — no calendar integration exists (confirmed in the Phase 1 audit: `UnbuiltCalendarProvider` throws, the live ManyChat flow has no scheduling node). The candidate books, using the operator's own booking link — required at onboarding step 7 specifically so this claim is true for every operator. |
+| Screening capability | InstaHire model (all new operators): applicants answer the operator's questions; nobody is screened out, and every finished application reaches the operator. Do not claim screening out, scoring, ranking, grading, or "top candidates." | `Operator.screeningModel` (`screenOutSlugs`, `src/lib/screeningQuestions.ts`): under "instahire" no answer disqualifies and no work-authorization question is asked. Knockouts-model operators keep automated, operator-specific knockouts (`evaluateDisqualification`). Competency answers are stored as raw free text and read manually. No AI grading exists in this repo. |
 | Brand name | sandoitchi — always lowercase, including at the start of a sentence, in headings, metadata, alt text, and internal docs | sandoitchi's own styling. Never capitalize it; `git grep -n "S[a]ndoitchi"` should return nothing. |
 | Proof | **7 hires in two weeks.** / One Instagram post and a story. 38 applicants. sandoitchi, Houston. $0 in ads. — short form (stat strips, badges, meta/OG description): "sandoitchi: 7 hires in two weeks from one post and a story. $0 in ads." | November 2026: replaces the Dallas pilot figures (58 applicants, 4 hires, 3 days) to match the sales script. sandoitchi approved being named publicly with the Houston figures (November 16, 2026). Raw figures — never "qualified," never a percentage, no retention claims. See sourcing note below. |
 | Cost anchor | **Pays for itself at five hires.*** / Every open shift gets covered at overtime. AFRA fills it in days, not weeks. | Approved verbatim (October 2026). Sits directly beside the $4,788/year price on the landing page's pricing card. Not added to billing, legal, dashboard, email, or checkout surfaces. |

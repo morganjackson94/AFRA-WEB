@@ -35,7 +35,11 @@ export type SetupSummary = {
   followersLabel: string;
   lowReach: boolean;
   hiringLabel: string;
+  /** The operator's picks from the fixed list. Under the instahire model
+   *  they're extra questions only; under knockouts they screen people out. */
   dealBreakers: string[];
+  /** Operator.screeningModel: "instahire" or "knockouts". */
+  screeningModel: string;
   state: string | null;
   candidateCount: number;
   firstCandidateAt: Date | null;
@@ -164,6 +168,7 @@ export async function getSetupSummary(prisma: PrismaClient, operatorId: string):
     lowReach: op.reachFlag,
     hiringLabel: label(HIRING_FREQUENCIES, op.hiringFrequency),
     dealBreakers: op.disqualifiers.map((d) => label(DISQUALIFIERS, d)),
+    screeningModel: op.screeningModel,
     state: op.locationStates[0] ?? null,
     candidateCount,
     firstCandidateAt: first?.createdAt ?? null,
