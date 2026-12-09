@@ -128,7 +128,7 @@ export const metadata: Metadata = {
 const STEPS = [
   { n: "01", h: "Connect your Instagram", p: "It's where applicants already message you. Nothing new for them to download." },
   { n: "02", h: "We answer instantly", p: "Every applicant gets a reply in seconds and a few quick questions, automatically." },
-  { n: "03", h: "Candidates book their interview", p: "Good applicants book a time themselves. No phone tag, no chasing." },
+  { n: "03", h: "Candidates book their interview", p: "Everyone who finishes books a time themselves. No phone tag, no chasing." },
 ];
 
 // Switching-cost objection handling, placed inside the mechanism section
