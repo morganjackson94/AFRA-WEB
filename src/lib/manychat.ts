@@ -198,9 +198,15 @@ export async function translateCleanManyChatPayload(
     answers.work_auth = workAuth;
   }
 
+  const instahire = isInstahireModel(loc?.operator.screeningModel);
   for (const { clean, slug } of CLEAN_KNOCKOUT_FIELDS) {
     const raw = body[clean];
     if (raw === undefined) continue; // this operator doesn't ask this knockout — nothing to translate
+    // Instahire flows send every field in the shared request body, so a
+    // question the operator's copy doesn't ask arrives as "" (ManyChat's
+    // value for an unset field). Those answers are informational only, so
+    // treat "" as "not asked" rather than rejecting the whole application.
+    if (instahire && typeof raw === "string" && raw.trim() === "") continue;
     const letter = parseAffirmative(raw);
     if (!letter) {
       return { ok: false, error: `${clean} must be true/false (or "yes"/"no") — got ${JSON.stringify(raw)}` };
