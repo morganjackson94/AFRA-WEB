@@ -1,30 +1,48 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
-import { EB_Garamond, Manrope, Overpass_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 // Type kit matched to hermes.com's verified stack (inspected 2026-08-20):
 // EBGaramond for editorial display, Manrope for body/UI, Overpass Mono
 // (light, uppercase) for structural labels and numerals. Same three faces,
 // free Google Fonts cuts.
-const manrope = Manrope({
+// The three faces are self-hosted (latin subset, from Fontsource; OFL
+// licenses beside the files in ./fonts). next/font/google downloads them
+// from Google during every build, and that download failed often enough on
+// Vercel (module-not-found on eb_garamond) to block production deploys.
+const manrope = localFont({
   variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  src: [
+    { path: "./fonts/manrope-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/manrope-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/manrope-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/manrope-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
 });
 
-const ebGaramond = EB_Garamond({
+const ebGaramond = localFont({
   variable: "--font-eb-garamond",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fonts/eb-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/eb-garamond-latin-400-italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/eb-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/eb-garamond-latin-500-italic.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/eb-garamond-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/eb-garamond-latin-600-italic.woff2", weight: "600", style: "italic" },
+    { path: "./fonts/eb-garamond-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/eb-garamond-latin-700-italic.woff2", weight: "700", style: "italic" },
+  ],
 });
 
-const overpassMono = Overpass_Mono({
+const overpassMono = localFont({
   variable: "--font-overpass-mono",
-  subsets: ["latin"],
-  weight: ["300", "400", "600"],
+  src: [
+    { path: "./fonts/overpass-mono-latin-300-normal.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/overpass-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/overpass-mono-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
 });
 
 // Resolves relative OG/social image URLs against the real deployed origin.
