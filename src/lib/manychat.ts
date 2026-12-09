@@ -1,7 +1,14 @@
 import type { Prisma, PrismaClient } from "../generated/prisma/client";
 import { scheduleTrialEndForCandidateCap, sendTrialCapWarningOnce } from "./activation";
 import { FREE_CANDIDATE_CAP, getBillingProvider, TRIAL_CAP_WARNING_AT } from "./billing";
-import { buildAssembledQuestions, evaluateDisqualification, getQuestionSetForRole, snapshotAnswers } from "./screeningQuestions";
+import {
+  buildAssembledQuestions,
+  evaluateDisqualification,
+  getQuestionSetForRole,
+  isInstahireModel,
+  screenOutSlugs,
+  snapshotAnswers,
+} from "./screeningQuestions";
 
 // ManyChat bridge — candidate ingest. ManyChat cannot create flows, but a flow's
 // "External Request" step CAN POST completed-screening data out. This is that
@@ -53,7 +60,9 @@ export type ManyChatScreeningPayload = {
 
 export type CleanManyChatPayload = {
   locationId: string;
-  work_auth: boolean | string;
+  /** Required for "knockouts"-model operators. Instahire-model flows don't
+   *  ask it, and the value is ignored (not stored) if one is sent anyway. */
+  work_auth?: boolean | string;
   /** Role NAME (matches a Role.title at locationId), not an id — resolving
    *  it is this translator's job. Optional when the location has exactly one
    *  role (buildAssembledQuestions only asks this question for multi-role
@@ -115,13 +124,21 @@ function parseAffirmative(raw: unknown): "A" | "B" | undefined {
   return undefined;
 }
 
-/** Shape check only (cheap, sync). The defining signal: `work_auth` at the
- *  top level with no `answers` object — the older internal-shaped payload
- *  always nests its work_auth answer under `answers`, never at the top. */
+// Top-level fields only the clean shape uses. The older internal-shaped
+// payload nests every answer under `answers` and never sends these.
+const CLEAN_ONLY_FIELDS = ["work_auth", "selected_role", "cand_name", "cand_email", "comp_1", "comp_2", "comp_3"];
+
+/** Shape check only (cheap, sync). The defining signal: one of the clean
+ *  shape's top-level fields (work_auth, or for instahire-model flows, which
+ *  don't ask work_auth, the candidate/role/competency fields) with no
+ *  `answers` object and no `outcome`: the older internal-shaped payload
+ *  always nests its answers under `answers`. */
 export function isCleanManyChatPayload(body: unknown): body is CleanManyChatPayload {
   if (!body || typeof body !== "object") return false;
   const b = body as Record<string, unknown>;
-  return "work_auth" in b && b.answers === undefined && typeof b.locationId === "string" && !!b.locationId;
+  if (b.answers !== undefined || b.outcome !== undefined) return false;
+  if (typeof b.locationId !== "string" || !b.locationId) return false;
+  return CLEAN_ONLY_FIELDS.some((f) => f in b) || CLEAN_KNOCKOUT_FIELDS.some(({ clean }) => clean in b);
 }
 
 export type TranslateResult =
@@ -166,16 +183,30 @@ export async function translateCleanManyChatPayload(
     role = roles[0];
   }
 
-  const workAuth = parseAffirmative(body.work_auth);
-  if (!workAuth) {
-    return { ok: false, error: `work_auth must be true/false (or "yes"/"no") — got ${JSON.stringify(body.work_auth)}` };
+  const loc = await prisma.location.findUnique({
+    where: { id: body.locationId },
+    select: { operator: { select: { screeningModel: true } } },
+  });
+  const answers: Record<string, string> = { role_select: role.title };
+  // Instahire-model operators never ask work authorization; drop any value
+  // sent so it isn't stored. Knockouts-model operators still require it.
+  if (!isInstahireModel(loc?.operator.screeningModel)) {
+    const workAuth = parseAffirmative(body.work_auth);
+    if (!workAuth) {
+      return { ok: false, error: `work_auth must be true/false (or "yes"/"no") — got ${JSON.stringify(body.work_auth)}` };
+    }
+    answers.work_auth = workAuth;
   }
 
-  const answers: Record<string, string> = { work_auth: workAuth, role_select: role.title };
-
+  const instahire = isInstahireModel(loc?.operator.screeningModel);
   for (const { clean, slug } of CLEAN_KNOCKOUT_FIELDS) {
     const raw = body[clean];
     if (raw === undefined) continue; // this operator doesn't ask this knockout — nothing to translate
+    // Instahire flows send every field in the shared request body, so a
+    // question the operator's copy doesn't ask arrives as "" (ManyChat's
+    // value for an unset field). Those answers are informational only, so
+    // treat "" as "not asked" rather than rejecting the whole application.
+    if (instahire && typeof raw === "string" && raw.trim() === "") continue;
     const letter = parseAffirmative(raw);
     if (!letter) {
       return { ok: false, error: `${clean} must be true/false (or "yes"/"no") — got ${JSON.stringify(raw)}` };
@@ -214,9 +245,12 @@ export async function ingestScreeningResult(
 ): Promise<IngestResult> {
   const location = await prisma.location.findUnique({
     where: { id: payload.locationId },
-    select: { id: true, operatorId: true, operator: { select: { disqualifiers: true } } },
+    select: { id: true, operatorId: true, operator: { select: { disqualifiers: true, screeningModel: true } } },
   });
   if (!location) return { ok: false, error: "unknown locationId" };
+  const model = location.operator.screeningModel;
+  // The slugs that actually screen out: none under the instahire model.
+  const screenOut = screenOutSlugs(model, location.operator.disqualifiers);
 
   let roleTitle: string | undefined;
   if (payload.roleId) {
@@ -242,17 +276,19 @@ export async function ingestScreeningResult(
       roleTitle,
       location.operator.disqualifiers,
       operatorRoles.map((r) => r.title),
+      model,
     ),
   };
 
-  // Explicit outcome always wins (backward compat — see the type comment
-  // above). Only computed when absent, and only computable when answers
-  // exist; the webhook route already rejects payloads with neither.
-  const outcome: "passed" | "failed" =
-    payload.outcome ??
-    (evaluateDisqualification(assembledSet, payload.answers ?? {}, location.operator.disqualifiers)
-      ? "failed"
-      : "passed");
+  // Instahire model: finishing the chat is the whole test, so every
+  // completed screening is "passed", whatever outcome a flow sends.
+  // Knockouts model: an explicit outcome always wins (backward compat, see
+  // the type comment above); otherwise it's computed from the answers. The
+  // webhook route already rejects payloads with neither.
+  const outcome: "passed" | "failed" = isInstahireModel(model)
+    ? "passed"
+    : (payload.outcome ??
+      (evaluateDisqualification(assembledSet, payload.answers ?? {}, screenOut) ? "failed" : "passed"));
 
   const nextStage = outcome === "passed" ? "screened" : "rejected";
 
@@ -345,9 +381,9 @@ export async function ingestScreeningResult(
   });
   // Snapshotted at ingest time (not decoded on read) so records stay readable
   // even after a future edit to SCREENING_QUESTIONS changes the live copy.
-  // Uses this operator's real disqualifiers so the snapshot's "screens out"
-  // flags match what actually happened, not a generic/universal-only view.
-  const questionSnapshot = snapshotAnswers(assembledSet, payload.answers, location.operator.disqualifiers);
+  // Uses the slugs that actually screened out (none under the instahire
+  // model) so the snapshot's "screens out" flags match what happened.
+  const questionSnapshot = snapshotAnswers(assembledSet, payload.answers, screenOut);
   const transcript = {
     answers: payload.answers ?? {},
     subscriberId: payload.subscriberId,

@@ -121,7 +121,7 @@ export function AeIntakeForm({ aeId }: { aeId: string }) {
           <input name="pay" className={inputClass} placeholder="$16–18 / hr" />
         </Field>
 
-        <Group legend="Deal-breakers">
+        <Group legend="Extra questions (nobody is turned away)">
           {DISQUALIFIERS.map((d) => (
             <Check key={d.value} name="disqualifiers" value={d.value} label={d.label} />
           ))}

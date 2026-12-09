@@ -6,7 +6,7 @@ import { Reveal } from "../../../../components/Reveal";
 import { SectionLabel } from "../../../../components/SectionLabel";
 import { STAGE_RANK } from "../../../../lib/manychat";
 import { prisma } from "../../../../lib/prisma";
-import { buildAssembledQuestions, decodeAnswer, type DecodedAnswer } from "../../../../lib/screeningQuestions";
+import { buildAssembledQuestions, decodeAnswer, screenOutSlugs, type DecodedAnswer } from "../../../../lib/screeningQuestions";
 import { resolveOperatorId } from "../../../../lib/session";
 
 export const dynamic = "force-dynamic";
@@ -77,8 +77,10 @@ export default async function CandidateDetailPage({
   // actually asked (universal + selected knockouts + competency).
   const operator = await prisma.operator.findUnique({
     where: { id: operatorId },
-    select: { disqualifiers: true },
+    select: { disqualifiers: true, screeningModel: true },
   });
+  // None under the instahire model, where the operator's picks are questions only.
+  const screenOut = screenOutSlugs(operator?.screeningModel, operator?.disqualifiers ?? []);
   const operatorRoles = await prisma.role.findMany({
     where: { location: { operatorId } },
     select: { title: true },
@@ -86,7 +88,12 @@ export default async function CandidateDetailPage({
   });
   const questionSet = {
     roleTitle: roleTitle ?? "",
-    questions: buildAssembledQuestions(roleTitle, operator?.disqualifiers ?? [], operatorRoles.map((r) => r.title)),
+    questions: buildAssembledQuestions(
+      roleTitle,
+      operator?.disqualifiers ?? [],
+      operatorRoles.map((r) => r.title),
+      operator?.screeningModel,
+    ),
   };
 
   // Snapshot (resolved at ingest time) wins when present so records stay
@@ -95,7 +102,7 @@ export default async function CandidateDetailPage({
   // before this feature existed — nothing regresses on old/odd data.
   const displayAnswers = Object.entries(rawAnswers).map(([key, rawAnswer]) => {
     const snapshotted = snapshot?.find((s) => s.key === key);
-    const decoded = snapshotted ?? decodeAnswer(questionSet, key, rawAnswer, operator?.disqualifiers);
+    const decoded = snapshotted ?? decodeAnswer(questionSet, key, rawAnswer, screenOut);
     if (decoded) {
       return { key, question: decoded.question, answer: decoded.answerLabel, disqualifying: decoded.disqualifying };
     }

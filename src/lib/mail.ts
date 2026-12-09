@@ -471,6 +471,7 @@ export async function sendHandoffEmail(args: {
   state: string | null;
   roles: { title: string; pay: string | null }[];
   dealBreakers: string[];
+  screeningModel: string;
   followersLabel: string;
   lowReach: boolean;
   hiringLabel: string;
@@ -493,7 +494,15 @@ export async function sendHandoffEmail(args: {
     ["Closed by", args.sourceAe ?? "Self-serve (no AE)"],
     ["Locations", `${args.locationsLabel}${args.state ? `, ${args.state}` : ""}`],
     ["Roles", roles],
-    ["Deal-breakers", args.dealBreakers.join(", ") || "None"],
+    ...(args.screeningModel === "instahire"
+      ? ([
+          ["Screening", "InstaHire: no work-authorization question, nobody screened out; everyone who finishes goes to the Sheet"],
+          ["Extra questions", args.dealBreakers.join(", ") || "None"],
+        ] as [string, string][])
+      : ([
+          ["Screening", "Knockouts (earlier model)"],
+          ["Deal-breakers", args.dealBreakers.join(", ") || "None"],
+        ] as [string, string][])),
     ["Followers", `${args.followersLabel}${args.lowReach ? " (LOW REACH: agree an in-store QR or link-in-bio plan)" : ""}`],
     ["Hires", args.hiringLabel],
     ["Calendar", args.calendar ?? "Not picked"],

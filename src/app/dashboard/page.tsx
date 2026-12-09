@@ -248,6 +248,10 @@ export default async function DashboardPage({
   // manychat.ts) — only a "screened" (or later) outcome does, so the two
   // numbers on this page can diverge a lot without anything being wrong.
   const rejectedView = candidatesView.filter((c) => c.stage === "rejected");
+  // Instahire-model operators screen nobody out, so the "Screened out" count
+  // is noise for them; it still shows if older rejected rows exist.
+  const instahire = operator.screeningModel === "instahire";
+  const showScreenedOut = !instahire || rejectedView.length > 0;
   const interviewsToday = bookingsView.filter(
     (b) => b.scheduledAt && isToday(new Date(b.scheduledAt)) && b.status === "scheduled",
   );
@@ -549,6 +553,7 @@ export default async function DashboardPage({
               off it, not a further step. Same card treatment as "Booked
               interviews" instead: this IS the evidence the screening did
               something, which is the whole value of paying for it. */}
+          {showScreenedOut && (
           <div className="rounded-2xl border border-line bg-card p-6">
             <SectionLabel>Screened out</SectionLabel>
             <div className="t-numeral mt-4 text-[44px] leading-none text-ink">{rejectedView.length}</div>
@@ -577,6 +582,7 @@ export default async function DashboardPage({
               Screened out. Only candidates who pass your screening count toward your 20.
             </p>
           </div>
+          )}
         </div>
       </div>
     </section>
@@ -607,10 +613,12 @@ export default async function DashboardPage({
                 before "live" — exactly when they're calibrating whether the
                 bar is set right, which they can't do from qualified
                 candidates alone. */}
-            <div className="flex items-baseline gap-2">
-              <span className="t-numeral text-2xl text-ink-soft">{rejectedView.length}</span>
-              <span className="text-xs uppercase tracking-[0.16em] text-faint">Screened out</span>
-            </div>
+            {showScreenedOut && (
+              <div className="flex items-baseline gap-2">
+                <span className="t-numeral text-2xl text-ink-soft">{rejectedView.length}</span>
+                <span className="text-xs uppercase tracking-[0.16em] text-faint">Screened out</span>
+              </div>
+            )}
           </div>
           <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-ink-soft">{emptyApplied}</p>
           {rejectedView.length > 0 && (
@@ -629,11 +637,14 @@ export default async function DashboardPage({
           )}
           <p className="mt-2 text-xs text-faint">
             Booked interviews land here. Billing is {yearlyPriceLabel(operator.locationCount)}, starting 3 days
-            after your 20th screened candidate. No 20 in your first 30 days: we refund the $149.
+            after your 20th {instahire ? "finished application" : "screened candidate"}. No 20 in your first 30
+            days: we refund the $149.
           </p>
-          <p className="mt-2 text-xs text-faint">
-            Screened out. Only candidates who pass your screening count toward your 20.
-          </p>
+          {showScreenedOut && (
+            <p className="mt-2 text-xs text-faint">
+              Screened out. Only candidates who pass your screening count toward your 20.
+            </p>
+          )}
         </div>
       </div>
     </section>
