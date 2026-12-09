@@ -81,7 +81,6 @@ const PROOF = {
   stat: 7,
   sub: "sandoitchi, Houston. 38 applicants. $0 in ads.",
   short: "sandoitchi: 7 hires from one post and a story, the first in 5 days. $0 in ads.",
-  caption: "The post. sandoitchi, Houston, October 23.",
 };
 
 // The stat strip under the hero (acquisition.com-style proof bar). Sourced
@@ -336,7 +335,6 @@ export default function LandingPage() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="mt-3 text-[13.5px] text-faint">{PROOF.caption}</figcaption>
           </figure>
 
           <div className="md:pt-2">
@@ -444,11 +442,6 @@ export default function LandingPage() {
             </div>
           </div>
         </Stagger>
-        <Reveal>
-          <p className="mt-8 text-[15px] font-medium text-ink">
-            It&apos;s not just candidates booking interviews. It&apos;s people who actually show up.
-          </p>
-        </Reveal>
       </section>
 
       {/* FAQ */}
