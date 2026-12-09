@@ -7,7 +7,7 @@ import { FreePostLink } from "../components/FreePostLink";
 import { PostStack } from "../components/PostStack";
 import { FreePostForm } from "../components/FreePostForm";
 import { FaqItem } from "../components/FaqItem";
-import { Bolt, Check, Filter, Instagram } from "../components/Icons";
+import { Bolt, Chat, Check, Instagram } from "../components/Icons";
 import { LandingViewTracker } from "../components/LandingViewTracker";
 import { LegalLinks } from "../components/LegalLinks";
 import { Magnetic } from "../components/Magnetic";
@@ -53,9 +53,9 @@ const FEATURES = {
     body: "Answer every applicant the moment they message, day or night. Reliable, so no one waits.",
   },
   screening: {
-    icon: Filter,
-    title: "Your questions, answered",
-    body: "Every applicant answers a few quick questions, so you know their experience and availability before you call.",
+    icon: Chat,
+    title: "Every applicant, heard",
+    body: "Each one gets a reply and answers a few quick questions, so you know their experience and availability before you call.",
   },
   instagram: {
     icon: Instagram,

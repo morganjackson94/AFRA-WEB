@@ -35,6 +35,15 @@ export const Filter = (p: Props) => (
     <polygon points="3 4 21 4 14 12 14 19 10 21 10 12 3 4" />
   </Svg>
 );
+// Speech bubble with three dots: an applicant's answers in the chat.
+export const Chat = (p: Props) => (
+  <Svg {...p}>
+    <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20l1.1-3.9A8.4 8.4 0 0 1 3 11.5 8.6 8.6 0 0 1 12 3a8.6 8.6 0 0 1 9 8.5z" />
+    <line x1="8" y1="11.5" x2="8.01" y2="11.5" />
+    <line x1="12" y1="11.5" x2="12.01" y2="11.5" />
+    <line x1="16" y1="11.5" x2="16.01" y2="11.5" />
+  </Svg>
+);
 export const Calendar = (p: Props) => (
   <Svg {...p}>
     <rect x="3" y="4" width="18" height="18" rx="2" />
