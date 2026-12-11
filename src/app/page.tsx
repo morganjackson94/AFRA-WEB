@@ -81,15 +81,19 @@ const PROOF = {
   stat: 7,
   sub: "sandoitchi, Houston. 38 applicants. $0 in ads.",
   short: "sandoitchi: 7 hires from one post and a story, the first in 5 days. $0 in ads.",
+  // Evergreen on purpose (December 2026): how long they've hired this way, not
+  // what the latest post did, so a new post never makes the page stale.
+  since: "sandoitchi has hired this way since 2025, in Dallas, Denver and Houston.",
 };
 
 // The stat strip under the hero (acquisition.com-style proof bar). Sourced
 // from sandoitchi's live hiring Sheet and its cell edit history
-// (docs/CLAIMS.md, "Stat strip"): 165 people across every campaign tab, 14 of
-// Houston's 38 in the post's first 24 hours, the first "Hired? = Y" logged 5
-// days after the post went up, 7 hires in total. No dates: they go stale.
+// (docs/CLAIMS.md, "Stat strip"): 150+ is a floor under the 165 people counted
+// across every campaign tab (it stays true as more apply), 14 of Houston's 38 in
+// the first post's first 24 hours, the first "Hired? = Y" logged 5 days after it
+// went up, 7 hires from that post. No dates: they go stale.
 const PROOF_STRIP = [
-  { n: "165", l: "applicants sourced for sandoitchi" },
+  { n: "150+", l: "applicants sourced for sandoitchi" },
   { n: "14", l: "applied in the first 24 hours" },
   { n: "5 days", l: "from post to first hire" },
   { n: "7", l: "hires from one post, $0 in ads" },
@@ -343,6 +347,7 @@ export default function LandingPage() {
               <CountUp to={PROOF.stat} className="hl" /> hires from one post. The first in five days.
             </p>
             <p className="mt-5 max-w-[38ch] text-[17px] leading-relaxed text-ink-soft">{PROOF.sub}</p>
+            <p className="mt-2 max-w-[38ch] text-[17px] leading-relaxed text-ink-soft">{PROOF.since}</p>
 
             {/* The applicant's side — a FACTUAL description of the product
                 experience. Never format this as a quotation or attribute it
@@ -371,7 +376,7 @@ export default function LandingPage() {
       <section className={SECTION_DIVIDED}>
         <Reveal>
           <p className="t-label mb-5">Free playbook</p>
-          <h2 className="t-title mb-12 max-w-[22ch]">What 165 applicants taught us about hiring on Instagram.</h2>
+          <h2 className="t-title mb-12 max-w-[22ch]">What 150+ applicants taught us about hiring on Instagram.</h2>
         </Reveal>
         <Stagger className="grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2" step={90}>
           {PLAYBOOK.map((l, i) => (
