@@ -60,7 +60,7 @@ const FEATURES = {
   instagram: {
     icon: Instagram,
     title: "Runs on your Instagram",
-    body: "Applicants message the account they already follow. You see every candidate and their answers in one dashboard.",
+    body: "Applicants message the account they already follow. You see every candidate and their answers in your Google Sheet.",
   },
   booking: {
     title: "Candidates book their own interview",
@@ -83,7 +83,7 @@ const PROOF = {
   short: "sandoitchi: 7 hires from one post and a story, the first in 5 days. $0 in ads.",
   // Evergreen on purpose (December 2026): how long they've hired this way, not
   // what the latest post did, so a new post never makes the page stale.
-  since: "sandoitchi has hired this way since 2025, in Dallas, Denver and Houston.",
+  since: "sandoitchi has hired this way since 2025, in Dallas and Houston.",
 };
 
 // The stat strip under the hero (acquisition.com-style proof bar). Sourced
@@ -148,7 +148,7 @@ const FAQ: { q: string; a: string | string[] }[] = [
   { q: "How long does setup take?", a: "Setup takes about a minute: connect Instagram, pick your role and calendar. You're live within 7 days." },
   { q: "How do applicants start the conversation?", a: "They comment or message a keyword on your hiring post. We set it up for you, so there's nothing to configure. If you want a specific word, just ask and we'll change it." },
   { q: "I run several locations. How does that work?", a: "That's who AFRA is built for: restaurant groups with 3 or more locations. Each location gets its own hiring link and its own pipeline, so applicants land in the right place." },
-  { q: "Do I need to connect this to my POS or scheduling system?", a: "No. AFRA works alongside whatever you already use. Candidates and interviews live in your dashboard and your calendar. There is nothing to integrate." },
+  { q: "Do I need to connect this to my POS or scheduling system?", a: "No. AFRA works alongside whatever you already use. Candidates land in your Google Sheet, and interviews in your calendar. There is nothing to integrate." },
   { q: "Is the free hiring post really free?", a: "Yes, for restaurant groups with 3 or more locations. We make the post with your logo and the roles you're hiring for, and send it to you within 48 hours. No card, and you don't have to sign up for anything. We make 10 a week." },
   { q: "How much does AFRA cost?", a: "We go over pricing on a short call, once we know AFRA is a fit for your restaurant group. Your price depends on how many locations you run." },
   {
@@ -157,7 +157,7 @@ const FAQ: { q: string; a: string | string[] }[] = [
       "Instant replies to every applicant, day or night",
       "A few quick questions for every applicant, so you know who to call first",
       "Candidates book their interview straight into your calendar",
-      "One simple dashboard for every location",
+      "Every applicant in your Google Sheet, at every location",
       "Personal setup. We build and connect your flow for you.",
     ],
   },
@@ -355,7 +355,7 @@ export default function LandingPage() {
                 (from operator conversations, 2026-08): they want a reference
                 point on each candidate's experience, so this leads with the
                 answers they receive, not "no resume" as a perk. Claim-safe:
-                candidates' screening answers really do land in the dashboard
+                candidates' screening answers really do land in their Google Sheet
                 (docs/CLAIMS.md, screening capability). */}
             <div className="mt-10 rounded-2xl border border-line bg-card px-7 pb-8 pt-6">
               <span className="mb-4 grid size-10 place-items-center rounded-xl bg-cream text-ink">
@@ -364,7 +364,7 @@ export default function LandingPage() {
               <h3 className="t-heading">Two minutes for them. A clear picture for you.</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
                 Applicants answer your questions in the app they already have open, and every answer
-                lands with them in your dashboard. Their experience, availability, and what they&apos;re
+                lands with them in your Google Sheet. Their experience, availability, and what they&apos;re
                 looking for, in their own words, before the interview.
               </p>
             </div>
@@ -400,8 +400,8 @@ export default function LandingPage() {
         </Reveal>
         <Reveal>
           <p className="mb-10 max-w-[52ch] text-[15px] leading-relaxed text-ink-soft">
-            Instant replies, your questions answered, and candidates booking their own interviews, all in
-            one dashboard.
+            Instant replies, your questions answered, and candidates booking their own interviews, with
+            every applicant in your Google Sheet.
           </p>
         </Reveal>
         <Stagger className="grid grid-cols-1 gap-4 md:grid-cols-3" step={100}>
